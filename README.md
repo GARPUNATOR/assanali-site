@@ -1,22 +1,12 @@
-# Асанәлі Шаймурат — Персональная страница (Next.js + Vercel)
+# Асанәлі Шаймурат — Портфолио
 
-Личная страница-портфолио на **Next.js (App Router + TypeScript)**, подготовленная для отклика на позицию **AI-разработчик (Стажёр)** в продуктовую команду SkyWhisper и MonoLotus.
+Персональный сайт-портфолио разработчика **Асанәлі Шаймурат** (`AI & Web Developer · Product Prototyping`).
 
-## Локальный запуск
+## О сайте
 
-```bash
-npm install
-npm run dev
-```
-
-Откройте [http://localhost:3000](http://localhost:3000).
-
-## Деплой на Vercel
-
-1. Создайте репозиторий на GitHub (например, `assanali-portfolio`) и запушьте проект:
-   ```bash
-   git remote add origin https://github.com/GARPUNATOR/assanali-portfolio.git
-   git push -u origin main
-   ```
-2. Откройте [vercel.com](https://vercel.com) → **Add New Project** → выберите репозиторий `assanali-portfolio`.
-3. Нажмите **Deploy** (Next.js определяется автоматически).
+- **Стек:** Next.js 15 (App Router), React, TypeScript, Custom CSS.
+- **Мультиязычность:** 20 языков (включая RTL-поддержку для арабского языка) с мгновенным переключением и сохранением выбора.
+- **Тема оформления:** светлая и тёмная темы с анимацией кругового перехода (`View Transitions API`).
+- **Навигация:** плавающий header-островок при прокрутке и непрерывный индикатор прогресса по секциям.
+- **Проекты:** разделение на личные (`kvartiry-monitor`, `YouTube Shorts Studio`) и учебные проекты (`Bakery-52`, `computerstoreproject`) с лайтбоксом для просмотра превью.
+- **SEO и доступность:** `robots.txt`, `sitemap.xml`, Open Graph, JSON-LD (`Person` / `WebSite`), кастомная страница 404 и оптимизированные изображения через `next/image`.

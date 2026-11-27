@@ -51,7 +51,7 @@ export const LANGUAGES: LanguageOption[] = [
 ];
 
 export interface ProjectItem {
-  id: "kvartiry" | "bakery" | "youtube";
+  id: "kvartiry" | "bakery" | "youtube" | "computerstore";
   meta: string;
   title: string;
   description: string;

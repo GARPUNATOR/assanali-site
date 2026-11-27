@@ -14,14 +14,14 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       status: "Disponible para prácticas · AI Product Developer",
       firstName: "Assanali",
       lastName: "Shaimurat",
-      role: "AI & Web Developer (Intern) · Product Prototyping",
+      role: "AI & Web Developer · Product Prototyping",
       bio: "Estudiante de 2.º año de Media Technologies en Astana IT University. Creo productos web, bots de Telegram y flujos de trabajo con IA — del diseño en interfaz al despliegue en Vercel.",
       ctaProjects: "Ver proyectos",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
       card: {
         locationLabel: "Ubicación",
-        locationValue: "Astaná, Kazajistán (remoto)",
+        locationValue: "Astaná, Kazajistán",
         universityLabel: "Universidad",
         universityValue: "Astana IT University · 2.º año",
         focusLabel: "Enfoque",
@@ -38,15 +38,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       items: [
         {
           id: "kvartiry",
-          meta: "Producto propio · Producción · 2026",
+          meta: "Proyecto personal · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot de Telegram 24/7 para monitorear precios y disponibilidad de pisos en Astaná (Abai City y Armandastar) con controles interactivos.",
+            "Bot de Telegram 24/7 con arquitectura extensible para monitorear precios y disponibilidad de pisos en Astaná (actualmente 6 complejos de 4 promotoras: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
           imageAlt: "Captura del bot de Telegram kvartiry_bot",
           highlights: [
-            "Webhook serverless en Vercel (api/webhook.py) con asistente de 3 pasos para comparar dos fechas.",
-            "Recolección automática con GitHub Actions + Playwright (cron 20:00 UTC+5) e instantáneas al minuto.",
-            "Auditoría de 50 errores comunes en bots de Telegram y solución de 11 fallos críticos (ThreadPoolExecutor, concurrencia, retry 429).",
+            "JSON APIs directas con respaldo en Playwright, filtrado de locales no residenciales, control de lotes desaparecidos/devueltos y aislamiento de fallos por complejo.",
+            "Personalización multiusuario: selección de complejos por usuario, formatos de informe propios y resúmenes diarios filtrados.",
+            "Webhook Serverless en Vercel (api/webhook.py) con asistente de comparación de fechas y scraping automatizado con GitHub Actions.",
           ],
           tags: [
             "Vercel Serverless",
@@ -58,8 +58,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Live en Vercel · Repo privado",
           links: [
             {
-              label: "Solicitar demo en Telegram",
-              href: "https://t.me/GARPUNN",
+              label: "Abrir bot en Telegram",
+              href: "https://t.me/KV_check_bot",
               primary: true,
             },
           ],
@@ -72,8 +72,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "Sitio multipágina de panadería y cafetería con carrito, cuenta de usuario y micro-backend en Node.js para pagos de prueba.",
           imageAlt: "Captura de la página principal de Bakery-52",
           highlights: [
-            "Diseño visual, página principal, cuenta de usuario (account.html) y validación de registro (+7, localStorage).",
-            "Servidor en Node.js puro (server.js) con Stripe PaymentIntents API (Test Mode, .env) y respaldo en GitHub Pages.",
+            "Responsable del estilo visual, tema oscuro, menú y animaciones en todas las páginas, página principal, cuenta y validación de formularios de registro.",
+            "Implementé el backend en Node.js con integración de Stripe PaymentIntents API para pagos de prueba.",
             "Trabajo en equipo con GitHub: ramas, commits y Pull Requests.",
           ],
           tags: [
@@ -118,12 +118,33 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Estudio local · Vídeos bajo pedido",
           links: [
             {
-              label: "Ver ejemplos en Telegram",
-              href: "https://t.me/GARPUNN",
-              primary: false,
+              label: "Ver ejemplo en YouTube",
+              href: "https://www.youtube.com/shorts/xy4ubCKSg4A",
+              primary: true,
             },
           ],
         },
+        {
+          id: "computerstore",
+          meta: "Proyecto universitario · 2026",
+          title: "computerstoreproject",
+          description:
+            "Aplicación backend para una tienda de informática en Java y Spring Boot con base de datos PostgreSQL.",
+          imageAlt: "Vista previa de Java Spring Boot y PostgreSQL para computerstoreproject",
+          highlights: [
+            "API REST con Spring Boot para gestionar productos y pedidos.",
+            "Capa de datos con Spring Data JPA y PostgreSQL usando Lombok y Maven.",
+          ],
+          tags: ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Maven"],
+          links: [
+            {
+              label: "Código en GitHub",
+              href: "https://github.com/GARPUNATOR/computerstoreproject",
+              primary: true,
+            },
+          ],
+        },
+
       ],
     },
     interestsSection: {
@@ -147,8 +168,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       learnTitle: "Qué quiero aprender",
       learnItems: [
         {
-          title: "Claude Code y Codex en equipo",
-          text: "Dominar el desarrollo agéntico en repositorios de producción: ramas, code review y PRs limpios.",
+          title: "Ingeniería en equipo y Code Review",
+          text: "Trabajar en repositorios de producción en equipo: code review, arquitectura limpia de PR e iteraciones rápidas.",
         },
         {
           title: "Stack Next.js, Firebase y Trigger.dev",
@@ -171,7 +192,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "React",
             "TypeScript",
             "HTML5 / CSS3",
-            "JavaScript (ES6+)",
+            "JavaScript",
             "Bootstrap 5",
             "Responsive Design",
           ],
@@ -179,32 +200,31 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Backend, Cloud & APIs",
           items: [
-            "Vercel (Serverless)",
+            "Vercel",
             "Node.js",
-            "Stripe API (Test Mode)",
+            "Stripe API",
             "Python",
             "Telegram Bot API",
-            "REST / JSON",
           ],
         },
         {
           title: "AI & Automation",
           items: [
-            "AI-assisted dev (Antigravity)",
+            "AI-assisted dev (Antigravity, Codex)",
             "Gemini API",
             "Custom Agent Skills",
             "Playwright",
-            "GitHub Actions (cron / CI)",
+            "GitHub Actions",
           ],
         },
         {
           title: "Git & Bases",
           items: [
-            "Git / GitHub (PR, rebase)",
+            "Git / GitHub",
             "GitHub Pages",
             "VS Code",
             "FFmpeg",
-            "Java (académico)",
+            "Java",
           ],
         },
       ],
@@ -216,7 +236,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Astana IT University — Media Technologies",
           period: "2.º año · en curso",
-          desc: "Práctica intensiva de Frontend (HTML5, CSS3, JS, Bootstrap), fundamentos de Python y Java, medios digitales.",
+          desc: "Práctica intensiva en desarrollo Frontend (HTML5, CSS3, JavaScript, Bootstrap), fundamentos de Python y Java, y medios digitales (Blender y screenwriting).",
         },
         {
           title: "Introduction to Git and GitHub (IBM)",
@@ -228,7 +248,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       languages: [
         { name: "Kazajo", level: "Nativo" },
         { name: "Ruso", level: "Fluido" },
-        { name: "Inglés", level: "B1 (documentación y código)" },
+        { name: "Inglés", level: "B1" },
       ],
     },
     contactsSection: {
@@ -260,14 +280,14 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       status: "Disponible pour un stage · AI Product Developer",
       firstName: "Assanali",
       lastName: "Shaimurat",
-      role: "AI & Web Developer (Intern) · Product Prototyping",
+      role: "AI & Web Developer · Product Prototyping",
       bio: "Étudiant en 2e année de Media Technologies à Astana IT University. Je crée des produits web, des bots Telegram et des workflows IA — du design d'interface au déploiement sur Vercel.",
       ctaProjects: "Voir les projets",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
       card: {
         locationLabel: "Localisation",
-        locationValue: "Astana, Kazakhstan (à distance)",
+        locationValue: "Astana, Kazakhstan",
         universityLabel: "Université",
         universityValue: "Astana IT University · 2e année",
         focusLabel: "Focus",
@@ -284,15 +304,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       items: [
         {
           id: "kvartiry",
-          meta: "Produit personnel · Production · 2026",
+          meta: "Projet personnel · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot Telegram 24/7 surveillant les prix et la disponibilité des appartements à Astana (Abai City & Armandastar) avec contrôles interactifs.",
+            "Bot Telegram 24/7 à architecture extensible suivant les prix et disponibilités à Astana (actuellement 6 résidences de 4 promoteurs : Baisal, IMPULSE. Sport, Abai City, Armandastar).",
           imageAlt: "Capture du bot Telegram kvartiry_bot",
           highlights: [
-            "Webhook Vercel Serverless (api/webhook.py) avec assistant en 3 étapes pour comparer deux dates.",
-            "Collecte automatisée via GitHub Actions + Playwright (cron 20:00 UTC+5) et instantanés à la minute.",
-            "Audit de 50 bugs courants de bots Telegram et correction de 11 problèmes critiques (ThreadPoolExecutor, concurrence, retry 429).",
+            "JSON API directes avec repli Playwright, filtrage des locaux non résidentiels, suivi des lots disparus/revenus et isolation des erreurs par résidence.",
+            "Personnalisation multi-utilisateurs : sélection des résidences, formats de rapport dédiés et résumés quotidiens filtrés.",
+            "Webhook Serverless sur Vercel (api/webhook.py) avec assistant de comparaison de dates et collecte automatisée via GitHub Actions.",
           ],
           tags: [
             "Vercel Serverless",
@@ -304,8 +324,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Live sur Vercel · Dépôt privé",
           links: [
             {
-              label: "Demander une démo sur Telegram",
-              href: "https://t.me/GARPUNN",
+              label: "Ouvrir le bot sur Telegram",
+              href: "https://t.me/KV_check_bot",
               primary: true,
             },
           ],
@@ -318,8 +338,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "Site multipage de boulangerie-café avec panier, compte utilisateur et micro-backend Node.js pour les paiements de test.",
           imageAlt: "Capture de la page d'accueil de Bakery-52",
           highlights: [
-            "Design visuel, page d'accueil, espace compte (account.html) et validation de formulaire (+7, localStorage).",
-            "Serveur Node.js pur (server.js) intégrant Stripe PaymentIntents API (Test Mode, .env).",
+            "Responsable du style visuel, du thème sombre, du menu et des animations sur toutes les pages, de l’accueil, de la page compte et de la validation des formulaires.",
+            "Développé le backend Node.js avec intégration de l’API Stripe PaymentIntents pour les paiements de test.",
             "Travail collaboratif sur GitHub : branches, commits et Pull Requests.",
           ],
           tags: [
@@ -364,12 +384,33 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Studio local · Vidéos sur demande",
           links: [
             {
-              label: "Exemples sur Telegram",
-              href: "https://t.me/GARPUNN",
-              primary: false,
+              label: "Voir un exemple sur YouTube",
+              href: "https://www.youtube.com/shorts/xy4ubCKSg4A",
+              primary: true,
             },
           ],
         },
+        {
+          id: "computerstore",
+          meta: "Projet universitaire · 2026",
+          title: "computerstoreproject",
+          description:
+            "Application backend pour un magasin informatique en Java et Spring Boot avec base de données PostgreSQL.",
+          imageAlt: "Aperçu Java Spring Boot et PostgreSQL pour computerstoreproject",
+          highlights: [
+            "API REST avec Spring Boot pour gérer les produits et commandes.",
+            "Couche de données avec Spring Data JPA, PostgreSQL, Lombok et Maven.",
+          ],
+          tags: ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Maven"],
+          links: [
+            {
+              label: "Code sur GitHub",
+              href: "https://github.com/GARPUNATOR/computerstoreproject",
+              primary: true,
+            },
+          ],
+        },
+
       ],
     },
     interestsSection: {
@@ -393,8 +434,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       learnTitle: "Ce que je veux apprendre",
       learnItems: [
         {
-          title: "Claude Code et Codex en équipe",
-          text: "Maîtriser le développement agentique en production : branches, code review et PR propres.",
+          title: "Travail en équipe et Code Review",
+          text: "Contribuer à des dépôts de production en équipe : code review, architecture de PR propre et itérations rapides.",
         },
         {
           title: "Stack Next.js, Firebase et Trigger.dev",
@@ -417,7 +458,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "React",
             "TypeScript",
             "HTML5 / CSS3",
-            "JavaScript (ES6+)",
+            "JavaScript",
             "Bootstrap 5",
             "Responsive Design",
           ],
@@ -425,32 +466,31 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Backend, Cloud & APIs",
           items: [
-            "Vercel (Serverless)",
+            "Vercel",
             "Node.js",
-            "Stripe API (Test Mode)",
+            "Stripe API",
             "Python",
             "Telegram Bot API",
-            "REST / JSON",
           ],
         },
         {
           title: "AI & Automation",
           items: [
-            "AI-assisted dev (Antigravity)",
+            "AI-assisted dev (Antigravity, Codex)",
             "Gemini API",
             "Custom Agent Skills",
             "Playwright",
-            "GitHub Actions (cron / CI)",
+            "GitHub Actions",
           ],
         },
         {
           title: "Git & Bases",
           items: [
-            "Git / GitHub (PR, rebase)",
+            "Git / GitHub",
             "GitHub Pages",
             "VS Code",
             "FFmpeg",
-            "Java (académique)",
+            "Java",
           ],
         },
       ],
@@ -462,7 +502,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Astana IT University — Media Technologies",
           period: "2e année · en cours",
-          desc: "Pratique intensive en Frontend (HTML5, CSS3, JS, Bootstrap), bases de Python et Java, médias numériques.",
+          desc: "Pratique intensive en développement Frontend (HTML5, CSS3, JavaScript, Bootstrap), bases de Python et Java, et médias numériques (Blender et screenwriting).",
         },
         {
           title: "Introduction to Git and GitHub (IBM)",
@@ -474,7 +514,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       languages: [
         { name: "Kazakh", level: "Langue maternelle" },
         { name: "Russe", level: "Courant" },
-        { name: "Anglais", level: "B1 (documentation et code)" },
+        { name: "Anglais", level: "B1" },
       ],
     },
     contactsSection: {
@@ -506,14 +546,14 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       status: "Offen für Praktikum · AI Product Developer",
       firstName: "Assanali",
       lastName: "Shaimurat",
-      role: "AI & Web Developer (Intern) · Product Prototyping",
+      role: "AI & Web Developer · Product Prototyping",
       bio: "Student im 2. Studienjahr für Media Technologies an der Astana IT University. Ich entwickle Webprodukte, Telegram-Bots und AI-Workflows — vom UI-Design bis zum Vercel-Deployment.",
       ctaProjects: "Projekte ansehen",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
       card: {
         locationLabel: "Standort",
-        locationValue: "Astana, Kasachstan (Remote)",
+        locationValue: "Astana, Kasachstan",
         universityLabel: "Universität",
         universityValue: "Astana IT University · 2. Jahr",
         focusLabel: "Fokus",
@@ -530,15 +570,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       items: [
         {
           id: "kvartiry",
-          meta: "Eigenes Produkt · Produktion · 2026",
+          meta: "Persönliches Projekt · 2026",
           title: "kvartiry-monitor",
           description:
-            "24/7 Telegram-Bot zur Überwachung von Wohnungspreisen in Astana (Abai City & Armandastar) mit interaktiver Steuerung.",
+            "24/7-Telegram-Bot mit erweiterbarer Architektur zur Überwachung von Preisen und Verfügbarkeiten in Astana (aktuell 6 Anlagen von 4 Bauträgern: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
           imageAlt: "Screenshot des Telegram-Bots kvartiry_bot",
           highlights: [
-            "Vercel Serverless Webhook (api/webhook.py) mit 3-Schritte-Vergleichsassistent für beliebige Zeitpunkte.",
-            "Automatisches Scraping über GitHub Actions + Playwright per Cron (20:00 UTC+5) und On-Demand-Trigger.",
-            "Audit nach 50 typischen Telegram-Bot-Fehlern und Behebung von 11 kritischen Bugs (ThreadPoolExecutor, Concurrency, 429-Retry).",
+            "Direkte JSON-APIs mit Playwright-Fallback, Filterung von Gewerbeflächen, Tracking verschwundener/zurückgekehrter Einheiten und isolierter Fehlerbehandlung.",
+            "Multi-User-Personalisierung: individuelle Auswahl der Wohnanlagen, eigene Berichtsformate sowie gefilterte Tageszusammenfassungen.",
+            "Vercel Serverless Webhook (api/webhook.py) mit Datumsvergleichs-Assistenten und automatisiertem Scraping über GitHub Actions.",
           ],
           tags: [
             "Vercel Serverless",
@@ -550,8 +590,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Live auf Vercel · Privates Repo",
           links: [
             {
-              label: "Demo auf Telegram anfragen",
-              href: "https://t.me/GARPUNN",
+              label: "Bot in Telegram öffnen",
+              href: "https://t.me/KV_check_bot",
               primary: true,
             },
           ],
@@ -564,8 +604,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "Mehrseitige Website einer Bäckerei mit Warenkorb, Benutzerkonto und Node.js-Backend für Testzahlungen.",
           imageAlt: "Screenshot der Startseite von Bakery-52",
           highlights: [
-            "Visuelles Design, Startseite, Benutzerkonto (account.html) und Formularvalidierung (+7-Maske, localStorage).",
-            "Reiner Node.js-Server (server.js) mit Stripe PaymentIntents API (Test Mode, .env) und GitHub-Pages-Fallback.",
+            "Verantwortlich für visuelles Design, Dark Theme, Menü und Animationen auf allen Seiten sowie Startseite, Kontoseite und Registrierungsvalidierung.",
+            "Backend in Node.js mit Integration der Stripe PaymentIntents API für Testzahlungen umgesetzt.",
             "Teamarbeit auf GitHub: Branches, Commits und Pull Requests.",
           ],
           tags: [
@@ -610,12 +650,33 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Lokales Studio · Videos auf Anfrage",
           links: [
             {
-              label: "Beispiele auf Telegram",
-              href: "https://t.me/GARPUNN",
-              primary: false,
+              label: "Beispiel auf YouTube ansehen",
+              href: "https://www.youtube.com/shorts/xy4ubCKSg4A",
+              primary: true,
             },
           ],
         },
+        {
+          id: "computerstore",
+          meta: "Universitätsprojekt · 2026",
+          title: "computerstoreproject",
+          description:
+            "Backend-Anwendung für einen Computer-Shop mit Java, Spring Boot und PostgreSQL-Datenbank.",
+          imageAlt: "Java Spring Boot und PostgreSQL Vorschau für computerstoreproject",
+          highlights: [
+            "REST-API mit Spring Boot für Produkte und Bestellungen.",
+            "Datenschicht mit Spring Data JPA und PostgreSQL, Lombok und Maven.",
+          ],
+          tags: ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Maven"],
+          links: [
+            {
+              label: "Code auf GitHub",
+              href: "https://github.com/GARPUNATOR/computerstoreproject",
+              primary: true,
+            },
+          ],
+        },
+
       ],
     },
     interestsSection: {
@@ -639,8 +700,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       learnTitle: "Was ich lernen möchte",
       learnItems: [
         {
-          title: "Claude Code & Codex im Team",
-          text: "Agentische Entwicklung in Produktions-Repos meistern: Branches, Code Review und saubere PRs.",
+          title: "Team-Engineering & Code Review",
+          text: "In produktiven Team-Repositories arbeiten: Code Reviews, saubere PR-Architektur und schnelle gemeinsame Iterationen.",
         },
         {
           title: "Next.js, Firebase & Trigger.dev",
@@ -663,7 +724,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "React",
             "TypeScript",
             "HTML5 / CSS3",
-            "JavaScript (ES6+)",
+            "JavaScript",
             "Bootstrap 5",
             "Responsive Design",
           ],
@@ -671,32 +732,31 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Backend, Cloud & APIs",
           items: [
-            "Vercel (Serverless)",
+            "Vercel",
             "Node.js",
-            "Stripe API (Test Mode)",
+            "Stripe API",
             "Python",
             "Telegram Bot API",
-            "REST / JSON",
           ],
         },
         {
           title: "AI & Automation",
           items: [
-            "AI-assisted dev (Antigravity)",
+            "AI-assisted dev (Antigravity, Codex)",
             "Gemini API",
             "Custom Agent Skills",
             "Playwright",
-            "GitHub Actions (cron / CI)",
+            "GitHub Actions",
           ],
         },
         {
           title: "Git & Grundlagen",
           items: [
-            "Git / GitHub (PR, rebase)",
+            "Git / GitHub",
             "GitHub Pages",
             "VS Code",
             "FFmpeg",
-            "Java (Grundlagen)",
+            "Java",
           ],
         },
       ],
@@ -708,7 +768,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Astana IT University — Media Technologies",
           period: "2. Studienjahr · laufend",
-          desc: "Intensive Frontend-Praxis (HTML5, CSS3, JS, Bootstrap), Grundlagen in Python und Java, digitale Medien.",
+          desc: "Intensive Praxis in der Frontend-Entwicklung (HTML5, CSS3, JavaScript, Bootstrap), Grundlagen in Python und Java sowie digitale Medien (Blender und Screenwriting).",
         },
         {
           title: "Introduction to Git and GitHub (IBM)",
@@ -720,7 +780,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       languages: [
         { name: "Kasachisch", level: "Muttersprache" },
         { name: "Russisch", level: "Fließend" },
-        { name: "Englisch", level: "B1 (Dokumentation & Code)" },
+        { name: "Englisch", level: "B1" },
       ],
     },
     contactsSection: {
@@ -752,14 +812,14 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       status: "Disponível para estágio · AI Product Developer",
       firstName: "Assanali",
       lastName: "Shaimurat",
-      role: "AI & Web Developer (Intern) · Product Prototyping",
+      role: "AI & Web Developer · Product Prototyping",
       bio: "Estudante do 2.º ano de Media Technologies na Astana IT University. Crio produtos web, bots do Telegram e fluxos de IA — do design de interface ao deploy na Vercel.",
       ctaProjects: "Ver projetos",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
       card: {
         locationLabel: "Localização",
-        locationValue: "Astana, Cazaquistão (remoto)",
+        locationValue: "Astana, Cazaquistão",
         universityLabel: "Universidade",
         universityValue: "Astana IT University · 2.º ano",
         focusLabel: "Foco",
@@ -776,15 +836,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       items: [
         {
           id: "kvartiry",
-          meta: "Produto próprio · Produção · 2026",
+          meta: "Projeto pessoal · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot do Telegram 24/7 que monitora preços e disponibilidade de apartamentos em Astana (Abai City e Armandastar) com menu interativo.",
+            "Bot de Telegram 24/7 com arquitetura extensível que monitora preços e disponibilidade em Astana (atualmente 6 empreendimentos de 4 construtoras: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
           imageAlt: "Captura de tela do bot kvartiry_bot no Telegram",
           highlights: [
-            "Webhook serverless na Vercel (api/webhook.py) com assistente de 3 etapas para comparar duas datas.",
-            "Coleta automática via GitHub Actions + Playwright (cron 20:00 UTC+5) e snapshots ao minuto.",
-            "Auditoria de 50 erros comuns de bots Telegram e correção de 11 falhas críticas (ThreadPoolExecutor, concorrência, retry 429).",
+            "JSON APIs diretas com fallback em Playwright, filtragem de unidades não residenciais, rastreio de lotes removidos/retornados e isolamento de falhas.",
+            "Personalização multiusuário: seleção de empreendimentos, formatos de relatório individuais e resumos diários filtrados.",
+            "Webhook Serverless na Vercel (api/webhook.py) com assistente de comparação de datas e coleta automatizada via GitHub Actions.",
           ],
           tags: [
             "Vercel Serverless",
@@ -796,8 +856,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Live na Vercel · Repo privado",
           links: [
             {
-              label: "Pedir demo no Telegram",
-              href: "https://t.me/GARPUNN",
+              label: "Abrir bot no Telegram",
+              href: "https://t.me/KV_check_bot",
               primary: true,
             },
           ],
@@ -810,8 +870,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "Site multipágina de padaria e cafeteria com carrinho, conta de usuário e micro-backend Node.js para pagamentos de teste.",
           imageAlt: "Captura da página inicial do Bakery-52",
           highlights: [
-            "Design visual, página inicial, conta de usuário (account.html) e validação de formulário (+7, localStorage).",
-            "Servidor Node.js puro (server.js) com integração Stripe PaymentIntents API (Test Mode, .env).",
+            "Responsável pelo estilo visual, tema escuro, menu e animações em todas as páginas, página inicial, conta e validação de formulários de registro.",
+            "Implementei o backend em Node.js com integração da API Stripe PaymentIntents para pagamentos de teste.",
             "Colaboração no GitHub: branches, commits e Pull Requests.",
           ],
           tags: [
@@ -856,12 +916,33 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Estúdio local · Vídeos sob demanda",
           links: [
             {
-              label: "Ver exemplos no Telegram",
-              href: "https://t.me/GARPUNN",
-              primary: false,
+              label: "Ver exemplo no YouTube",
+              href: "https://www.youtube.com/shorts/xy4ubCKSg4A",
+              primary: true,
             },
           ],
         },
+        {
+          id: "computerstore",
+          meta: "Projeto universitário · 2026",
+          title: "computerstoreproject",
+          description:
+            "Aplicação backend para loja de informática em Java e Spring Boot com banco de dados PostgreSQL.",
+          imageAlt: "Prévia de Java Spring Boot e PostgreSQL para computerstoreproject",
+          highlights: [
+            "API REST em Spring Boot para gerenciar produtos e pedidos.",
+            "Camada de dados com Spring Data JPA, PostgreSQL, Lombok e Maven.",
+          ],
+          tags: ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Maven"],
+          links: [
+            {
+              label: "Código no GitHub",
+              href: "https://github.com/GARPUNATOR/computerstoreproject",
+              primary: true,
+            },
+          ],
+        },
+
       ],
     },
     interestsSection: {
@@ -885,8 +966,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       learnTitle: "O que quero aprender",
       learnItems: [
         {
-          title: "Claude Code e Codex em equipe",
-          text: "Dominar desenvolvimento agêntico em repositórios de produção: branches, code review e PRs limpos.",
+          title: "Engenharia em equipe e Code Review",
+          text: "Atuar em repositórios de produção em equipe: code review, arquitetura limpa de PRs e iterações rápidas.",
         },
         {
           title: "Stack Next.js, Firebase e Trigger.dev",
@@ -909,7 +990,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "React",
             "TypeScript",
             "HTML5 / CSS3",
-            "JavaScript (ES6+)",
+            "JavaScript",
             "Bootstrap 5",
             "Responsive Design",
           ],
@@ -917,32 +998,31 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Backend, Cloud & APIs",
           items: [
-            "Vercel (Serverless)",
+            "Vercel",
             "Node.js",
-            "Stripe API (Test Mode)",
+            "Stripe API",
             "Python",
             "Telegram Bot API",
-            "REST / JSON",
           ],
         },
         {
           title: "AI & Automation",
           items: [
-            "AI-assisted dev (Antigravity)",
+            "AI-assisted dev (Antigravity, Codex)",
             "Gemini API",
             "Custom Agent Skills",
             "Playwright",
-            "GitHub Actions (cron / CI)",
+            "GitHub Actions",
           ],
         },
         {
           title: "Git & Base",
           items: [
-            "Git / GitHub (PR, rebase)",
+            "Git / GitHub",
             "GitHub Pages",
             "VS Code",
             "FFmpeg",
-            "Java (acadêmico)",
+            "Java",
           ],
         },
       ],
@@ -954,7 +1034,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Astana IT University — Media Technologies",
           period: "2.º ano · cursando",
-          desc: "Prática intensiva de Frontend (HTML5, CSS3, JS, Bootstrap), fundamentos de Python e Java, mídia digital.",
+          desc: "Prática intensiva em desenvolvimento Frontend (HTML5, CSS3, JavaScript, Bootstrap), fundamentos de Python e Java e mídia digital (Blender e screenwriting).",
         },
         {
           title: "Introduction to Git and GitHub (IBM)",
@@ -966,7 +1046,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       languages: [
         { name: "Cazaque", level: "Nativo" },
         { name: "Russo", level: "Fluente" },
-        { name: "Inglês", level: "B1 (documentação e código)" },
+        { name: "Inglês", level: "B1" },
       ],
     },
     contactsSection: {
@@ -998,14 +1078,14 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       status: "Disponibile per stage · AI Product Developer",
       firstName: "Assanali",
       lastName: "Shaimurat",
-      role: "AI & Web Developer (Intern) · Product Prototyping",
+      role: "AI & Web Developer · Product Prototyping",
       bio: "Studente al 2° anno di Media Technologies presso Astana IT University. Sviluppo prodotti web, bot Telegram e workflow AI — dal design dell'interfaccia al deploy su Vercel.",
       ctaProjects: "Vedi progetti",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
       card: {
         locationLabel: "Posizione",
-        locationValue: "Astana, Kazakistan (remoto)",
+        locationValue: "Astana, Kazakistan",
         universityLabel: "Università",
         universityValue: "Astana IT University · 2° anno",
         focusLabel: "Focus",
@@ -1022,15 +1102,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       items: [
         {
           id: "kvartiry",
-          meta: "Prodotto personale · Produzione · 2026",
+          meta: "Progetto personale · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot Telegram 24/7 che monitora prezzi e disponibilità degli appartamenti ad Astana (Abai City e Armandastar) con controlli interattivi.",
+            "Bot Telegram 24/7 con architettura estensibile per monitorare prezzi e disponibilità ad Astana (attualmente 6 complessi di 4 costruttori: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
           imageAlt: "Screenshot del bot Telegram kvartiry_bot",
           highlights: [
-            "Webhook serverless su Vercel (api/webhook.py) con procedura guidata a 3 passi per confrontare due date.",
-            "Scraping automatico con GitHub Actions + Playwright (cron 20:00 UTC+5) e snapshot al minuto.",
-            "Audit di 50 bug comuni dei bot Telegram e risoluzione di 11 criticità (ThreadPoolExecutor, concorrenza, retry 429).",
+            "JSON API dirette con fallback Playwright, filtro degli spazi non residenziali, tracciamento dei lotti scomparsi/rientrati e isolamento degli errori.",
+            "Personalizzazione multi-utente: selezione dei complessi per utente, formati di report personalizzati e riepiloghi giornalieri filtrati.",
+            "Webhook Serverless su Vercel (api/webhook.py) con procedura guidata di confronto date e raccolta automatica tramite GitHub Actions.",
           ],
           tags: [
             "Vercel Serverless",
@@ -1042,8 +1122,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Live su Vercel · Repo privato",
           links: [
             {
-              label: "Richiedi demo su Telegram",
-              href: "https://t.me/GARPUNN",
+              label: "Apri bot su Telegram",
+              href: "https://t.me/KV_check_bot",
               primary: true,
             },
           ],
@@ -1056,8 +1136,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "Sito multipagina di pasticceria e caffetteria con carrello, area personale e micro-backend Node.js per pagamenti di test.",
           imageAlt: "Screenshot della homepage di Bakery-52",
           highlights: [
-            "Design visivo, homepage, area personale (account.html) e validazione form (+7, localStorage).",
-            "Server Node.js puro (server.js) con Stripe PaymentIntents API (Test Mode, .env).",
+            "Responsabile di stile visivo, tema scuro, menu e animazioni su tutte le pagine, homepage, pagina account e validazione dei moduli di registrazione.",
+            "Realizzato il backend in Node.js con integrazione Stripe PaymentIntents API per pagamenti di test.",
             "Collaborazione su GitHub: branch, commit e Pull Request.",
           ],
           tags: [
@@ -1102,12 +1182,33 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           badge: "Studio locale · Video su richiesta",
           links: [
             {
-              label: "Esempi su Telegram",
-              href: "https://t.me/GARPUNN",
-              primary: false,
+              label: "Guarda esempio su YouTube",
+              href: "https://www.youtube.com/shorts/xy4ubCKSg4A",
+              primary: true,
             },
           ],
         },
+        {
+          id: "computerstore",
+          meta: "Progetto universitario · 2026",
+          title: "computerstoreproject",
+          description:
+            "Applicazione backend per negozio di informatica in Java e Spring Boot con database PostgreSQL.",
+          imageAlt: "Anteprima Java Spring Boot e PostgreSQL per computerstoreproject",
+          highlights: [
+            "API REST con Spring Boot per gestire prodotti e ordini.",
+            "Livello dati con Spring Data JPA, PostgreSQL, Lombok e Maven.",
+          ],
+          tags: ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Maven"],
+          links: [
+            {
+              label: "Codice su GitHub",
+              href: "https://github.com/GARPUNATOR/computerstoreproject",
+              primary: true,
+            },
+          ],
+        },
+
       ],
     },
     interestsSection: {
@@ -1131,8 +1232,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       learnTitle: "Cosa voglio imparare",
       learnItems: [
         {
-          title: "Claude Code e Codex in team",
-          text: "Padroneggiare lo sviluppo agentico in repository di produzione: branch, code review e PR pulite.",
+          title: "Sviluppo in team e Code Review",
+          text: "Lavorare in repository di produzione in team: code review, architettura pulita delle PR e iterazioni rapide.",
         },
         {
           title: "Stack Next.js, Firebase e Trigger.dev",
@@ -1155,7 +1256,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "React",
             "TypeScript",
             "HTML5 / CSS3",
-            "JavaScript (ES6+)",
+            "JavaScript",
             "Bootstrap 5",
             "Responsive Design",
           ],
@@ -1163,32 +1264,31 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Backend, Cloud & APIs",
           items: [
-            "Vercel (Serverless)",
+            "Vercel",
             "Node.js",
-            "Stripe API (Test Mode)",
+            "Stripe API",
             "Python",
             "Telegram Bot API",
-            "REST / JSON",
           ],
         },
         {
           title: "AI & Automation",
           items: [
-            "AI-assisted dev (Antigravity)",
+            "AI-assisted dev (Antigravity, Codex)",
             "Gemini API",
             "Custom Agent Skills",
             "Playwright",
-            "GitHub Actions (cron / CI)",
+            "GitHub Actions",
           ],
         },
         {
           title: "Git & Basi",
           items: [
-            "Git / GitHub (PR, rebase)",
+            "Git / GitHub",
             "GitHub Pages",
             "VS Code",
             "FFmpeg",
-            "Java (accademico)",
+            "Java",
           ],
         },
       ],
@@ -1200,7 +1300,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         {
           title: "Astana IT University — Media Technologies",
           period: "2° anno · in corso",
-          desc: "Pratica intensiva di Frontend (HTML5, CSS3, JS, Bootstrap), basi di Python e Java, media digitali.",
+          desc: "Pratica intensiva nello sviluppo Frontend (HTML5, CSS3, JavaScript, Bootstrap), basi di Python e Java e media digitali (Blender e screenwriting).",
         },
         {
           title: "Introduction to Git and GitHub (IBM)",
@@ -1212,7 +1312,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       languages: [
         { name: "Kazako", level: "Madrelingua" },
         { name: "Russo", level: "Fluente" },
-        { name: "Inglese", level: "B1 (documentazione e codice)" },
+        { name: "Inglese", level: "B1" },
       ],
     },
     contactsSection: {
