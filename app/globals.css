@@ -44,9 +44,15 @@ a {
 
 .container {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 40px;
+  }
 }
 
 /* Header */
@@ -922,12 +928,12 @@ a {
   }
 
   .hero-grid {
-    grid-template-columns: 1.35fr 0.9fr;
-    gap: 40px;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 48px;
   }
 
   .project-card {
-    grid-template-columns: 380px 1fr;
+    grid-template-columns: 440px 1fr;
   }
 
   .preview-box {
