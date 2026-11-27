@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { CONTENT, LANGUAGES, Lang, ProjectItem } from "../data/content";
 
@@ -7,19 +8,25 @@ const SECTION_IDS = ["about", "projects", "interests", "education", "contacts"];
 
 const PROJECT_IMAGES: Record<
   ProjectItem["id"],
-  { src: string; label: string }
+  { src: string; label: string; width: number; height: number }
 > = {
   kvartiry: {
     src: "/images/kvartiry-bot.jpg",
     label: "Telegram Bot · Vercel Serverless",
+    width: 452,
+    height: 965,
   },
   bakery: {
     src: "/images/bakery-52.jpg",
     label: "Bakery-52 · Web + Stripe API",
+    width: 1024,
+    height: 584,
   },
   youtube: {
     src: "/images/youtube-studio.jpg",
     label: "Remotion Studio · 1080×1920 @ 30fps",
+    width: 592,
+    height: 1024,
   },
 };
 
@@ -30,7 +37,13 @@ function ProjectPreview({
 }: {
   project: ProjectItem;
   zoomLabel: string;
-  onOpen: (img: { src: string; alt: string; label: string }) => void;
+  onOpen: (img: {
+    src: string;
+    alt: string;
+    label: string;
+    width: number;
+    height: number;
+  }) => void;
 }) {
   const meta = PROJECT_IMAGES[project.id];
 
@@ -45,13 +58,22 @@ function ProjectPreview({
         type="button"
         className="preview-trigger"
         onClick={() =>
-          onOpen({ src: meta.src, alt: project.imageAlt, label: meta.label })
+          onOpen({
+            src: meta.src,
+            alt: project.imageAlt,
+            label: meta.label,
+            width: meta.width,
+            height: meta.height,
+          })
         }
         aria-label={`${zoomLabel}: ${meta.label}`}
       >
-        <img
+        <Image
           src={meta.src}
           alt={project.imageAlt}
+          width={meta.width}
+          height={meta.height}
+          sizes="(max-width: 767px) 100vw, 344px"
           className={`preview-img preview-img--${project.id}`}
           loading="lazy"
         />
@@ -69,8 +91,12 @@ export default function PortfolioClient() {
     src: string;
     alt: string;
     label: string;
+    width: number;
+    height: number;
   } | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     try {
@@ -85,8 +111,10 @@ export default function PortfolioClient() {
 
   useEffect(() => {
     const meta = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
+    const dict = CONTENT[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = meta.dir;
+    document.title = `${dict.hero.firstName} ${dict.hero.lastName} — ${dict.hero.role}`;
     try {
       localStorage.setItem("portfolio_lang", lang);
     } catch {
@@ -117,11 +145,24 @@ export default function PortfolioClient() {
 
   useEffect(() => {
     if (!lightbox) return;
+    lastFocusRef.current = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "Escape") {
+        setLightbox(null);
+        return;
+      }
+      if (e.key === "Tab") {
+        e.preventDefault();
+        closeBtnRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      lastFocusRef.current?.focus();
+    };
   }, [lightbox]);
 
   useEffect(() => {
@@ -562,6 +603,7 @@ export default function PortfolioClient() {
             <div className="lightbox-head">
               <span className="lightbox-title">{lightbox.label}</span>
               <button
+                ref={closeBtnRef}
                 type="button"
                 className="lightbox-close"
                 onClick={() => setLightbox(null)}
@@ -570,9 +612,12 @@ export default function PortfolioClient() {
                 ×
               </button>
             </div>
-            <img
+            <Image
               src={lightbox.src}
               alt={lightbox.alt}
+              width={lightbox.width}
+              height={lightbox.height}
+              sizes="92vw"
               className="lightbox-img"
             />
           </div>
