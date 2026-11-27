@@ -246,18 +246,21 @@ a {
 }
 
 .hero-title {
-  font-size: clamp(2.1rem, 5vw, 3.25rem);
-  line-height: 1.08;
+  font-size: clamp(2.75rem, 5.8vw, 4.3rem);
+  line-height: 0.98;
   font-weight: 700;
-  letter-spacing: -0.025em;
-  margin-bottom: 10px;
+  letter-spacing: -0.045em;
+  margin-bottom: 14px;
 }
 
 .hero-serif {
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.08em;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: var(--accent);
 }
 
 .hero-role {

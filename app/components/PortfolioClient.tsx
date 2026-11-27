@@ -304,7 +304,8 @@ export default function PortfolioClient() {
               </div>
 
               <h1 className="hero-title">
-                {t.hero.firstName}{" "}
+                {t.hero.firstName}
+                <br />
                 <span className="hero-serif">{t.hero.lastName}</span>
               </h1>
 
