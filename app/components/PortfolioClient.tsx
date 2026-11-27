@@ -5,80 +5,66 @@ import { CONTENT, Lang, ProjectItem } from "../data/content";
 
 const SECTION_IDS = ["about", "projects", "interests", "education", "contacts"];
 
-function ProjectPreview({ id, lang }: { id: ProjectItem["id"]; lang: Lang }) {
-  if (id === "kvartiry") {
-    return (
-      <div className="preview-box preview-box--tg" aria-hidden="true">
-        <div className="preview-top">
-          <span className="preview-dot preview-dot--green" />
-          <span className="preview-label">Telegram Bot · Vercel Serverless</span>
-        </div>
-        <div className="tg-bubble">
-          <div className="tg-title">📊 Сводка шахматок — 2026-11-27 14:30</div>
-          <div className="tg-line">
-            <span>Abai City · Свободно:</span>
-            <strong>214 (-60)</strong>
-          </div>
-          <div className="tg-line">
-            <span>⚠️ Блок 8:</span>
-            <span>64 кв. → Продано</span>
-          </div>
-          <div className="tg-buttons">
-            <span>🔄 Запросить данные</span>
-            <span>⚖️ Сравнить даты</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
+const PROJECT_IMAGES: Record<
+  ProjectItem["id"],
+  { src: string; label: string; altRu: string; altEn: string }
+> = {
+  kvartiry: {
+    src: "/images/kvartiry-bot.jpg",
+    label: "Telegram Bot · Vercel Serverless",
+    altRu:
+      "Скриншот Telegram-бота kvartiry_bot со сводкой по ЖК Armandastar и кнопками управления",
+    altEn:
+      "Screenshot of kvartiry_bot in Telegram showing residential complex summary and inline controls",
+  },
+  bakery: {
+    src: "/images/bakery-52.jpg",
+    label: "Bakery-52 · Web + Stripe API",
+    altRu: "Скриншот главной страницы многостраничного сайта Bakery-52",
+    altEn: "Screenshot of the Bakery-52 multi-page website homepage",
+  },
+  youtube: {
+    src: "/images/youtube-studio.jpg",
+    label: "Remotion Studio · 1080×1920 @ 30fps",
+    altRu: "Кадр из вертикального видео YouTube Shorts на React и Remotion",
+    altEn: "Frame from a vertical YouTube Shorts video built with React and Remotion",
+  },
+};
 
-  if (id === "bakery") {
-    return (
-      <div className="preview-box preview-box--bakery" aria-hidden="true">
-        <div className="preview-top">
-          <span className="preview-dot preview-dot--amber" />
-          <span className="preview-label">Bakery-52 · Node.js + Stripe API</span>
-        </div>
-        <div className="bakery-card">
-          <div className="bakery-row">
-            <span className="bakery-name">🥐 Artisan Croissant × 2</span>
-            <span className="bakery-price">5 000 ₸</span>
-          </div>
-          <div className="bakery-row">
-            <span className="bakery-name">🍰 Honey Cake × 1</span>
-            <span className="bakery-price">12 000 ₸</span>
-          </div>
-          <div className="stripe-badge">
-            <span className="stripe-pill">STRIPE TEST MODE</span>
-            <span>pi_3UaB0M... · Approved</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
+function ProjectPreview({
+  id,
+  lang,
+  onOpen,
+}: {
+  id: ProjectItem["id"];
+  lang: Lang;
+  onOpen: (img: { src: string; alt: string; label: string }) => void;
+}) {
+  const meta = PROJECT_IMAGES[id];
+  const alt = lang === "ru" ? meta.altRu : meta.altEn;
+  const zoomLabel = lang === "ru" ? "Увеличить" : "Zoom";
 
   return (
-    <div className="preview-box preview-box--studio" aria-hidden="true">
+    <div className={`preview-box preview-box--${id}`}>
       <div className="preview-top">
-        <span className="preview-dot preview-dot--purple" />
-        <span className="preview-label">
-          {lang === "ru"
-            ? "Remotion Studio · 1080×1920 @ 30fps"
-            : "Remotion Studio · 1080×1920 @ 30fps"}
-        </span>
+        <span className={`preview-dot preview-dot--${id}`} />
+        <span className="preview-label">{meta.label}</span>
       </div>
-      <div className="studio-stage">
-        <div className="studio-hud">
-          <span>BALANCE</span>
-          <strong>$500,000</strong>
-        </div>
-        <div className="studio-caption">100 PAYCHECKS IN 1 DAY</div>
-        <div className="studio-meta">
-          <span>React + TSX</span>
-          <span>SKILL.md</span>
-          <span>bug-log.md</span>
-        </div>
-      </div>
+
+      <button
+        type="button"
+        className="preview-trigger"
+        onClick={() => onOpen({ src: meta.src, alt, label: meta.label })}
+        aria-label={`${zoomLabel}: ${meta.label}`}
+      >
+        <img
+          src={meta.src}
+          alt={alt}
+          className={`preview-img preview-img--${id}`}
+          loading="lazy"
+        />
+        <span className="preview-zoom-pill">{zoomLabel} ↗</span>
+      </button>
     </div>
   );
 }
@@ -86,6 +72,20 @@ function ProjectPreview({ id, lang }: { id: ProjectItem["id"]; lang: Lang }) {
 export default function PortfolioClient() {
   const [lang, setLang] = useState<Lang>("ru");
   const [activeSection, setActiveSection] = useState<string>("about");
+  const [lightbox, setLightbox] = useState<{
+    src: string;
+    alt: string;
+    label: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightbox]);
 
   useEffect(() => {
     try {
@@ -285,7 +285,11 @@ export default function PortfolioClient() {
             <div className="projects-list">
               {t.projectsSection.items.map((project) => (
                 <article key={project.id} className="project-card">
-                  <ProjectPreview id={project.id} lang={lang} />
+                  <ProjectPreview
+                    id={project.id}
+                    lang={lang}
+                    onOpen={setLightbox}
+                  />
 
                   <div className="project-body">
                     <div className="project-meta-row">
@@ -491,6 +495,38 @@ export default function PortfolioClient() {
           </a>
         </div>
       </footer>
+
+      {lightbox && (
+        <div
+          className="lightbox-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.label}
+          onClick={() => setLightbox(null)}
+        >
+          <div
+            className="lightbox-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="lightbox-head">
+              <span className="lightbox-title">{lightbox.label}</span>
+              <button
+                type="button"
+                className="lightbox-close"
+                onClick={() => setLightbox(null)}
+                aria-label={lang === "ru" ? "Закрыть" : "Close"}
+              >
+                ×
+              </button>
+            </div>
+            <img
+              src={lightbox.src}
+              alt={lightbox.alt}
+              className="lightbox-img"
+            />
+          </div>
+        </div>
+      )}
     </>
   );
 }
