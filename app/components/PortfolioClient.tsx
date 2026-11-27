@@ -1,66 +1,58 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { CONTENT, Lang, ProjectItem } from "../data/content";
+import React, { useEffect, useRef, useState } from "react";
+import { CONTENT, LANGUAGES, Lang, ProjectItem } from "../data/content";
 
 const SECTION_IDS = ["about", "projects", "interests", "education", "contacts"];
 
 const PROJECT_IMAGES: Record<
   ProjectItem["id"],
-  { src: string; label: string; altRu: string; altEn: string }
+  { src: string; label: string }
 > = {
   kvartiry: {
     src: "/images/kvartiry-bot.jpg",
     label: "Telegram Bot · Vercel Serverless",
-    altRu:
-      "Скриншот Telegram-бота kvartiry_bot со сводкой по ЖК Armandastar и кнопками управления",
-    altEn:
-      "Screenshot of kvartiry_bot in Telegram showing residential complex summary and inline controls",
   },
   bakery: {
     src: "/images/bakery-52.jpg",
     label: "Bakery-52 · Web + Stripe API",
-    altRu: "Скриншот главной страницы многостраничного сайта Bakery-52",
-    altEn: "Screenshot of the Bakery-52 multi-page website homepage",
   },
   youtube: {
     src: "/images/youtube-studio.jpg",
     label: "Remotion Studio · 1080×1920 @ 30fps",
-    altRu: "Кадр из вертикального видео YouTube Shorts на React и Remotion",
-    altEn: "Frame from a vertical YouTube Shorts video built with React and Remotion",
   },
 };
 
 function ProjectPreview({
-  id,
-  lang,
+  project,
+  zoomLabel,
   onOpen,
 }: {
-  id: ProjectItem["id"];
-  lang: Lang;
+  project: ProjectItem;
+  zoomLabel: string;
   onOpen: (img: { src: string; alt: string; label: string }) => void;
 }) {
-  const meta = PROJECT_IMAGES[id];
-  const alt = lang === "ru" ? meta.altRu : meta.altEn;
-  const zoomLabel = lang === "ru" ? "Увеличить" : "Zoom";
+  const meta = PROJECT_IMAGES[project.id];
 
   return (
-    <div className={`preview-box preview-box--${id}`}>
+    <div className={`preview-box preview-box--${project.id}`}>
       <div className="preview-top">
-        <span className={`preview-dot preview-dot--${id}`} />
+        <span className={`preview-dot preview-dot--${project.id}`} />
         <span className="preview-label">{meta.label}</span>
       </div>
 
       <button
         type="button"
         className="preview-trigger"
-        onClick={() => onOpen({ src: meta.src, alt, label: meta.label })}
+        onClick={() =>
+          onOpen({ src: meta.src, alt: project.imageAlt, label: meta.label })
+        }
         aria-label={`${zoomLabel}: ${meta.label}`}
       >
         <img
           src={meta.src}
-          alt={alt}
-          className={`preview-img preview-img--${id}`}
+          alt={project.imageAlt}
+          className={`preview-img preview-img--${project.id}`}
           loading="lazy"
         />
         <span className="preview-zoom-pill">{zoomLabel} ↗</span>
@@ -71,12 +63,57 @@ function ProjectPreview({
 
 export default function PortfolioClient() {
   const [lang, setLang] = useState<Lang>("ru");
+  const [langOpen, setLangOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("about");
   const [lightbox, setLightbox] = useState<{
     src: string;
     alt: string;
     label: string;
   } | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("portfolio_lang") as Lang | null;
+      if (saved && saved in CONTENT) {
+        setLang(saved);
+      }
+    } catch {
+      // ignore storage access errors
+    }
+  }, []);
+
+  useEffect(() => {
+    const meta = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = meta.dir;
+    try {
+      localStorage.setItem("portfolio_lang", lang);
+    } catch {
+      // ignore storage access errors
+    }
+  }, [lang]);
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const onMouseDown = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setLangOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangOpen(false);
+    };
+    document.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [langOpen]);
 
   useEffect(() => {
     if (!lightbox) return;
@@ -86,27 +123,6 @@ export default function PortfolioClient() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [lightbox]);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("portfolio_lang");
-      if (saved === "ru" || saved === "en") {
-        setLang(saved);
-        document.documentElement.lang = saved;
-      }
-    } catch {
-      // ignore storage access errors
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    try {
-      localStorage.setItem("portfolio_lang", lang);
-    } catch {
-      // ignore storage access errors
-    }
-  }, [lang]);
 
   useEffect(() => {
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -135,6 +151,7 @@ export default function PortfolioClient() {
   }, []);
 
   const t = CONTENT[lang];
+  const currentLang = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
 
   const navLinks = [
     { id: "about", label: t.nav.about },
@@ -177,23 +194,60 @@ export default function PortfolioClient() {
               ))}
             </nav>
 
-            <div className="lang-switch" role="group" aria-label="Language">
+            <div className="lang-dropdown" ref={dropdownRef}>
               <button
                 type="button"
-                className={lang === "ru" ? "lang-btn active" : "lang-btn"}
-                onClick={() => setLang("ru")}
-                aria-pressed={lang === "ru"}
+                className="lang-trigger"
+                aria-haspopup="listbox"
+                aria-expanded={langOpen}
+                aria-label={t.ui.language}
+                onClick={() => setLangOpen((prev) => !prev)}
               >
-                RU
+                <span className="lang-flag" aria-hidden="true">
+                  {currentLang.flag}
+                </span>
+                <span className="lang-trigger-code">
+                  {currentLang.code.toUpperCase()}
+                </span>
+                <span className="lang-chevron" aria-hidden="true">
+                  ▾
+                </span>
               </button>
-              <button
-                type="button"
-                className={lang === "en" ? "lang-btn active" : "lang-btn"}
-                onClick={() => setLang("en")}
-                aria-pressed={lang === "en"}
-              >
-                EN
-              </button>
+
+              {langOpen && (
+                <div
+                  className="lang-menu"
+                  role="listbox"
+                  aria-label={t.ui.language}
+                >
+                  {LANGUAGES.map((item) => {
+                    const isSelected = item.code === lang;
+                    return (
+                      <button
+                        key={item.code}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        className={
+                          isSelected ? "lang-option active" : "lang-option"
+                        }
+                        onClick={() => {
+                          setLang(item.code);
+                          setLangOpen(false);
+                        }}
+                      >
+                        <span className="lang-flag" aria-hidden="true">
+                          {item.flag}
+                        </span>
+                        <span className="lang-native">{item.nativeName}</span>
+                        <span className="lang-code">
+                          {item.code.toUpperCase()}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -286,8 +340,8 @@ export default function PortfolioClient() {
               {t.projectsSection.items.map((project) => (
                 <article key={project.id} className="project-card">
                   <ProjectPreview
-                    id={project.id}
-                    lang={lang}
+                    project={project}
+                    zoomLabel={t.ui.zoom}
                     onOpen={setLightbox}
                   />
 
@@ -448,10 +502,7 @@ export default function PortfolioClient() {
               </div>
 
               <div className="contact-links">
-                <a
-                  href="mailto:ikgarpun@gmail.com"
-                  className="contact-item"
-                >
+                <a href="mailto:ikgarpun@gmail.com" className="contact-item">
                   <span className="contact-label">
                     {t.contactsSection.emailLabel}
                   </span>
@@ -514,7 +565,7 @@ export default function PortfolioClient() {
                 type="button"
                 className="lightbox-close"
                 onClick={() => setLightbox(null)}
-                aria-label={lang === "ru" ? "Закрыть" : "Close"}
+                aria-label={t.ui.close}
               >
                 ×
               </button>
