@@ -6,32 +6,32 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Асанәлі Шаймурат — AI & Web Developer (Intern)",
+  title: "Асанәлі Шаймурат — AI & Web Developer",
   description:
-    "Личная страница Асанәлі Шаймурата: проекты (Vercel, Stripe, React/TS, Telegram-боты), интересы, обучение и цели в AI-разработке.",
+    "Сайт-портфолио AI & Web разработчика: проекты, стек и контакты.",
   openGraph: {
-    title: "Асанәлі Шаймурат — AI & Web Developer (Intern)",
+    title: "Асанәлі Шаймурат — AI & Web Developer",
     description:
-      "Веб-продукты, 24/7 Telegram-боты на Vercel, Stripe API и AI-пайплайны на React + TypeScript. 20 языков интерфейса.",
+      "Сайт-портфолио AI & Web разработчика: проекты, стек и контакты.",
     url: SITE_URL,
     siteName: "Assanali Shaimurat Portfolio",
     locale: "ru_RU",
     type: "website",
     images: [
       {
-        url: "/images/bakery-52.jpg",
-        width: 1024,
-        height: 584,
-        alt: "Асанәлі Шаймурат — AI & Web Developer Portfolio",
+        url: "/images/og-preview.png",
+        width: 1200,
+        height: 675,
+        alt: "Асанәлі Шаймурат — Сайт-портфолио",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Асанәлі Шаймурат — AI & Web Developer (Intern)",
+    title: "Асанәлі Шаймурат — AI & Web Developer",
     description:
-      "Веб-продукты, 24/7 Telegram-боты на Vercel, Stripe API и AI-пайплайны на React + TypeScript.",
-    images: ["/images/bakery-52.jpg"],
+      "Сайт-портфолио AI & Web разработчика: проекты, стек и контакты.",
+    images: ["/images/og-preview.png"],
   },
 };
 
@@ -49,7 +49,7 @@ const jsonLd = {
       alternateName: "Assanali Shaimurat",
       url: SITE_URL,
       email: "mailto:ikgarpun@gmail.com",
-      jobTitle: "AI & Web Developer (Intern)",
+      jobTitle: "AI & Web Developer",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Astana",
@@ -62,6 +62,7 @@ const jsonLd = {
       sameAs: [
         "https://github.com/GARPUNATOR",
         "https://t.me/GARPUNN",
+        "https://www.linkedin.com/in/assanalishaimurat/",
       ],
     },
   ],

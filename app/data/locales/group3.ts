@@ -41,7 +41,7 @@ export const GROUP_3: Record<"zh" | "ja" | "ko" | "hi" | "ar", ContentDict> = {
           meta: "个人项目 · 2026",
           title: "kvartiry-monitor",
           description:
-            "可扩展架构的 7×24 Telegram 机器人，实时监控阿斯塔纳新房价格与房源（目前覆盖 4 家开发商的 6 个楼盘：Baisal、IMPULSE. Sport、Abai City、Armandastar）。",
+            "可扩展架构的 7×24 Telegram 机器人，实时监控阿斯塔纳新房价格与房源（目前覆盖 4 家开发商的 6 个楼盘：SVOYDOM、BiGroup、Sat-Ns、Sensata）。",
           imageAlt: "kvartiry_bot Telegram 机器人界面截图",
           highlights: [
             "直连 JSON API 并配备 Playwright 备用方案，过滤非住宅房源，支持局部目录中下架/重售房源追踪及单楼盘故障隔离。",
@@ -306,7 +306,7 @@ export const GROUP_3: Record<"zh" | "ja" | "ko" | "hi" | "ar", ContentDict> = {
           meta: "個人プロジェクト · 2026",
           title: "kvartiry-monitor",
           description:
-            "拡張可能な設計でアスタナの新築価格と空室状況を24時間監視する Telegram Bot（現在デベロッパー4社・6物件に対応：Baisal、IMPULSE. Sport、Abai City、Armandastar）。",
+            "拡張可能な設計でアスタナの新築価格と空室状況を24時間監視する Telegram Bot（現在デベロッパー4社・6物件に対応：SVOYDOM、BiGroup、Sat-Ns、Sensata）。",
           imageAlt: "Telegramボット kvartiry_bot の画面スクリーンショット",
           highlights: [
             "直接 JSON API＋Playwright フォールバック、非住居区画の除外、掲載終了・再掲載ロットの追跡、物件ごとの障害分離を実装。",
@@ -571,7 +571,7 @@ export const GROUP_3: Record<"zh" | "ja" | "ko" | "hi" | "ar", ContentDict> = {
           meta: "개인 프로젝트 · 2026",
           title: "kvartiry-monitor",
           description:
-            "확장 가능한 아키텍처로 아스타나 아파트 가격과 잔여 세대를 24/7 모니터링하는 Telegram 봇(현재 4개 건설사 6개 단지 지원: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "확장 가능한 아키텍처로 아스타나 아파트 가격과 잔여 세대를 24/7 모니터링하는 Telegram 봇(현재 4개 건설사 6개 단지 지원: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "kvartiry_bot 텔레그램 봇 스크린샷",
           highlights: [
             "직접 JSON API + Playwright 폴백, 비주거 공간 필터링, 부분 카탈로그 내 사라진/재등장한 매물 추적 및 단지별 오류 격리.",
@@ -836,7 +836,7 @@ export const GROUP_3: Record<"zh" | "ja" | "ko" | "hi" | "ar", ContentDict> = {
           meta: "व्यक्तिगत प्रोजेक्ट · 2026",
           title: "kvartiry-monitor",
           description:
-            "अस्ताना में फ्लैट की कीमतों और उपलब्धता की 24/7 निगरानी करने वाला एक्सटेंसिबल Telegram बॉट (फिलहाल 4 डेवलपर्स के 6 कॉम्प्लेक्स: Baisal, IMPULSE. Sport, Abai City, Armandastar)।",
+            "अस्ताना में फ्लैट की कीमतों और उपलब्धता की 24/7 निगरानी करने वाला एक्सटेंसिबल Telegram बॉट (फिलहाल 4 डेवलपर्स के 6 कॉम्प्लेक्स: SVOYDOM, BiGroup, Sat-Ns, Sensata)।",
           imageAlt: "kvartiry_bot Telegram बॉट का स्क्रीनशॉट",
           highlights: [
             "Playwright फॉलबैक के साथ डायरेक्ट JSON API, नॉन-रेजिडेंशियल फ़िल्टरिंग, गायब/वापस आए लॉट्स की ट्रैकिंग और प्रति-कॉम्प्लेक्स एरर आइसोलेशन।",
@@ -1101,7 +1101,7 @@ export const GROUP_3: Record<"zh" | "ja" | "ko" | "hi" | "ar", ContentDict> = {
           meta: "مشروع شخصي · 2026",
           title: "kvartiry-monitor",
           description:
-            "بوت تيليجرام يعمل 24/7 ببنية قابلة للتوسع لمراقبة أسعار وتوفر الشقق في أستانا (حالياً 6 مجمعات من 4 مطورين: Baisal وIMPULSE. Sport وAbai City وArmandastar).",
+            "بوت تيليجرام يعمل 24/7 ببنية قابلة للتوسع لمراقبة أسعار وتوفر الشقق في أستانا (حالياً 6 مجمعات من 4 مطورين: SVOYDOM وBiGroup وSat-Ns وSensata).",
           imageAlt: "لقطة شاشة لبوت تيليجرام kvartiry_bot",
           highlights: [
             "واجهات JSON API مباشرة مع خطة بديلة عبر Playwright، وتصفية الوحدات غير السكنية، وتتبع الوحدات المختفية والعائدة مع عزل الأعطال لكل مجمع.",

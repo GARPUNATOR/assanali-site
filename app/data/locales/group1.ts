@@ -41,7 +41,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Личный проект · 2026",
           title: "kvartiry-monitor",
           description:
-            "24/7 Telegram-бот мониторинга цен и наличия квартир в новостройках Астаны с расширяемой архитектурой (сейчас 6 ЖК от 4 застройщиков: Baisal, IMPULSE. Sport, Abai City, Armandastar) и интерактивным управлением в чате.",
+            "24/7 Telegram-бот мониторинга цен и наличия квартир в новостройках Астаны с расширяемой архитектурой (сейчас 6 ЖК от 4 застройщиков: SVOYDOM, BiGroup, Sat-Ns, Sensata) и интерактивным управлением в чате.",
           imageAlt:
             "Скриншот Telegram-бота kvartiry_bot со сводкой по ЖК Armandastar и кнопками управления",
           highlights: [
@@ -309,7 +309,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Personal project · 2026",
           title: "kvartiry-monitor",
           description:
-            "24/7 Telegram bot monitoring apartment prices and availability in Astana with an extensible architecture (currently 6 complexes across 4 developers: Baisal, IMPULSE. Sport, Abai City, Armandastar) and interactive chat controls.",
+            "24/7 Telegram bot monitoring apartment prices and availability in Astana with an extensible architecture (currently 6 complexes across 4 developers: SVOYDOM, BiGroup, Sat-Ns, Sensata) and interactive chat controls.",
           imageAlt:
             "Screenshot of kvartiry_bot in Telegram showing residential complex summary and inline controls",
           highlights: [
@@ -577,7 +577,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Жеке жоба · 2026",
           title: "kvartiry-monitor",
           description:
-            "Астанадағы жаңа құрылыстардағы пәтер бағасы мен қолжетімділігін 24/7 бақылайтын кеңейтілетін архитектуралы Telegram-бот (қазір 4 құрылыс салушының 6 ТК: Baisal, IMPULSE. Sport, Abai City, Armandastar) және чаттағы интерактивті басқару.",
+            "Астанадағы жаңа құрылыстардағы пәтер бағасы мен қолжетімділігін 24/7 бақылайтын кеңейтілетін архитектуралы Telegram-бот (қазір 4 құрылыс салушының 6 ТК: SVOYDOM, BiGroup, Sat-Ns, Sensata) және чаттағы интерактивті басқару.",
           imageAlt: "kvartiry_bot Telegram-ботының интерфейсі мен статистикасы",
           highlights: [
             "Тікелей JSON API + Playwright резервтік фолбэгі, тұрғын емес үй-жайларды сүзу, жоғалған/қайта оралған лоттарды есепке алу және ТК бойынша ақауларды оқшаулау.",
@@ -843,7 +843,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Особистий проєкт · 2026",
           title: "kvartiry-monitor",
           description:
-            "24/7 Telegram-бот моніторингу цін і наявності квартир у новобудовах Астани з розширюваною архітектурою (зараз 6 ЖК від 4 забудовників: Baisal, IMPULSE. Sport, Abai City, Armandastar) та інтерактивним керуванням у чаті.",
+            "24/7 Telegram-бот моніторингу цін і наявності квартир у новобудовах Астани з розширюваною архітектурою (зараз 6 ЖК від 4 забудовників: SVOYDOM, BiGroup, Sat-Ns, Sensata) та інтерактивним керуванням у чаті.",
           imageAlt: "Скриншот Telegram-бота kvartiry_bot зі зведенням і кнопками",
           highlights: [
             "Прямі JSON API з резервним Playwright-фолбеком, фільтрацією нежитлових приміщень, обліком зниклих/повернутих лотів та ізоляцією збоїв по кожному ЖК.",
@@ -1109,7 +1109,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Projekt osobisty · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot Telegram 24/7 monitorujący ceny i dostępność mieszkań w Astanie o rozszerzalnej architekturze (obecnie 6 osiedli od 4 deweloperów: Baisal, IMPULSE. Sport, Abai City, Armandastar) z obsługą z czatu.",
+            "Bot Telegram 24/7 monitorujący ceny i dostępność mieszkań w Astanie o rozszerzalnej architekturze (obecnie 6 osiedli od 4 deweloperów: SVOYDOM, BiGroup, Sat-Ns, Sensata) z obsługą z czatu.",
           imageAlt: "Zrzut ekranu bota Telegram kvartiry_bot",
           highlights: [
             "Bezpośrednie JSON API z fallbackiem Playwright, filtrowaniem lokali niemieszkalnych, śledzeniem znikających/powracających ofert i izolacją błędów per osiedle.",

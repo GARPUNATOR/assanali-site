@@ -41,7 +41,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "Proyecto personal · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot de Telegram 24/7 con arquitectura extensible para monitorear precios y disponibilidad de pisos en Astaná (actualmente 6 complejos de 4 promotoras: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "Bot de Telegram 24/7 con arquitectura extensible para monitorear precios y disponibilidad de pisos en Astaná (actualmente 6 complejos de 4 promotoras: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Captura del bot de Telegram kvartiry_bot",
           highlights: [
             "JSON APIs directas con respaldo en Playwright, filtrado de locales no residenciales, control de lotes desaparecidos/devueltos y aislamiento de fallos por complejo.",
@@ -307,7 +307,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "Projet personnel · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot Telegram 24/7 à architecture extensible suivant les prix et disponibilités à Astana (actuellement 6 résidences de 4 promoteurs : Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "Bot Telegram 24/7 à architecture extensible suivant les prix et disponibilités à Astana (actuellement 6 résidences de 4 promoteurs : SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Capture du bot Telegram kvartiry_bot",
           highlights: [
             "JSON API directes avec repli Playwright, filtrage des locaux non résidentiels, suivi des lots disparus/revenus et isolation des erreurs par résidence.",
@@ -573,7 +573,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "Persönliches Projekt · 2026",
           title: "kvartiry-monitor",
           description:
-            "24/7-Telegram-Bot mit erweiterbarer Architektur zur Überwachung von Preisen und Verfügbarkeiten in Astana (aktuell 6 Anlagen von 4 Bauträgern: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "24/7-Telegram-Bot mit erweiterbarer Architektur zur Überwachung von Preisen und Verfügbarkeiten in Astana (aktuell 6 Anlagen von 4 Bauträgern: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Screenshot des Telegram-Bots kvartiry_bot",
           highlights: [
             "Direkte JSON-APIs mit Playwright-Fallback, Filterung von Gewerbeflächen, Tracking verschwundener/zurückgekehrter Einheiten und isolierter Fehlerbehandlung.",
@@ -839,7 +839,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "Projeto pessoal · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot de Telegram 24/7 com arquitetura extensível que monitora preços e disponibilidade em Astana (atualmente 6 empreendimentos de 4 construtoras: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "Bot de Telegram 24/7 com arquitetura extensível que monitora preços e disponibilidade em Astana (atualmente 6 empreendimentos de 4 construtoras: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Captura de tela do bot kvartiry_bot no Telegram",
           highlights: [
             "JSON APIs diretas com fallback em Playwright, filtragem de unidades não residenciais, rastreio de lotes removidos/retornados e isolamento de falhas.",
@@ -1105,7 +1105,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "Progetto personale · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot Telegram 24/7 con architettura estensibile per monitorare prezzi e disponibilità ad Astana (attualmente 6 complessi di 4 costruttori: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "Bot Telegram 24/7 con architettura estensibile per monitorare prezzi e disponibilità ad Astana (attualmente 6 complessi di 4 costruttori: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Screenshot del bot Telegram kvartiry_bot",
           highlights: [
             "JSON API dirette con fallback Playwright, filtro degli spazi non residenziali, tracciamento dei lotti scomparsi/rientrati e isolamento degli errori.",

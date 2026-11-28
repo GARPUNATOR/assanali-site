@@ -41,7 +41,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           meta: "Kişisel proje · 2026",
           title: "kvartiry-monitor",
           description:
-            "Astana’daki daire fiyatlarını ve stok durumunu 7/24 izleyen genişletilebilir mimarili Telegram botu (şu an 4 geliştiriciden 6 proje: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "Astana’daki daire fiyatlarını ve stok durumunu 7/24 izleyen genişletilebilir mimarili Telegram botu (şu an 4 geliştiriciden 6 proje: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "kvartiry_bot Telegram botu ekran görüntüsü",
           highlights: [
             "Playwright yedekli doğrudan JSON API’ler, konut dışı alan filtreleme, kaybolan/geri dönen ilan takibi ve proje bazlı hata izolasyonu.",
@@ -307,7 +307,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           meta: "Persoonlijk project · 2026",
           title: "kvartiry-monitor",
           description:
-            "24/7 Telegram-bot met uitbreidbare architectuur voor appartementprijzen en beschikbaarheid in Astana (momenteel 6 projecten van 4 ontwikkelaars: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "24/7 Telegram-bot met uitbreidbare architectuur voor appartementprijzen en beschikbaarheid in Astana (momenteel 6 projecten van 4 ontwikkelaars: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Screenshot van Telegram-bot kvartiry_bot",
           highlights: [
             "Directe JSON API’s met Playwright-fallback, filtering van niet-residentiële units, tracking van verdwenen/teruggekeerde kavels en geïsoleerde foutafhandeling.",
@@ -573,7 +573,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           meta: "Proyek pribadi · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot Telegram 24/7 dengan arsitektur yang mudah diperluas untuk memantau harga dan ketersediaan apartemen di Astana (saat ini 6 kompleks dari 4 pengembang: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "Bot Telegram 24/7 dengan arsitektur yang mudah diperluas untuk memantau harga dan ketersediaan apartemen di Astana (saat ini 6 kompleks dari 4 pengembang: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Tangkapan layar bot Telegram kvartiry_bot",
           highlights: [
             "JSON API langsung dengan fallback Playwright, penyaringan unit non-hunian, pelacakan unit hilang/kembali, dan isolasi error per kompleks.",
@@ -839,7 +839,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           meta: "Dự án cá nhân · 2026",
           title: "kvartiry-monitor",
           description:
-            "Bot Telegram 24/7 với kiến trúc dễ mở rộng theo dõi giá và tình trạng căn hộ tại Astana (hiện 6 khu phức hợp từ 4 chủ đầu tư: Baisal, IMPULSE. Sport, Abai City, Armandastar).",
+            "Bot Telegram 24/7 với kiến trúc dễ mở rộng theo dõi giá và tình trạng căn hộ tại Astana (hiện 6 khu phức hợp từ 4 chủ đầu tư: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Ảnh chụp bot Telegram kvartiry_bot",
           highlights: [
             "JSON API trực tiếp kèm Playwright dự phòng, lọc căn hộ phi nhà ở, theo dõi căn biến mất/quay lại và cô lập lỗi theo từng dự án.",
@@ -1105,7 +1105,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           meta: "โปรเจกต์ส่วนตัว · 2026",
           title: "kvartiry-monitor",
           description:
-            "บอท Telegram 24/7 สถาปัตยกรรมขยายต่อได้สำหรับติดตามราคาและความพร้อมห้องชุดในอัสตานา (ปัจจุบัน 6 โครงการจาก 4 ผู้พัฒนา: Baisal, IMPULSE. Sport, Abai City, Armandastar)",
+            "บอท Telegram 24/7 สถาปัตยกรรมขยายต่อได้สำหรับติดตามราคาและความพร้อมห้องชุดในอัสตานา (ปัจจุบัน 6 โครงการจาก 4 ผู้พัฒนา: SVOYDOM, BiGroup, Sat-Ns, Sensata)",
           imageAlt: "ภาพหน้าจอบอท Telegram kvartiry_bot",
           highlights: [
             "เชื่อมต่อ JSON API โดยตรงพร้อม Playwright สำรอง กรองพื้นที่ไม่ใช่ที่อยู่อาศัย ติดตามยูนิตที่หายไป/กลับมา และแยกข้อผิดพลาดรายโครงการ",
