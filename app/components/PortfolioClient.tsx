@@ -136,6 +136,7 @@ export default function PortfolioClient() {
   const navRef = useRef<HTMLElement | null>(null);
   const navLinkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
+  const contactHeadRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const lastFocusRef = useRef<HTMLElement | null>(null);
 
@@ -397,6 +398,39 @@ export default function PortfolioClient() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const heading = contactHeadRef.current;
+    if (!heading) return;
+
+    let width = window.innerWidth;
+    let top = heading.getBoundingClientRect().top;
+
+    const trackScroll = () => {
+      if (window.innerWidth === width) top = heading.getBoundingClientRect().top;
+    };
+
+    const keepHeadingInPlace = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+
+      if (top >= 0 && top < window.innerHeight) {
+        const shift = heading.getBoundingClientRect().top - top;
+        if (Math.abs(shift) > 1) {
+          window.scrollBy({ top: shift, behavior: "instant" });
+        }
+      }
+
+      top = heading.getBoundingClientRect().top;
+    };
+
+    window.addEventListener("scroll", trackScroll, { passive: true });
+    window.addEventListener("resize", keepHeadingInPlace);
+    return () => {
+      window.removeEventListener("scroll", trackScroll);
+      window.removeEventListener("resize", keepHeadingInPlace);
+    };
+  }, [lang, projectTab]);
+
   const t = CONTENT[lang];
   const currentLang = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
 
@@ -565,7 +599,7 @@ export default function PortfolioClient() {
 
               <h1 className="hero-title">
                 {t.hero.firstName}{" "}
-                <span className="hero-serif">{t.hero.lastName}</span>
+                <span className="hero-surname">{t.hero.lastName}</span>
               </h1>
 
               <p className="hero-role">{t.hero.role}</p>
@@ -873,7 +907,7 @@ export default function PortfolioClient() {
         <section id="contacts" className="section-band">
           <div className="container">
             <div className="contact-panel">
-              <div className="contact-head">
+              <div className="contact-head" ref={contactHeadRef}>
                 <h2>{t.contactsSection.heading}</h2>
                 <p>{t.contactsSection.subtext}</p>
               </div>

@@ -115,7 +115,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "Yerel Stüdyo · İstek Üzerine Video",
+          badge: "Yerel Stüdyo",
           links: [
             {
               label: "YouTube’da örneği izle",
@@ -153,12 +153,12 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
       interestsTitle: "Nelerle İlgileniyorum",
       interestsItems: [
         {
-          title: "AI Ajanları ve Modern Geliştirme",
-          text: "Yapay zekayı mimariden kod incelemeye ve hata avına kadar mühendislik ortağı olarak kullanmayı araştırıyorum.",
+          title: "Yazılım geliştirirken yapay zekâ",
+          text: "Projenin yapısını düşünürken, kodu incelerken veya bir hata ararken yapay zekâyı kullanmayı deniyorum.",
         },
         {
-          title: "Hızlı Ürün Prototipleme",
-          text: "Fikirleri 1–2 günde çalışan araçlara (botlar, web arayüzleri, otomasyon) dönüştürmeyi seviyorum.",
+          title: "Bir iki günde prototip",
+          text: "Bir iki günde çalışan bir şey ortaya çıkarmayı seviyorum: bir bot, bir ayrıştırıcı ya da küçük bir web sayfası. Böylece fikrin peşinden gitmeye değip değmediğini hemen görüyorum.",
         },
         {
           title: "UI/UX ve Görsel Medya",
@@ -381,7 +381,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "Lokale studio · Video's op aanvraag",
+          badge: "Lokale studio",
           links: [
             {
               label: "Bekijk voorbeeld op YouTube",
@@ -419,12 +419,12 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
       interestsTitle: "Wat mij interesseert",
       interestsItems: [
         {
-          title: "AI-agents & moderne ontwikkeling",
-          text: "Onderzoeken hoe AI als engineeringpartner werkt — van architectuur en code review tot bugfixes.",
+          title: "AI bij het programmeren",
+          text: "Ik probeer AI op verschillende momenten in te zetten: als ik bedenk hoe ik een project opzet, code nakijk of een bug zoek.",
         },
         {
-          title: "Snel producten prototypen",
-          text: "Ideeën in 1–2 dagen omzetten in werkende tools: bots, scrapers of webinterfaces.",
+          title: "Prototypes in een paar dagen",
+          text: "Ik vind het leuk om in een dag of twee iets werkends te bouwen: een bot, een parser of een kleine webpagina. Zo weet ik snel of het idee de moeite waard is.",
         },
         {
           title: "UI/UX & visuele media",
@@ -647,7 +647,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "Studio Lokal · Video Sesuai Permintaan",
+          badge: "Studio Lokal",
           links: [
             {
               label: "Tonton contoh di YouTube",
@@ -685,12 +685,12 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
       interestsTitle: "Yang Saya Minati",
       interestsItems: [
         {
-          title: "Agen AI & Pengembangan Modern",
-          text: "Mengeksplorasi AI sebagai mitra rekayasa — dari arsitektur dan code review hingga pencarian bug.",
+          title: "AI saat ngoding",
+          text: "Saya mencoba memakai AI di beberapa tahap: saat memikirkan struktur proyek, meninjau kode, atau mencari bug.",
         },
         {
-          title: "Prototipe Produk Cepat",
-          text: "Senang mengubah ide menjadi alat nyata dalam 1–2 hari: bot, scraper, atau antarmuka web.",
+          title: "Prototipe dalam satu-dua hari",
+          text: "Saya suka bikin sesuatu yang bisa langsung dicoba dalam satu-dua hari: bot, parser, atau halaman web sederhana. Dari situ saya cepat tahu apakah idenya layak diteruskan.",
         },
         {
           title: "UI/UX & Media Visual",
@@ -913,7 +913,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "Studio cục bộ · Gửi video theo yêu cầu",
+          badge: "Studio cục bộ",
           links: [
             {
               label: "Xem mẫu trên YouTube",
@@ -951,12 +951,12 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
       interestsTitle: "Điều tôi quan tâm",
       interestsItems: [
         {
-          title: "AI Agent & Phát triển hiện đại",
-          text: "Nghiên cứu cách dùng AI như một cộng sự kỹ thuật — từ kiến trúc, code review đến tìm lỗi.",
+          title: "AI khi lập trình",
+          text: "Tôi thử dùng AI ở nhiều khâu: lúc lên cấu trúc dự án, xem lại mã hoặc tìm lỗi.",
         },
         {
-          title: "Tạo nguyên mẫu sản phẩm nhanh",
-          text: "Thích biến ý tưởng thành công cụ chạy được trong 1–2 ngày: bot, scraper hoặc giao diện web.",
+          title: "Làm bản thử trong một hai ngày",
+          text: "Tôi thích làm ra thứ chạy được trong một hai ngày: một con bot, một trình phân tích cú pháp hay một trang web nhỏ. Nhờ vậy, tôi sớm biết ý tưởng có đáng làm tiếp không.",
         },
         {
           title: "UI/UX & Truyền thông thị giác",
@@ -1179,7 +1179,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "สตูดิโอในเครื่อง · ขอดูวิดีโอได้",
+          badge: "สตูดิโอในเครื่อง",
           links: [
             {
               label: "ดูตัวอย่างบน YouTube",
@@ -1217,12 +1217,12 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
       interestsTitle: "สิ่งที่ฉันสนใจ",
       interestsItems: [
         {
-          title: "AI Agents และการพัฒนาสมัยใหม่",
-          text: "ศึกษาการใช้ AI เป็นคู่คิดด้านวิศวกรรม ตั้งแต่สถาปัตยกรรม รีวิวโค้ด จนถึงการหาบั๊ก",
+          title: "ใช้ AI ตอนเขียนโปรแกรม",
+          text: "ผมลองใช้ AI หลายช่วง ทั้งตอนวางโครงโปรเจกต์ ตรวจโค้ด และหาบั๊ก",
         },
         {
-          title: "การสร้างต้นแบบโปรดักต์อย่างรวดเร็ว",
-          text: "ชอบเปลี่ยนไอเดียให้เป็นเครื่องมือที่ใช้งานได้จริงใน 1–2 วัน เช่น บอท หรือเว็บแอป",
+          title: "ทำต้นแบบในวันสองวัน",
+          text: "ผมชอบทำอะไรสักอย่างให้ใช้ได้จริงในวันสองวัน เช่น บอท ตัวแยกวิเคราะห์ข้อมูล หรือหน้าเว็บเล็ก ๆ จะได้รู้เร็วว่าไอเดียนั้นน่าทำต่อไหม",
         },
         {
           title: "UI/UX และสื่อภาพ",

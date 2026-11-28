@@ -115,7 +115,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "Estudio local · Vídeos bajo pedido",
+          badge: "Estudio local",
           links: [
             {
               label: "Ver ejemplo en YouTube",
@@ -153,12 +153,12 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       interestsTitle: "Qué me interesa",
       interestsItems: [
         {
-          title: "Agentes IA y desarrollo moderno",
-          text: "Exploro cómo usar la IA como compañero de ingeniería: arquitectura, revisión de código y detección de errores.",
+          title: "IA al programar",
+          text: "Pruebo a usar la IA en distintos momentos: al pensar cómo organizar un proyecto, revisar código o buscar un fallo.",
         },
         {
-          title: "Prototipado rápido de productos",
-          text: "Disfruto convertir una idea en una herramienta funcional en 1–2 días: bots, scrapers o interfaces web.",
+          title: "Prototipos en un par de días",
+          text: "Me gusta montar algo que funcione en uno o dos días: un bot, un analizador o una página sencilla. Así veo enseguida si vale la pena seguir con la idea.",
         },
         {
           title: "UI/UX y medios visuales",
@@ -381,7 +381,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "Studio local · Vidéos sur demande",
+          badge: "Studio local",
           links: [
             {
               label: "Voir un exemple sur YouTube",
@@ -419,12 +419,12 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       interestsTitle: "Ce qui m'intéresse",
       interestsItems: [
         {
-          title: "Agents IA et développement moderne",
-          text: "Explorer l'IA comme partenaire d'ingénierie : architecture, revue de code et chasse aux bugs.",
+          title: "L’IA dans le développement",
+          text: "J’essaie d’utiliser l’IA à différents moments : quand je réfléchis à la structure d’un projet, que je relis du code ou que je cherche un bug.",
         },
         {
-          title: "Prototypage rapide de produits",
-          text: "Transformer une idée en outil fonctionnel en 1–2 jours : bots, scrapers et interfaces web.",
+          title: "Des prototypes en deux jours",
+          text: "J’aime monter un truc qui marche en un jour ou deux : un bot, un parseur ou une petite page web. Je vois vite si l’idée vaut la peine d’être creusée.",
         },
         {
           title: "UI/UX et médias visuels",
@@ -647,7 +647,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "Lokales Studio · Videos auf Anfrage",
+          badge: "Lokales Studio",
           links: [
             {
               label: "Beispiel auf YouTube ansehen",
@@ -685,12 +685,12 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       interestsTitle: "Was mich interessiert",
       interestsItems: [
         {
-          title: "AI-Agenten & moderne Entwicklung",
-          text: "Ich erforsche, wie man KI als vollwertigen Entwicklungspartner einsetzt — von Architektur bis Bugfixing.",
+          title: "KI beim Programmieren",
+          text: "Ich probiere aus, wie mir KI beim Aufbau eines Projekts, bei der Durchsicht von Code oder bei der Fehlersuche helfen kann.",
         },
         {
-          title: "Schnelles Produkt-Prototyping",
-          text: "Ideen in 1–2 Tagen in funktionierende Tools verwandeln: Bots, Scraper oder Web-Interfaces.",
+          title: "Prototypen in ein bis zwei Tagen",
+          text: "Ich baue gern in ein bis zwei Tagen etwas, das funktioniert: einen Bot, einen Parser oder eine kleine Webseite. So merke ich schnell, ob sich die Idee lohnt.",
         },
         {
           title: "UI/UX & visuelle Medien",
@@ -913,7 +913,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "Estúdio local · Vídeos sob demanda",
+          badge: "Estúdio local",
           links: [
             {
               label: "Ver exemplo no YouTube",
@@ -951,12 +951,12 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       interestsTitle: "O que me interessa",
       interestsItems: [
         {
-          title: "Agentes de IA e desenvolvimento moderno",
-          text: "Exploro como usar IA como parceira de engenharia — da arquitetura e code review à busca de bugs.",
+          title: "IA na programação",
+          text: "Experimento usar IA em vários momentos: quando penso na estrutura de um projeto, reviso código ou procuro um bug.",
         },
         {
-          title: "Prototipagem rápida de produtos",
-          text: "Gosto de transformar ideias em ferramentas reais em 1–2 dias: bots, scrapers e interfaces web.",
+          title: "Protótipos em um ou dois dias",
+          text: "Gosto de montar algo que funcione em um ou dois dias: um bot, um parser ou uma página simples. Assim descubro logo se vale a pena seguir com a ideia.",
         },
         {
           title: "UI/UX e mídia visual",
@@ -1179,7 +1179,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "AI Agent Skills",
             "FFmpeg",
           ],
-          badge: "Studio locale · Video su richiesta",
+          badge: "Studio locale",
           links: [
             {
               label: "Guarda esempio su YouTube",
@@ -1217,12 +1217,12 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       interestsTitle: "Cosa mi interessa",
       interestsItems: [
         {
-          title: "Agenti AI e sviluppo moderno",
-          text: "Esploro come usare l'AI come partner ingegneristico: architettura, code review e ricerca bug.",
+          title: "L’IA nello sviluppo",
+          text: "Provo a usare l’IA in momenti diversi: quando penso a come strutturare un progetto, rivedo il codice o cerco un bug.",
         },
         {
-          title: "Prototipazione rapida di prodotti",
-          text: "Trasformare un'idea in uno strumento funzionante in 1–2 giorni: bot, scraper o interfacce web.",
+          title: "Prototipi in un paio di giorni",
+          text: "Mi piace mettere insieme qualcosa che funzioni in uno o due giorni: un bot, un parser o una piccola pagina web. Così capisco subito se vale la pena portare avanti l’idea.",
         },
         {
           title: "UI/UX e media visivi",
