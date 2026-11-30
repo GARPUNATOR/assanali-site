@@ -28,9 +28,9 @@ export interface LanguageOption {
 }
 
 export const LANGUAGES: LanguageOption[] = [
-  { code: "ru", flag: "🇷🇺", nativeName: "Русский", dir: "ltr" },
-  { code: "en", flag: "🇺🇸", nativeName: "English", dir: "ltr" },
   { code: "kk", flag: "🇰🇿", nativeName: "Қазақша", dir: "ltr" },
+  { code: "en", flag: "🇺🇸", nativeName: "English", dir: "ltr" },
+  { code: "ru", flag: "🇷🇺", nativeName: "Русский", dir: "ltr" },
   { code: "zh", flag: "🇨🇳", nativeName: "中文", dir: "ltr" },
   { code: "es", flag: "🇪🇸", nativeName: "Español", dir: "ltr" },
   { code: "hi", flag: "🇮🇳", nativeName: "हिन्दी", dir: "ltr" },
@@ -55,7 +55,20 @@ export interface ProjectItem {
   meta: string;
   title: string;
   description: string;
+  shortDescription?: string;
   imageAlt: string;
+  galleryAlt?: Partial<Record<
+    | "report"
+    | "menu"
+    | "zeroGravity"
+    | "commentPlans"
+    | "bakeryMenu"
+    | "bakeryAbout"
+    | "bakeryContacts"
+    | "bakeryRegister"
+    | "bakeryDark",
+    string
+  >>;
   highlights: string[];
   tags: string[];
   badge?: string;
@@ -69,7 +82,11 @@ export interface ProjectItem {
 export interface ContentDict {
   ui: {
     zoom: string;
+    previousPhoto: string;
+    nextPhoto: string;
     close: string;
+    details: string;
+    certificate: string;
     language: string;
   };
   nav: {
@@ -93,8 +110,6 @@ export interface ContentDict {
       locationValue: string;
       universityLabel: string;
       universityValue: string;
-      focusLabel: string;
-      focusValue: string;
       stackLabel: string;
       stackValue: string;
     };
@@ -121,7 +136,7 @@ export interface ContentDict {
   educationSection: {
     eyebrow: string;
     heading: string;
-    items: { title: string; period: string; desc: string }[];
+    items: { title: string; period: string; desc: string; link?: string }[];
     languagesTitle: string;
     languages: { name: string; level: string }[];
   };
@@ -135,7 +150,6 @@ export interface ContentDict {
     footnote: string;
   };
   footer: {
-    name: string;
     backToTop: string;
   };
 }

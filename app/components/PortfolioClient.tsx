@@ -1,11 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { CONTENT, LANGUAGES, Lang, ProjectItem } from "../data/content";
+import { CONTENT, LANGUAGES, Lang, ProjectItem, ContentDict } from "../data/content";
+import { LANGUAGE_KEY, SYSTEM_DARK_QUERY, THEME_KEY, readLanguage, readTheme, savePreference } from "../preferences";
 
 const SECTION_IDS = ["about", "projects", "interests", "education", "contacts"];
+const HERO_THEME_PHOTOS = {
+  dark: "/images/astana-baiterek-dark.webp",
+  light: "/images/astana-baiterek-light.webp",
+} as const;
 
 const PROJECT_GROUP_LABELS: Record<
   Lang,
@@ -33,15 +38,21 @@ const PROJECT_GROUP_LABELS: Record<
   th: { personal: "โปรเจกต์ส่วนตัว", university: "โปรเจกต์ในมหาวิทยาลัย" },
 };
 
-const PROJECT_IMAGES: Record<
-  ProjectItem["id"],
-  { src: string; label: string; width: number; height: number }
-> = {
+type ProjectImage = {
+  src: string;
+  width: number;
+  height: number;
+  altKey?: keyof NonNullable<ProjectItem["galleryAlt"]>;
+};
+type GalleryPhoto = ProjectImage & { alt: string };
+
+const PROJECT_IMAGES: Record<ProjectItem["id"], ProjectImage & { label: string }> = {
   kvartiry: {
-    src: "/images/kvartiry-bot.jpg",
+    src: "/images/kvartiry-bot-report.png",
     label: "Telegram Bot · Vercel Serverless",
-    width: 452,
-    height: 965,
+    width: 2276,
+    height: 1696,
+    altKey: "report",
   },
   bakery: {
     src: "/images/bakery-52.jpg",
@@ -63,20 +74,69 @@ const PROJECT_IMAGES: Record<
   },
 };
 
+const PROJECT_GALLERIES: Partial<Record<ProjectItem["id"], ProjectImage[]>> = {
+  kvartiry: [
+    { src: "/images/kvartiry-bot.jpg", width: 452, height: 965 },
+    PROJECT_IMAGES.kvartiry,
+    { src: "/images/kvartiry-bot-menu.png", width: 930, height: 1170, altKey: "menu" },
+  ],
+  bakery: [
+    PROJECT_IMAGES.bakery,
+    { src: "/images/bakery-52-menu.png", width: 2856, height: 1622, altKey: "bakeryMenu" },
+    { src: "/images/bakery-52-about.png", width: 2860, height: 1624, altKey: "bakeryAbout" },
+    { src: "/images/bakery-52-contacts.png", width: 2860, height: 1624, altKey: "bakeryContacts" },
+    { src: "/images/bakery-52-register.png", width: 2858, height: 1622, altKey: "bakeryRegister" },
+    { src: "/images/bakery-52-dark.png", width: 2852, height: 1626, altKey: "bakeryDark" },
+  ],
+  youtube: [
+    PROJECT_IMAGES.youtube,
+    { src: "/images/youtube-studio-zero-gravity.png", width: 866, height: 1528, altKey: "zeroGravity" },
+    { src: "/images/youtube-studio-comment-plans.png", width: 858, height: 1530, altKey: "commentPlans" },
+  ],
+};
+
+function projectImageAlt(project: ProjectItem, image: ProjectImage) {
+  return (image.altKey && project.galleryAlt?.[image.altKey]) || project.imageAlt;
+}
+
+const MOBILE_NAV_ICONS: Record<string, React.ReactNode> = {
+  about: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
+  projects: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 9h18M8 4v5" />
+    </>
+  ),
+  interests: (
+    <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z" />
+  ),
+  education: (
+    <>
+      <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+      <path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" />
+    </>
+  ),
+  contacts: (
+    <>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </>
+  ),
+};
+
 function ProjectPreview({
   project,
-  zoomLabel,
+  detailsLabel,
   onOpen,
 }: {
   project: ProjectItem;
-  zoomLabel: string;
-  onOpen: (img: {
-    src: string;
-    alt: string;
-    label: string;
-    width: number;
-    height: number;
-  }) => void;
+  detailsLabel: string;
+  onOpen: (opener: HTMLButtonElement) => void;
 }) {
   const meta = PROJECT_IMAGES[project.id];
 
@@ -89,70 +149,210 @@ function ProjectPreview({
 
       <button
         type="button"
-        className="preview-trigger"
-        onClick={() =>
-          onOpen({
-            src: meta.src,
-            alt: project.imageAlt,
-            label: meta.label,
-            width: meta.width,
-            height: meta.height,
-          })
-        }
-        aria-label={`${zoomLabel}: ${meta.label}`}
+        className="preview-frame"
+        aria-label={`${detailsLabel}: ${project.title}`}
+        onClick={(e) => onOpen(e.currentTarget)}
       >
         <Image
           src={meta.src}
-          alt={project.imageAlt}
+          alt={projectImageAlt(project, meta)}
           width={meta.width}
           height={meta.height}
-          sizes="(max-width: 767px) 100vw, 344px"
+          sizes="(width < 820px) 100vw, 344px"
           className={`preview-img preview-img--${project.id}`}
-          loading="lazy"
+          unoptimized={project.id === "kvartiry"}
+          loading={project.id === "kvartiry" ? "eager" : "lazy"}
         />
-        <span className="preview-zoom-pill">{zoomLabel} ↗</span>
       </button>
     </div>
   );
 }
 
-export default function PortfolioClient() {
-  const [lang, setLang] = useState<Lang>("ru");
+function PhotoNavigation({
+  selected,
+  count,
+  ui,
+  onStep,
+}: {
+  selected: number;
+  count: number;
+  ui: ContentDict["ui"];
+  onStep: (offset: number) => void;
+}) {
+  return (
+    <>
+      <span className="project-gallery-count" aria-live="polite" dir="ltr">
+        {selected + 1} / {count}
+      </span>
+      {[-1, 1].map((offset) => (
+        <button
+          key={offset}
+          type="button"
+          className="project-gallery-arrow"
+          data-step={offset < 0 ? "previous" : "next"}
+          aria-label={offset < 0 ? ui.previousPhoto : ui.nextPhoto}
+          onClick={() => onStep(offset)}
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d={offset < 0 ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
+          </svg>
+        </button>
+      ))}
+    </>
+  );
+}
+
+function ProjectGallery({
+  images,
+  selected,
+  ui,
+  direction,
+  onSelect,
+  onStep,
+  onZoom,
+}: {
+  images: GalleryPhoto[];
+  selected: number;
+  ui: ContentDict["ui"];
+  direction: "ltr" | "rtl";
+  onSelect: (index: number) => void;
+  onStep: (offset: number) => void;
+  onZoom: (opener: HTMLButtonElement) => void;
+}) {
+  const hasGallery = images.length > 1;
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const ignoreTapUntil = useRef(0);
+  const image = images[selected];
+  const rtl = direction === "rtl";
+
+  return (
+    <div className="project-modal-gallery">
+      <div className={hasGallery ? "project-gallery-stage has-gallery" : "project-gallery-stage"}>
+        <button
+          type="button"
+          className="project-modal-zoom"
+          aria-label={`${ui.zoom}: ${image.alt}`}
+          onClick={(e) => {
+            if (e.detail !== 0 && Date.now() < ignoreTapUntil.current) return;
+            onZoom(e.currentTarget);
+          }}
+          onTouchStart={hasGallery ? (e) => {
+            const touch = e.touches[0];
+            touchStart.current = { x: touch.clientX, y: touch.clientY };
+            ignoreTapUntil.current = 0;
+          } : undefined}
+          onTouchEnd={hasGallery ? (e) => {
+            const start = touchStart.current;
+            const touch = e.changedTouches[0];
+            touchStart.current = null;
+            if (!start || !touch) return;
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+            ignoreTapUntil.current = Date.now() + 400;
+            onStep((dx < 0 ? 1 : -1) * (rtl ? -1 : 1));
+          } : undefined}
+          onTouchCancel={() => { touchStart.current = null; }}
+        >
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes="(max-width: 767px) 100vw, 720px"
+            className="project-modal-img"
+          />
+          <span className="preview-zoom-pill" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <circle cx="10" cy="10" r="6" />
+              <path d="m14.5 14.5 5 5M7 10h6m-3-3v6" />
+            </svg>
+          </span>
+        </button>
+        {hasGallery && (
+          <PhotoNavigation selected={selected} count={images.length} ui={ui} onStep={onStep} />
+        )}
+      </div>
+      {hasGallery && (
+        <div className="project-gallery-thumbs">
+          {images.map((photo, index) => (
+            <button
+              key={photo.src}
+              type="button"
+              className="project-gallery-thumb"
+              aria-pressed={index === selected}
+              aria-label={photo.alt}
+              onClick={() => onSelect(index)}
+            >
+              <Image src={photo.src} alt="" width={photo.width} height={photo.height} sizes="88px" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function PortfolioClient({
+  initialLanguage,
+  initialTheme,
+}: {
+  initialLanguage?: Lang;
+  initialTheme?: "light" | "dark";
+}) {
+  const [lang, setLang] = useState<Lang>(initialLanguage ?? "en");
   const [langOpen, setLangOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">(initialTheme ?? "light");
+  const heroPhotos = useRef<Partial<Record<"light" | "dark", Promise<HTMLImageElement | null>>>>({});
+  const hasThemePreference = useRef(Boolean(initialTheme));
   const [activeSection, setActiveSection] = useState<string>("about");
+  const [detailsProject, setDetailsProject] = useState<ProjectItem | null>(
+    null
+  );
+  const detailsCloseRef = useRef<HTMLButtonElement | null>(null);
+  const detailsOpenerRef = useRef<HTMLButtonElement | null>(null);
   const [projectTab, setProjectTab] = useState<"personal" | "university">(
     "personal"
   );
-  const [lightbox, setLightbox] = useState<{
-    src: string;
-    alt: string;
-    label: string;
-    width: number;
-    height: number;
-  } | null>(null);
+  const [lightbox, setLightbox] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState(0);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const navLinkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const contactHeadRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const lastFocusRef = useRef<HTMLElement | null>(null);
+  const zoomButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    for (const theme of ["dark", "light"] as const) {
+      if (heroPhotos.current[theme]) continue;
+      const image = new window.Image();
+      image.src = HERO_THEME_PHOTOS[theme];
+      heroPhotos.current[theme] = image.decode().then(() => image, () => null);
+    }
+  }, []);
 
   const toggleTheme = useCallback(
     (e: React.MouseEvent<HTMLButtonElement>) => {
       const nextTheme: "light" | "dark" = theme === "dark" ? "light" : "dark";
       const doc = document as Document & {
-        startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+        startViewTransition?: (cb: () => Promise<void>) => { ready: Promise<void> };
       };
 
       const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
+      hasThemePreference.current = true;
+      savePreference(THEME_KEY, nextTheme);
+
+      const applyTheme = () => {
+        document.documentElement.classList.toggle("dark-theme", nextTheme === "dark");
+        setTheme(nextTheme);
+      };
 
       if (!doc.startViewTransition || prefersReducedMotion) {
-        setTheme(nextTheme);
+        applyTheme();
         return;
       }
 
@@ -164,14 +364,9 @@ export default function PortfolioClient() {
         Math.max(y, window.innerHeight - y)
       );
 
-      const transition = doc.startViewTransition(() => {
-        flushSync(() => {
-          setTheme(nextTheme);
-        });
-        document.documentElement.classList.toggle(
-          "dark-theme",
-          nextTheme === "dark"
-        );
+      const transition = doc.startViewTransition(async () => {
+        await heroPhotos.current[nextTheme];
+        flushSync(applyTheme);
       });
 
       transition.ready
@@ -307,42 +502,49 @@ export default function PortfolioClient() {
     };
   }, [lang, projectTab, updateNavIndicator]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const pendingLanguage = readLanguage(root.dataset.languagePending);
+    if (pendingLanguage) {
+      savePreference(LANGUAGE_KEY, pendingLanguage);
+      setLang(pendingLanguage);
+    }
+
+    if (initialTheme) return;
+
     try {
-      const saved = localStorage.getItem("portfolio_lang") as Lang | null;
-      if (saved && saved in CONTENT) {
-        setLang(saved);
-      }
-      const savedTheme = localStorage.getItem("portfolio_theme");
-      if (savedTheme === "dark" || savedTheme === "light") {
+      const savedTheme = readTheme(localStorage.getItem(THEME_KEY) ?? undefined);
+      if (savedTheme) {
+        hasThemePreference.current = true;
         setTheme(savedTheme);
-      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        setTheme("dark");
+        savePreference(THEME_KEY, savedTheme);
+        return;
       }
-    } catch {
-      // ignore storage access errors
-    }
-  }, []);
+    } catch {}
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark-theme", theme === "dark");
-    try {
-      localStorage.setItem("portfolio_theme", theme);
-    } catch {
-      // ignore storage access errors
-    }
-  }, [theme]);
+    const systemTheme = window.matchMedia(SYSTEM_DARK_QUERY);
+    const syncSystemTheme = () => {
+      if (hasThemePreference.current) return;
+      root.classList.toggle("dark-theme", systemTheme.matches);
+      setTheme(systemTheme.matches ? "dark" : "light");
+    };
 
-  useEffect(() => {
+    syncSystemTheme();
+    systemTheme.addEventListener("change", syncSystemTheme);
+    return () => systemTheme.removeEventListener("change", syncSystemTheme);
+  }, [initialTheme]);
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (root.dataset.languagePending && root.dataset.languagePending !== lang) return;
     const meta = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
     const dict = CONTENT[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = meta.dir;
+    root.lang = lang;
+    root.dir = meta.dir;
     document.title = `${dict.hero.firstName} ${dict.hero.lastName} — ${dict.hero.role}`;
-    try {
-      localStorage.setItem("portfolio_lang", lang);
-    } catch {
-      // ignore storage access errors
+    if (root.dataset.languagePending) {
+      delete root.dataset.languagePending;
+      document.dispatchEvent(new Event("portfolio:language-ready"));
     }
   }, [lang]);
 
@@ -369,34 +571,11 @@ export default function PortfolioClient() {
 
   useEffect(() => {
     if (!lightbox) return;
-    lastFocusRef.current = document.activeElement as HTMLElement | null;
     closeBtnRef.current?.focus();
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setLightbox(null);
-        return;
-      }
-      if (e.key === "Tab") {
-        e.preventDefault();
-        closeBtnRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      lastFocusRef.current?.focus();
+      zoomButtonRef.current?.focus();
     };
   }, [lightbox]);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     const heading = contactHeadRef.current;
@@ -431,8 +610,61 @@ export default function PortfolioClient() {
     };
   }, [lang, projectTab]);
 
+  useEffect(() => {
+    if (!detailsProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    detailsCloseRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      detailsOpenerRef.current?.focus();
+    };
+  }, [detailsProject]);
+
   const t = CONTENT[lang];
+  const detailsImage = detailsProject && PROJECT_IMAGES[detailsProject.id];
   const currentLang = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
+  const photos: GalleryPhoto[] = detailsProject && detailsImage
+    ? (PROJECT_GALLERIES[detailsProject.id] ?? [detailsImage])
+        .map((image) => ({
+          ...image,
+          alt: projectImageAlt(detailsProject, image),
+        }))
+    : [];
+  const activePhoto = photos[selectedPhoto];
+
+  const openProjectDetails = (project: ProjectItem, opener: HTMLButtonElement) => {
+    detailsOpenerRef.current = opener;
+    const cover = PROJECT_IMAGES[project.id];
+    const coverIndex = PROJECT_GALLERIES[project.id]?.findIndex(
+      (image) => image.src === cover.src
+    ) ?? 0;
+    setSelectedPhoto(Math.max(0, coverIndex));
+    setDetailsProject(project);
+  };
+
+  const stepPhoto = (offset: number) => {
+    setSelectedPhoto((index) => (index + offset + photos.length) % photos.length);
+  };
+
+  const handlePhotoDialogKey = (e: React.KeyboardEvent<HTMLDivElement>, close: () => void) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    } else if (photos.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      e.preventDefault();
+      stepPhoto((e.key === "ArrowRight" ? 1 : -1) * (currentLang.dir === "rtl" ? -1 : 1));
+    } else if (e.key === "Tab") {
+      const controls = e.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
+    }
+  };
 
   const navLinks = [
     { id: "about", label: t.nav.about },
@@ -445,7 +677,7 @@ export default function PortfolioClient() {
   return (
     <>
       <div className="header-wrap">
-        <header className={scrolled ? "site-header scrolled" : "site-header"}>
+        <header className="site-header">
           <div className="container header-inner">
           <a
             href="#top"
@@ -566,6 +798,7 @@ export default function PortfolioClient() {
                           isSelected ? "lang-option active" : "lang-option"
                         }
                         onClick={() => {
+                          savePreference(LANGUAGE_KEY, item.code);
                           setLang(item.code);
                           setLangOpen(false);
                         }}
@@ -682,12 +915,6 @@ export default function PortfolioClient() {
               </div>
               <div className="hero-card-row">
                 <span className="hero-card-label">
-                  {t.hero.card.focusLabel}
-                </span>
-                <span className="hero-card-val">{t.hero.card.focusValue}</span>
-              </div>
-              <div className="hero-card-row">
-                <span className="hero-card-label">
                   {t.hero.card.stackLabel}
                 </span>
                 <span className="hero-card-val hero-card-mono">
@@ -750,8 +977,8 @@ export default function PortfolioClient() {
                       <article key={project.id} className="project-card">
                         <ProjectPreview
                           project={project}
-                          zoomLabel={t.ui.zoom}
-                          onOpen={setLightbox}
+                          detailsLabel={t.ui.details}
+                          onOpen={(opener) => openProjectDetails(project, opener)}
                         />
 
                         <div className="project-body">
@@ -763,7 +990,18 @@ export default function PortfolioClient() {
                           </div>
 
                           <h3>{project.title}</h3>
-                          <p className="project-desc">{project.description}</p>
+                          <p
+                            className={
+                              project.shortDescription
+                                ? "project-desc project-desc--full"
+                                : "project-desc"
+                            }
+                          >
+                            {project.description}
+                          </p>
+                          {project.shortDescription && (
+                            <p className="project-desc project-desc--short">{project.shortDescription}</p>
+                          )}
 
                           <ul className="project-highlights">
                             {project.highlights.map((point, idx) => (
@@ -779,25 +1017,30 @@ export default function PortfolioClient() {
                             ))}
                           </div>
 
-                          {project.links.length > 0 && (
-                            <div className="project-links">
-                              {project.links.map((lnk) => (
-                                <a
-                                  key={lnk.label}
-                                  href={lnk.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className={
-                                    lnk.primary
-                                      ? "btn btn-primary btn-sm"
-                                      : "text-link"
-                                  }
-                                >
-                                  {lnk.label} ↗
-                                </a>
-                              ))}
-                            </div>
-                          )}
+                          <div className="project-links">
+                            {project.links.map((lnk) => (
+                              <a
+                                key={lnk.label}
+                                href={lnk.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={
+                                  lnk.primary
+                                    ? "btn btn-primary btn-sm"
+                                    : "text-link"
+                                }
+                              >
+                                {lnk.label} ↗
+                              </a>
+                            ))}
+                            <button
+                              type="button"
+                              className="project-more-btn"
+                              onClick={(e) => openProjectDetails(project, e.currentTarget)}
+                            >
+                              {t.ui.details}
+                            </button>
+                          </div>
                         </div>
                       </article>
                     ))}
@@ -885,6 +1128,18 @@ export default function PortfolioClient() {
                       <span className="edu-period">{edu.period}</span>
                     </div>
                     <p>{edu.desc}</p>
+                    {edu.link && (
+                      <div className="edu-link-row">
+                        <a
+                          href={edu.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-link"
+                        >
+                          {t.ui.certificate} ↗
+                        </a>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -997,45 +1252,184 @@ export default function PortfolioClient() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>{t.footer.name}</span>
-          <a href="#top" className="text-link">
+          <div className="footer-signature">
+            <span className="brand-badge" dir="ltr" aria-hidden="true">as.</span>
+            <span>
+              <bdi dir="ltr">© 2026</bdi>{" "}
+              <bdi>{t.hero.firstName} {t.hero.lastName}</bdi>
+            </span>
+          </div>
+          <a href="#top" className="footer-top-link">
             {t.footer.backToTop}
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 19V5m-5 5 5-5 5 5" />
+            </svg>
           </a>
         </div>
       </footer>
 
-      {lightbox && (
+      <nav className="mobile-nav" aria-label="Mobile navigation">
+        {navLinks.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className="mobile-nav-link"
+            suppressHydrationWarning
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {MOBILE_NAV_ICONS[item.id]}
+            </svg>
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+
+      {detailsProject && detailsImage && (
         <div
-          className="lightbox-overlay"
+          className="project-modal-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label={lightbox.label}
-          onClick={() => setLightbox(null)}
+          aria-label={detailsProject.title}
+          inert={Boolean(lightbox)}
+          onClick={() => setDetailsProject(null)}
         >
           <div
-            className="lightbox-dialog"
+            className="project-modal"
             onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => handlePhotoDialogKey(e, () => setDetailsProject(null))}
           >
-            <div className="lightbox-head">
-              <span className="lightbox-title">{lightbox.label}</span>
+            <div className="project-modal-head">
+              <span className="project-meta">{detailsProject.meta}</span>
               <button
-                ref={closeBtnRef}
+                ref={detailsCloseRef}
                 type="button"
-                className="lightbox-close"
-                onClick={() => setLightbox(null)}
+                className="project-modal-close"
+                onClick={() => setDetailsProject(null)}
                 aria-label={t.ui.close}
               >
                 ×
               </button>
             </div>
-            <Image
-              src={lightbox.src}
-              alt={lightbox.alt}
-              width={lightbox.width}
-              height={lightbox.height}
-              sizes="92vw"
-              className="lightbox-img"
-            />
+
+            <div className="project-modal-body">
+              <ProjectGallery
+                key={detailsProject.id}
+                images={photos}
+                selected={selectedPhoto}
+                ui={t.ui}
+                direction={currentLang.dir}
+                onSelect={setSelectedPhoto}
+                onStep={stepPhoto}
+                onZoom={(opener) => {
+                  zoomButtonRef.current = opener;
+                  setLightbox(true);
+                }}
+              />
+              <h3>{detailsProject.title}</h3>
+              {detailsProject.badge && (
+                <span className="project-badge">{detailsProject.badge}</span>
+              )}
+              <p className="project-desc">{detailsProject.description}</p>
+
+              <ul className="project-highlights">
+                {detailsProject.highlights.map((point, idx) => (
+                  <li key={idx}>{point}</li>
+                ))}
+              </ul>
+
+              <div className="tag-list">
+                {detailsProject.tags.map((tag) => (
+                  <span key={tag} className="tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {detailsProject.links.length > 0 && (
+                <div className="project-links">
+                  {detailsProject.links.map((lnk) => (
+                    <a
+                      key={lnk.label}
+                      href={lnk.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={
+                        lnk.primary ? "btn btn-primary btn-sm" : "text-link"
+                      }
+                    >
+                      {lnk.label} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {lightbox && detailsImage && activePhoto && (
+        <div
+          className="lightbox-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={detailsImage.label}
+          onClick={() => setLightbox(false)}
+        >
+          <div
+            className="lightbox-dialog"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => handlePhotoDialogKey(e, () => setLightbox(false))}
+          >
+            <div className="lightbox-head">
+              <span className="lightbox-title">{detailsImage.label}</span>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                className="lightbox-close"
+                onClick={() => setLightbox(false)}
+                aria-label={t.ui.close}
+              >
+                ×
+              </button>
+            </div>
+            <div className="lightbox-stage">
+              <Image
+                src={activePhoto.src}
+                alt={activePhoto.alt}
+                width={activePhoto.width}
+                height={activePhoto.height}
+                sizes="92vw"
+                className="lightbox-img"
+              />
+              {photos.length > 1 && (
+                <PhotoNavigation
+                  selected={selectedPhoto}
+                  count={photos.length}
+                  ui={t.ui}
+                  onStep={stepPhoto}
+                />
+              )}
+            </div>
           </div>
         </div>
       )}

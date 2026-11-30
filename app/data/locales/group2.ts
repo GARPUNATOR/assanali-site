@@ -2,7 +2,7 @@ import { ContentDict } from "../types";
 
 export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
   es: {
-    ui: { zoom: "Ampliar", close: "Cerrar", language: "Seleccionar idioma" },
+    ui: { zoom: "Ampliar", close: "Cerrar", details: "Detalles", certificate: "Certificado", language: "Seleccionar idioma", previousPhoto: "Foto anterior", nextPhoto: "Foto siguiente" },
     nav: {
       about: "Sobre mí",
       projects: "Proyectos",
@@ -11,11 +11,11 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       contacts: "Contacto",
     },
     hero: {
-      status: "Disponible para prácticas · AI Product Developer",
+      status: "Disponible para prácticas",
       firstName: "Assanali",
       lastName: "Shaimurat",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "Estudiante de 2.º año de Media Technologies en Astana IT University. Creo productos web, bots de Telegram y flujos de trabajo con IA — del diseño en interfaz al despliegue en Vercel.",
+      bio: "Creo productos web, bots de Telegram y flujos de trabajo con IA — del diseño en interfaz al despliegue en Vercel.",
       ctaProjects: "Ver proyectos",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -24,8 +24,6 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         locationValue: "Astaná, Kazajistán",
         universityLabel: "Universidad",
         universityValue: "Astana IT University · 2.º año",
-        focusLabel: "Enfoque",
-        focusValue: "Desarrollo AI · Web · Automatización",
         stackLabel: "Stack principal",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -40,9 +38,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Proyecto personal · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "Bot de Telegram 24/7 con arquitectura extensible para monitorear precios y disponibilidad de pisos en obra nueva en Astaná",
           description:
             "Bot de Telegram 24/7 con arquitectura extensible para monitorear precios y disponibilidad de pisos en Astaná (actualmente 6 complejos de 4 promotoras: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Captura del bot de Telegram kvartiry_bot",
+          galleryAlt: {
+            report: "Informe de disponibilidad y precios de pisos en el bot de Telegram",
+            menu: "Menú del bot de Telegram con ajustes de seguimiento",
+          },
           highlights: [
             "JSON APIs directas con respaldo en Playwright, filtrado de locales no residenciales, control de lotes desaparecidos/devueltos y aislamiento de fallos por complejo.",
             "Personalización multiusuario: selección de complejos por usuario, formatos de informe propios y resúmenes diarios filtrados.",
@@ -71,6 +75,13 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           description:
             "Sitio multipágina de panadería y cafetería con carrito, cuenta de usuario y micro-backend en Node.js para pagos de prueba.",
           imageAlt: "Captura de la página principal de Bakery-52",
+          galleryAlt: {
+            bakeryMenu: "Página del menú",
+            bakeryAbout: "Página sobre la panadería",
+            bakeryContacts: "Página de contacto",
+            bakeryRegister: "Formulario de registro",
+            bakeryDark: "Reseñas y selector del modo oscuro",
+          },
           highlights: [
             "Responsable del estilo visual, tema oscuro, menú y animaciones en todas las páginas, página principal, cuenta y validación de formularios de registro.",
             "Implementé el backend en Node.js con integración de Stripe PaymentIntents API para pagos de prueba.",
@@ -101,11 +112,16 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "I+D personal · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "Estudio de vídeo vertical 2D/SVG (1080×1920, 30 fps) en React + TypeScript + Remotion con pipeline de agentes IA.",
+            "Estudio de vídeo vertical 2D/SVG en React + TypeScript + Remotion con pipeline de agentes IA.",
           imageAlt: "Fotograma de vídeo vertical en React y Remotion",
+          galleryAlt: {
+            zeroGravity: "Fotograma de YouTube Shorts sobre diez segundos sin gravedad",
+            commentPlans: "Fotograma de YouTube Shorts sobre un presupuesto de 500 millones de dólares",
+          },
           highlights: [
-            "Rig modular de personaje, subtítulos cinéticos sincronizados con words.json y exportación con FFmpeg.",
-            "Flujo de agente IA (SKILL.md + bug-log.md) para evitar errores visuales repetitivos.",
+            "Biblioteca de assets: personaje con presets de poses, localizaciones 3D, HUD y subtítulos cinéticos sincronizados con words.json. Un episodio nuevo se monta con componentes listos y se exporta con FFmpeg.",
+            "Pipeline de agentes: guion, locución, prueba de 100–200 fotogramas, revisión visual y render. Cada bug se registra en bug-log.md para que la IA no lo repita en los siguientes episodios.",
+            "El vídeo final se sube a YouTube bajo demanda mediante la YouTube Data API.",
           ],
           tags: [
             "React",
@@ -114,6 +130,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Estudio local",
           links: [
@@ -176,8 +194,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           text: "Profundizar en fullstack con Next.js, bases de datos en tiempo real con Firebase y tareas en segundo plano con Trigger.dev.",
         },
         {
-          title: "Crecer a AI Product Engineer",
-          text: "Lanzar funciones a producción para una audiencia global (20+ idiomas) y aprender de un mentor.",
+          title: "Hacer más fiables las funciones de IA",
+          text: "Quiero aprender a comprobar las respuestas del modelo, detectar errores después del lanzamiento y permitir que los usuarios sigan trabajando aunque la IA falle.",
         },
       ],
     },
@@ -239,9 +257,22 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           desc: "Práctica intensiva en desarrollo Frontend (HTML5, CSS3, JavaScript, Bootstrap), fundamentos de Python y Java, y medios digitales (Blender y screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Curso práctico · 2026",
           desc: "Repositorios, ramas, fusiones y Pull Requests.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Curso práctico · 2026",
+          desc: "Diseño de tablas relacionales, relaciones entre datos y consultas SQL básicas en PostgreSQL.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Curso práctico · 2026",
+          desc: "Flujos de usuario, prototipado y principios clave del diseño de interfaces.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Idiomas",
@@ -263,12 +294,11 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         "Página creada con Next.js (App Router + TypeScript) y herramientas de IA, lista para Vercel.",
     },
     footer: {
-      name: "Shaimurat Assanali Yerlanuly · 2026",
-      backToTop: "Arriba ↑",
+      backToTop: "Arriba",
     },
   },
   fr: {
-    ui: { zoom: "Agrandir", close: "Fermer", language: "Choisir la langue" },
+    ui: { zoom: "Agrandir", close: "Fermer", details: "Détails", certificate: "Certificat", language: "Choisir la langue", previousPhoto: "Photo précédente", nextPhoto: "Photo suivante" },
     nav: {
       about: "À propos",
       projects: "Projets",
@@ -277,11 +307,11 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       contacts: "Contact",
     },
     hero: {
-      status: "Disponible pour un stage · AI Product Developer",
+      status: "Disponible pour un stage",
       firstName: "Assanali",
       lastName: "Shaimurat",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "Étudiant en 2e année de Media Technologies à Astana IT University. Je crée des produits web, des bots Telegram et des workflows IA — du design d'interface au déploiement sur Vercel.",
+      bio: "Je crée des produits web, des bots Telegram et des workflows IA — du design d'interface au déploiement sur Vercel.",
       ctaProjects: "Voir les projets",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -290,8 +320,6 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         locationValue: "Astana, Kazakhstan",
         universityLabel: "Université",
         universityValue: "Astana IT University · 2e année",
-        focusLabel: "Focus",
-        focusValue: "Développement IA · Web · Automation",
         stackLabel: "Stack principal",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -306,9 +334,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Projet personnel · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "Bot Telegram à l’architecture extensible qui suit 24 h/24 les prix et la disponibilité des appartements neufs à Astana",
           description:
             "Bot Telegram 24/7 à architecture extensible suivant les prix et disponibilités à Astana (actuellement 6 résidences de 4 promoteurs : SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Capture du bot Telegram kvartiry_bot",
+          galleryAlt: {
+            report: "Rapport sur la disponibilité et les prix des appartements dans le bot Telegram",
+            menu: "Menu du bot Telegram avec les réglages de suivi",
+          },
           highlights: [
             "JSON API directes avec repli Playwright, filtrage des locaux non résidentiels, suivi des lots disparus/revenus et isolation des erreurs par résidence.",
             "Personnalisation multi-utilisateurs : sélection des résidences, formats de rapport dédiés et résumés quotidiens filtrés.",
@@ -337,6 +371,13 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           description:
             "Site multipage de boulangerie-café avec panier, compte utilisateur et micro-backend Node.js pour les paiements de test.",
           imageAlt: "Capture de la page d'accueil de Bakery-52",
+          galleryAlt: {
+            bakeryMenu: "Page du menu",
+            bakeryAbout: "Page À propos de la boulangerie",
+            bakeryContacts: "Page de contact",
+            bakeryRegister: "Formulaire d’inscription",
+            bakeryDark: "Avis et bouton du mode sombre",
+          },
           highlights: [
             "Responsable du style visuel, du thème sombre, du menu et des animations sur toutes les pages, de l’accueil, de la page compte et de la validation des formulaires.",
             "Développé le backend Node.js avec intégration de l’API Stripe PaymentIntents pour les paiements de test.",
@@ -367,11 +408,16 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "R&D personnel · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "Studio vidéo vertical 2D/SVG (1080×1920, 30 fps) sous React + TypeScript + Remotion avec pipeline d'agents IA.",
+            "Studio vidéo vertical 2D/SVG sous React + TypeScript + Remotion avec pipeline d'agents IA.",
           imageAlt: "Image d'une vidéo verticale YouTube Shorts sous React et Remotion",
+          galleryAlt: {
+            zeroGravity: "Image d’un YouTube Short sur dix secondes sans gravité",
+            commentPlans: "Image d’un YouTube Short sur un budget de 500 millions de dollars",
+          },
           highlights: [
-            "Rig de personnage modulaire, sous-titres cinétiques synchronisés sur words.json et export FFmpeg.",
-            "Workflow d'agent IA (SKILL.md + bug-log.md) pour éviter les bugs visuels récurrents.",
+            "Bibliothèque d'assets : personnage avec presets de poses, lieux 3D, HUD et sous-titres cinétiques synchronisés avec words.json. Un nouvel épisode s'assemble à partir de composants prêts, export via FFmpeg.",
+            "Pipeline d'agents : scénario, voix off, test de 100–200 images, revue visuelle et rendu. Chaque bug est consigné dans bug-log.md pour que l'IA ne le répète pas dans les épisodes suivants.",
+            "La vidéo finale est envoyée sur YouTube à la demande via la YouTube Data API.",
           ],
           tags: [
             "React",
@@ -380,6 +426,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Studio local",
           links: [
@@ -442,8 +490,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           text: "Approfondir le fullstack Next.js, Firebase et les tâches d'arrière-plan avec Trigger.dev.",
         },
         {
-          title: "Évoluer vers AI Product Engineer",
-          text: "Livrer des fonctionnalités en production pour une audience internationale (20+ langues) avec un mentor.",
+          title: "Rendre les fonctionnalités d’IA plus fiables",
+          text: "Je veux apprendre à vérifier les réponses du modèle, à repérer les erreurs après le lancement et à permettre aux utilisateurs de continuer leur travail même si l’IA échoue.",
         },
       ],
     },
@@ -505,9 +553,22 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           desc: "Pratique intensive en développement Frontend (HTML5, CSS3, JavaScript, Bootstrap), bases de Python et Java, et médias numériques (Blender et screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Cours pratique · 2026",
           desc: "Dépôts, branches, fusions et Pull Requests.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Cours pratique · 2026",
+          desc: "Conception de tables relationnelles, relations entre données et requêtes SQL de base dans PostgreSQL.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Cours pratique · 2026",
+          desc: "Parcours utilisateurs, prototypage et principes essentiels de conception d'interfaces.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Langues",
@@ -529,12 +590,11 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         "Page conçue avec Next.js (App Router + TypeScript) et outils IA, prête pour Vercel.",
     },
     footer: {
-      name: "Shaimurat Assanali Yerlanuly · 2026",
-      backToTop: "Haut de page ↑",
+      backToTop: "Haut de page",
     },
   },
   de: {
-    ui: { zoom: "Vergrößern", close: "Schließen", language: "Sprache wählen" },
+    ui: { zoom: "Vergrößern", close: "Schließen", details: "Details", certificate: "Zertifikat", language: "Sprache wählen", previousPhoto: "Vorheriges Foto", nextPhoto: "Nächstes Foto" },
     nav: {
       about: "Über mich",
       projects: "Projekte",
@@ -543,11 +603,11 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       contacts: "Kontakt",
     },
     hero: {
-      status: "Offen für Praktikum · AI Product Developer",
+      status: "Offen für Praktikum",
       firstName: "Assanali",
       lastName: "Shaimurat",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "Student im 2. Studienjahr für Media Technologies an der Astana IT University. Ich entwickle Webprodukte, Telegram-Bots und AI-Workflows — vom UI-Design bis zum Vercel-Deployment.",
+      bio: "Ich entwickle Webprodukte, Telegram-Bots und AI-Workflows — vom UI-Design bis zum Vercel-Deployment.",
       ctaProjects: "Projekte ansehen",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -556,8 +616,6 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         locationValue: "Astana, Kasachstan",
         universityLabel: "Universität",
         universityValue: "Astana IT University · 2. Jahr",
-        focusLabel: "Fokus",
-        focusValue: "AI-Entwicklung · Web · Automatisierung",
         stackLabel: "Basis-Stack",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -572,9 +630,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Persönliches Projekt · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "24/7-Telegram-Bot mit erweiterbarer Architektur zur Überwachung von Preisen und Verfügbarkeit von Neubauwohnungen in Astana",
           description:
             "24/7-Telegram-Bot mit erweiterbarer Architektur zur Überwachung von Preisen und Verfügbarkeiten in Astana (aktuell 6 Anlagen von 4 Bauträgern: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Screenshot des Telegram-Bots kvartiry_bot",
+          galleryAlt: {
+            report: "Bericht zu Verfügbarkeit und Preisen von Wohnungen im Telegram-Bot",
+            menu: "Menü des Telegram-Bots mit Einstellungen zur Überwachung",
+          },
           highlights: [
             "Direkte JSON-APIs mit Playwright-Fallback, Filterung von Gewerbeflächen, Tracking verschwundener/zurückgekehrter Einheiten und isolierter Fehlerbehandlung.",
             "Multi-User-Personalisierung: individuelle Auswahl der Wohnanlagen, eigene Berichtsformate sowie gefilterte Tageszusammenfassungen.",
@@ -603,6 +667,13 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           description:
             "Mehrseitige Website einer Bäckerei mit Warenkorb, Benutzerkonto und Node.js-Backend für Testzahlungen.",
           imageAlt: "Screenshot der Startseite von Bakery-52",
+          galleryAlt: {
+            bakeryMenu: "Menüseite",
+            bakeryAbout: "Seite über die Bäckerei",
+            bakeryContacts: "Kontaktseite",
+            bakeryRegister: "Registrierungsformular",
+            bakeryDark: "Bewertungen und Schalter für den Dunkelmodus",
+          },
           highlights: [
             "Verantwortlich für visuelles Design, Dark Theme, Menü und Animationen auf allen Seiten sowie Startseite, Kontoseite und Registrierungsvalidierung.",
             "Backend in Node.js mit Integration der Stripe PaymentIntents API für Testzahlungen umgesetzt.",
@@ -633,11 +704,16 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "Eigenes R&D · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "Code-basiertes 2D/SVG-Videostudio (1080×1920, 30 fps) mit React + TypeScript + Remotion und eigenem AI-Agent-Workflow.",
+            "Code-basiertes 2D/SVG-Videostudio mit React + TypeScript + Remotion und eigenem AI-Agent-Workflow.",
           imageAlt: "Frame aus einem vertikalen Video mit React und Remotion",
+          galleryAlt: {
+            zeroGravity: "Standbild eines YouTube Shorts über zehn Sekunden ohne Schwerkraft",
+            commentPlans: "Standbild eines YouTube Shorts über ein Budget von 500 Millionen Dollar",
+          },
           highlights: [
-            "Modulares Charakter-Rig, kinetische Untertitel via words.json und FFmpeg-Export.",
-            "AI-Agent-Workflow (SKILL.md + bug-log.md) zur Vermeidung wiederkehrender Grafikfehler.",
+            "Asset-Bibliothek: Figur mit Pose-Presets, 3D-Locations, HUD und kinetische Untertitel, synchron zu words.json. Eine neue Folge entsteht aus fertigen Komponenten, Export über FFmpeg.",
+            "Agenten-Pipeline: Skript, Vertonung, Test mit 100–200 Frames, visuelle Prüfung und Render. Jeder Bug wird in bug-log.md festgehalten, damit die KI ihn in späteren Folgen nicht wiederholt.",
+            "Fertige Videos werden auf Anfrage über die YouTube Data API auf YouTube hochgeladen.",
           ],
           tags: [
             "React",
@@ -646,6 +722,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Lokales Studio",
           links: [
@@ -708,8 +786,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           text: "Vertiefung in Next.js Fullstack, Echtzeit-Datenbanken in Firebase und Background-Jobs mit Trigger.dev.",
         },
         {
-          title: "Wachstum zum AI Product Engineer",
-          text: "Features für ein internationales Publikum (20+ Sprachen) ausliefern und vom Mentor lernen.",
+          title: "KI-Funktionen zuverlässiger machen",
+          text: "Ich möchte lernen, wie ich Modellantworten prüfe, Fehler nach dem Start erkenne und dafür sorge, dass Nutzer auch dann weiterarbeiten können, wenn die KI scheitert.",
         },
       ],
     },
@@ -771,9 +849,22 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           desc: "Intensive Praxis in der Frontend-Entwicklung (HTML5, CSS3, JavaScript, Bootstrap), Grundlagen in Python und Java sowie digitale Medien (Blender und Screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Praxiskurs · 2026",
           desc: "Repositories, Branching, Merges und Pull Requests.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Praxiskurs · 2026",
+          desc: "Entwurf relationaler Tabellen, Datenbeziehungen und grundlegende SQL-Abfragen in PostgreSQL.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Praxiskurs · 2026",
+          desc: "Nutzerflüsse, Prototyping und grundlegende Prinzipien des Interface-Designs.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Sprachen",
@@ -795,12 +886,11 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         "Erstellt mit Next.js (App Router + TypeScript) und AI-Tools, bereit für Vercel.",
     },
     footer: {
-      name: "Shaimurat Assanali Yerlanuly · 2026",
-      backToTop: "Nach oben ↑",
+      backToTop: "Nach oben",
     },
   },
   pt: {
-    ui: { zoom: "Ampliar", close: "Fechar", language: "Selecionar idioma" },
+    ui: { zoom: "Ampliar", close: "Fechar", details: "Detalhes", certificate: "Certificado", language: "Selecionar idioma", previousPhoto: "Foto anterior", nextPhoto: "Próxima foto" },
     nav: {
       about: "Sobre mim",
       projects: "Projetos",
@@ -809,11 +899,11 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       contacts: "Contato",
     },
     hero: {
-      status: "Disponível para estágio · AI Product Developer",
+      status: "Disponível para estágio",
       firstName: "Assanali",
       lastName: "Shaimurat",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "Estudante do 2.º ano de Media Technologies na Astana IT University. Crio produtos web, bots do Telegram e fluxos de IA — do design de interface ao deploy na Vercel.",
+      bio: "Crio produtos web, bots do Telegram e fluxos de IA — do design de interface ao deploy na Vercel.",
       ctaProjects: "Ver projetos",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -822,8 +912,6 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         locationValue: "Astana, Cazaquistão",
         universityLabel: "Universidade",
         universityValue: "Astana IT University · 2.º ano",
-        focusLabel: "Foco",
-        focusValue: "Desenvolvimento IA · Web · Automação",
         stackLabel: "Stack principal",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -838,9 +926,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Projeto pessoal · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "Bot do Telegram com arquitetura extensível que monitora 24 horas por dia os preços e a disponibilidade de apartamentos novos em Astana",
           description:
             "Bot de Telegram 24/7 com arquitetura extensível que monitora preços e disponibilidade em Astana (atualmente 6 empreendimentos de 4 construtoras: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Captura de tela do bot kvartiry_bot no Telegram",
+          galleryAlt: {
+            report: "Relatório de disponibilidade e preços de apartamentos no bot do Telegram",
+            menu: "Menu do bot do Telegram com configurações de monitoramento",
+          },
           highlights: [
             "JSON APIs diretas com fallback em Playwright, filtragem de unidades não residenciais, rastreio de lotes removidos/retornados e isolamento de falhas.",
             "Personalização multiusuário: seleção de empreendimentos, formatos de relatório individuais e resumos diários filtrados.",
@@ -869,6 +963,13 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           description:
             "Site multipágina de padaria e cafeteria com carrinho, conta de usuário e micro-backend Node.js para pagamentos de teste.",
           imageAlt: "Captura da página inicial do Bakery-52",
+          galleryAlt: {
+            bakeryMenu: "Página do cardápio",
+            bakeryAbout: "Página sobre a padaria",
+            bakeryContacts: "Página de contato",
+            bakeryRegister: "Formulário de cadastro",
+            bakeryDark: "Avaliações e controle de modo escuro",
+          },
           highlights: [
             "Responsável pelo estilo visual, tema escuro, menu e animações em todas as páginas, página inicial, conta e validação de formulários de registro.",
             "Implementei o backend em Node.js com integração da API Stripe PaymentIntents para pagamentos de teste.",
@@ -899,11 +1000,16 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "P&D pessoal · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "Estúdio de vídeo vertical 2D/SVG (1080×1920, 30 fps) em React + TypeScript + Remotion com pipeline de agentes IA.",
+            "Estúdio de vídeo vertical 2D/SVG em React + TypeScript + Remotion com pipeline de agentes IA.",
           imageAlt: "Quadro de vídeo vertical no React e Remotion",
+          galleryAlt: {
+            zeroGravity: "Quadro de um YouTube Short sobre dez segundos sem gravidade",
+            commentPlans: "Quadro de um YouTube Short sobre um orçamento de 500 milhões de dólares",
+          },
           highlights: [
-            "Rig modular de personagem, legendas cinéticas sincronizadas com words.json e exportação com FFmpeg.",
-            "Workflow de agente IA (SKILL.md + bug-log.md) para eliminar bugs visuais recorrentes.",
+            "Biblioteca de assets: personagem com presets de poses, locais 3D, HUD e legendas cinéticas sincronizadas com words.json. Um novo episódio é montado com componentes prontos e exportado com FFmpeg.",
+            "Pipeline de agentes: roteiro, narração, teste de 100–200 quadros, revisão visual e render. Cada bug é registrado no bug-log.md para que a IA não o repita nos próximos episódios.",
+            "O vídeo final é enviado ao YouTube sob demanda pela YouTube Data API.",
           ],
           tags: [
             "React",
@@ -912,6 +1018,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Estúdio local",
           links: [
@@ -974,8 +1082,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           text: "Aprofundar em fullstack Next.js, banco de dados no Firebase e tarefas em segundo plano no Trigger.dev.",
         },
         {
-          title: "Crescer para AI Product Engineer",
-          text: "Lançar funcionalidades em produção para público global (20+ idiomas) e aprender com um mentor.",
+          title: "Tornar os recursos de IA mais confiáveis",
+          text: "Quero aprender a verificar as respostas do modelo, identificar erros após o lançamento e permitir que as pessoas continuem trabalhando mesmo quando a IA falhar.",
         },
       ],
     },
@@ -1037,9 +1145,22 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           desc: "Prática intensiva em desenvolvimento Frontend (HTML5, CSS3, JavaScript, Bootstrap), fundamentos de Python e Java e mídia digital (Blender e screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Curso prático · 2026",
           desc: "Repositórios, branches, merges e Pull Requests.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Curso prático · 2026",
+          desc: "Design de tabelas relacionais, relacionamentos de dados e consultas SQL básicas no PostgreSQL.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Curso prático · 2026",
+          desc: "Fluxos de usuário, prototipagem e princípios fundamentais de design de interfaces.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Idiomas",
@@ -1061,12 +1182,11 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         "Página feita com Next.js (App Router + TypeScript) e ferramentas de IA, pronta para a Vercel.",
     },
     footer: {
-      name: "Shaimurat Assanali Yerlanuly · 2026",
-      backToTop: "Topo ↑",
+      backToTop: "Topo",
     },
   },
   it: {
-    ui: { zoom: "Ingrandisci", close: "Chiudi", language: "Scegli la lingua" },
+    ui: { zoom: "Ingrandisci", close: "Chiudi", details: "Dettagli", certificate: "Certificato", language: "Scegli la lingua", previousPhoto: "Foto precedente", nextPhoto: "Foto successiva" },
     nav: {
       about: "Chi sono",
       projects: "Progetti",
@@ -1075,11 +1195,11 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
       contacts: "Contatti",
     },
     hero: {
-      status: "Disponibile per stage · AI Product Developer",
+      status: "Disponibile per stage",
       firstName: "Assanali",
       lastName: "Shaimurat",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "Studente al 2° anno di Media Technologies presso Astana IT University. Sviluppo prodotti web, bot Telegram e workflow AI — dal design dell'interfaccia al deploy su Vercel.",
+      bio: "Sviluppo prodotti web, bot Telegram e workflow AI — dal design dell'interfaccia al deploy su Vercel.",
       ctaProjects: "Vedi progetti",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -1088,8 +1208,6 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         locationValue: "Astana, Kazakistan",
         universityLabel: "Università",
         universityValue: "Astana IT University · 2° anno",
-        focusLabel: "Focus",
-        focusValue: "Sviluppo AI · Web · Automazione",
         stackLabel: "Stack principale",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -1104,9 +1222,15 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Progetto personale · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "Bot Telegram con architettura estensibile che monitora 24 ore su 24 prezzi e disponibilità degli appartamenti di nuova costruzione ad Astana",
           description:
             "Bot Telegram 24/7 con architettura estensibile per monitorare prezzi e disponibilità ad Astana (attualmente 6 complessi di 4 costruttori: SVOYDOM, BiGroup, Sat-Ns, Sensata).",
           imageAlt: "Screenshot del bot Telegram kvartiry_bot",
+          galleryAlt: {
+            report: "Riepilogo di disponibilità e prezzi degli appartamenti nel bot Telegram",
+            menu: "Menu del bot Telegram con le impostazioni di monitoraggio",
+          },
           highlights: [
             "JSON API dirette con fallback Playwright, filtro degli spazi non residenziali, tracciamento dei lotti scomparsi/rientrati e isolamento degli errori.",
             "Personalizzazione multi-utente: selezione dei complessi per utente, formati di report personalizzati e riepiloghi giornalieri filtrati.",
@@ -1135,6 +1259,13 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           description:
             "Sito multipagina di pasticceria e caffetteria con carrello, area personale e micro-backend Node.js per pagamenti di test.",
           imageAlt: "Screenshot della homepage di Bakery-52",
+          galleryAlt: {
+            bakeryMenu: "Pagina del menu",
+            bakeryAbout: "Pagina sul panificio",
+            bakeryContacts: "Pagina dei contatti",
+            bakeryRegister: "Modulo di registrazione",
+            bakeryDark: "Recensioni e selettore del tema scuro",
+          },
           highlights: [
             "Responsabile di stile visivo, tema scuro, menu e animazioni su tutte le pagine, homepage, pagina account e validazione dei moduli di registrazione.",
             "Realizzato il backend in Node.js con integrazione Stripe PaymentIntents API per pagamenti di test.",
@@ -1165,11 +1296,16 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           meta: "R&D personale · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "Studio video verticale 2D/SVG (1080×1920, 30 fps) in React + TypeScript + Remotion con pipeline di agenti AI.",
+            "Studio video verticale 2D/SVG in React + TypeScript + Remotion con pipeline di agenti AI.",
           imageAlt: "Fotogramma di video verticale in React e Remotion",
+          galleryAlt: {
+            zeroGravity: "Fotogramma di uno YouTube Short su dieci secondi senza gravità",
+            commentPlans: "Fotogramma di uno YouTube Short su un budget di 500 milioni di dollari",
+          },
           highlights: [
-            "Rig modulare del personaggio, sottotitoli cinetici sincronizzati con words.json ed export FFmpeg.",
-            "Workflow di agente AI (SKILL.md + bug-log.md) per evitare bug visivi ricorrenti.",
+            "Libreria di asset: personaggio con preset di pose, ambienti 3D, HUD e sottotitoli cinetici sincronizzati con words.json. Un nuovo episodio si assembla da componenti pronti, export con FFmpeg.",
+            "Pipeline di agenti: sceneggiatura, voce fuori campo, test di 100–200 fotogrammi, revisione visiva e render. Ogni bug viene registrato in bug-log.md, così l'AI non lo ripete negli episodi successivi.",
+            "Il video finale viene caricato su YouTube su richiesta tramite la YouTube Data API.",
           ],
           tags: [
             "React",
@@ -1178,6 +1314,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Studio locale",
           links: [
@@ -1240,8 +1378,8 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           text: "Approfondire il fullstack Next.js, database in tempo reale su Firebase e background job con Trigger.dev.",
         },
         {
-          title: "Crescere come AI Product Engineer",
-          text: "Rilasciare funzionalità in produzione per un pubblico internazionale (20+ lingue) con un mentor.",
+          title: "Rendere più affidabili le funzionalità di IA",
+          text: "Voglio imparare a verificare le risposte del modello, individuare gli errori dopo il rilascio e fare in modo che gli utenti possano continuare a lavorare anche quando l’IA non riesce a svolgere il compito.",
         },
       ],
     },
@@ -1303,9 +1441,22 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           desc: "Pratica intensiva nello sviluppo Frontend (HTML5, CSS3, JavaScript, Bootstrap), basi di Python e Java e media digitali (Blender e screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Corso pratico · 2026",
           desc: "Repository, branch, merge e Pull Request.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Corso pratico · 2026",
+          desc: "Progettazione di tabelle relazionali, relazioni tra dati e query SQL di base in PostgreSQL.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Corso pratico · 2026",
+          desc: "Flussi utente, prototipazione e principi fondamentali di progettazione delle interfacce.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Lingue",
@@ -1327,8 +1478,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
         "Pagina sviluppata con Next.js (App Router + TypeScript) e strumenti AI, pronta per Vercel.",
     },
     footer: {
-      name: "Shaimurat Assanali Yerlanuly · 2026",
-      backToTop: "Torna su ↑",
+      backToTop: "Torna su",
     },
   },
 };

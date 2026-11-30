@@ -2,7 +2,7 @@ import { ContentDict } from "../types";
 
 export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
   ru: {
-    ui: { zoom: "Увеличить", close: "Закрыть", language: "Выбор языка" },
+    ui: { zoom: "Увеличить", close: "Закрыть", details: "Подробнее", certificate: "Сертификат", language: "Выбор языка", previousPhoto: "Предыдущее фото", nextPhoto: "Следующее фото" },
     nav: {
       about: "Обо мне",
       projects: "Проекты",
@@ -11,11 +11,11 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
       contacts: "Контакты",
     },
     hero: {
-      status: "Открыт к стажировке · AI Product Developer",
+      status: "Открыт к стажировке",
       firstName: "Асанәлі",
       lastName: "Шаймурат",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "Студент 2 курса Astana IT University (Media Technologies). Создаю веб-продукты, Telegram-ботов и AI-пайплайны — от идеи и дизайна интерфейса до деплоя на Vercel.",
+      bio: "Создаю веб-продукты, Telegram-ботов и AI-пайплайны — от идеи и дизайна интерфейса до деплоя на Vercel.",
       ctaProjects: "Смотреть проекты",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -24,8 +24,6 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         locationValue: "Астана, Казахстан",
         universityLabel: "Университет",
         universityValue: "Astana IT University · 2 курс",
-        focusLabel: "Фокус",
-        focusValue: "AI-разработка · Web · Automation",
         stackLabel: "Базовый стек",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -40,10 +38,16 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Личный проект · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "24/7 Telegram-бот мониторинга цен и наличия квартир в новостройках Астаны с расширяемой архитектурой",
           description:
             "24/7 Telegram-бот мониторинга цен и наличия квартир в новостройках Астаны с расширяемой архитектурой (сейчас 6 ЖК от 4 застройщиков: SVOYDOM, BiGroup, Sat-Ns, Sensata) и интерактивным управлением в чате.",
           imageAlt:
             "Скриншот Telegram-бота kvartiry_bot со сводкой по ЖК Armandastar и кнопками управления",
+          galleryAlt: {
+            report: "Сводка по наличию и ценам квартир в Telegram-боте",
+            menu: "Меню Telegram-бота с настройками мониторинга",
+          },
           highlights: [
             "Прямые JSON API с резервным Playwright-фолбэком, фильтрацией нежилых помещений, учётом исчезнувших/вернувшихся лотов и изоляцией сбоев по каждому ЖК.",
             "Многопользовательская персонализация: выбор отслеживаемых ЖК, индивидуальные форматы отчётов и фильтрация авто-сводок и ручных обновлений.",
@@ -72,6 +76,13 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           description:
             "Многостраничный сайт кондитерской и кофейни с корзиной, личным кабинетом и микро-бэкендом на Node.js для приёма тестовых платежей.",
           imageAlt: "Скриншот главной страницы многостраничного сайта Bakery-52",
+          galleryAlt: {
+            bakeryMenu: "Страница меню",
+            bakeryAbout: "Страница «О пекарне»",
+            bakeryContacts: "Страница контактов",
+            bakeryRegister: "Форма регистрации",
+            bakeryDark: "Отзывы и переключатель тёмной темы",
+          },
           highlights: [
             "Отвечал за визуальный стиль, тёмную тему, меню и анимации на всех страницах, главную страницу, личный кабинет и валидацию форм регистрации.",
             "Реализовал серверную часть на Node.js с интеграцией Stripe PaymentIntents API для приёма тестовых платежей.",
@@ -102,12 +113,17 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Личный R&D-проект · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "Программная 2D/SVG-видеостудия (1080×1920, 30 fps) на React + TypeScript + Remotion с собственным пайплайном AI-разработки.",
+            "Программная 2D/SVG-видеостудия на React + TypeScript + Remotion с собственным пайплайном AI-разработки.",
           imageAlt:
             "Кадр из вертикального видео YouTube Shorts на React и Remotion",
+          galleryAlt: {
+            zeroGravity: "Кадр YouTube Shorts про десять секунд без гравитации",
+            commentPlans: "Кадр YouTube Shorts про бюджет в 500 миллионов долларов",
+          },
           highlights: [
-            "Модульный риг персонажа, кинетические субтитры с синхронизацией по words.json и экспорт через FFmpeg.",
-            "Выстроил агентский workflow (SKILL.md + самообновляемый bug-log.md), чтобы ИИ не повторял визуальные баги между эпизодами.",
+            "Библиотека ассетов: персонаж с пресетами поз, 3D-локации, HUD и кинетические субтитры по words.json. Новый эпизод собирается из готовых компонентов, экспорт идёт через FFmpeg.",
+            "Агентский пайплайн: сценарий, озвучка, тест 100–200 кадров, визуальный ревью и рендер. Каждый баг пишется в bug-log.md, и ИИ не повторяет его в следующих эпизодах.",
+            "Готовое видео загружается на YouTube через YouTube Data API по запросу.",
           ],
           tags: [
             "React",
@@ -116,6 +132,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Локальная студия",
           links: [
@@ -178,8 +196,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           text: "Углубиться в современный fullstack на Next.js, работу с реальной БД/аутентификацией в Firebase и фоновые задачи на Trigger.dev.",
         },
         {
-          title: "Путь до AI Product Engineer",
-          text: "Доводить фичи до продакшена для международной аудитории (20+ языков), работать с полноценным Stripe (Checkout + webhooks) и перенимать опыт наставника.",
+          title: "Делать ИИ-функции надёжнее",
+          text: "Хочу разобраться, как проверять ответы модели, замечать ошибки после запуска и делать так, чтобы пользователь мог продолжить работу, даже если ИИ не справился.",
         },
       ],
     },
@@ -241,9 +259,22 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           desc: "Интенсивная практика по Frontend-разработке (HTML5, CSS3, JavaScript, Bootstrap), основы программирования на Python и Java, работа с цифровыми медиа (Blender и screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Практический курс · 2026",
           desc: "Работа с репозиториями, ветвлением, слияниями, разрешением конфликтов и Pull Request'ами.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Практический курс · 2026",
+          desc: "Проектирование реляционных таблиц, связи между данными и базовые SQL-запросы в PostgreSQL.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Практический курс · 2026",
+          desc: "Пользовательские сценарии, прототипирование и базовые принципы проектирования интерфейсов.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Языки",
@@ -265,12 +296,11 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         "Страница собрана на Next.js (App Router + TypeScript) с использованием AI-инструментов и подготовлена к деплою на Vercel.",
     },
     footer: {
-      name: "Шаймурат Асанәлі Ерланұлы · 2026",
-      backToTop: "Наверх ↑",
+      backToTop: "Наверх",
     },
   },
   en: {
-    ui: { zoom: "Zoom", close: "Close", language: "Select language" },
+    ui: { zoom: "Zoom", close: "Close", details: "Details", certificate: "Certificate", language: "Select language", previousPhoto: "Previous photo", nextPhoto: "Next photo" },
     nav: {
       about: "About",
       projects: "Projects",
@@ -279,11 +309,11 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
       contacts: "Contacts",
     },
     hero: {
-      status: "Open to Internship · AI Product Developer",
+      status: "Open to Internship",
       firstName: "Assanali",
       lastName: "Shaimurat",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "2nd-year Media Technologies student at Astana IT University. I build web products, Telegram bots, and AI workflows — from interface design to Vercel production.",
+      bio: "I build web products, Telegram bots, and AI workflows — from interface design to Vercel production.",
       ctaProjects: "View Projects",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -292,8 +322,6 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         locationValue: "Astana, Kazakhstan",
         universityLabel: "University",
         universityValue: "Astana IT University · Year 2",
-        focusLabel: "Focus",
-        focusValue: "AI Development · Web · Automation",
         stackLabel: "Core Stack",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -308,10 +336,16 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Personal project · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "24/7 Telegram bot with an extensible architecture for monitoring apartment prices and availability in new developments in Astana",
           description:
             "24/7 Telegram bot monitoring apartment prices and availability in Astana with an extensible architecture (currently 6 complexes across 4 developers: SVOYDOM, BiGroup, Sat-Ns, Sensata) and interactive chat controls.",
           imageAlt:
             "Screenshot of kvartiry_bot in Telegram showing residential complex summary and inline controls",
+          galleryAlt: {
+            report: "Apartment availability and price report in the Telegram bot",
+            menu: "Telegram bot menu with monitoring settings",
+          },
           highlights: [
             "Direct JSON APIs with Playwright fallback, non-residential filtering, partial-catalog tracking (disappeared/returned lots), and isolated per-complex error handling.",
             "Multi-user personalization: per-user complex selection, custom report formats, and filtered daily auto-summaries and manual updates.",
@@ -340,6 +374,13 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           description:
             "Multi-page artisanal bakery & coffee shop website with a shopping cart, user account page, and a Node.js checkout micro-backend.",
           imageAlt: "Screenshot of the Bakery-52 multi-page website homepage",
+          galleryAlt: {
+            bakeryMenu: "Menu page",
+            bakeryAbout: "About the bakery page",
+            bakeryContacts: "Contact page",
+            bakeryRegister: "Registration form",
+            bakeryDark: "Reviews and dark mode switch",
+          },
           highlights: [
             "Designed the visual style, dark theme, navigation menu, and animations across all pages, plus the homepage, account page, and registration form validation.",
             "Built a Node.js backend integrating the Stripe PaymentIntents API for test payments.",
@@ -370,12 +411,17 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Personal R&D · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "Code-driven vertical 2D/SVG video studio (1080×1920, 30 fps) built with React + TypeScript + Remotion and a custom AI agent pipeline.",
+            "Code-driven vertical 2D/SVG video studio built with React + TypeScript + Remotion and a custom AI agent pipeline.",
           imageAlt:
             "Frame from a vertical YouTube Shorts video built with React and Remotion",
+          galleryAlt: {
+            zeroGravity: "YouTube Shorts frame about ten seconds without gravity",
+            commentPlans: "YouTube Shorts frame about a 500 million dollar budget",
+          },
           highlights: [
-            "Modular character rig, kinetic captions synced to words.json timestamps, and automated FFmpeg export.",
-            "Designed an AI agent workflow (SKILL.md + self-updating bug-log.md) to eliminate recurring visual bugs across episodes.",
+            "Asset library: a character with pose presets, 3D locations, HUD and kinetic captions synced to words.json. A new episode is assembled from ready-made components, exported via FFmpeg.",
+            "Agent pipeline: script, voiceover, 100–200 test frames, visual review and render. Every bug is logged in bug-log.md so the AI doesn't repeat it in later episodes.",
+            "Finished videos are uploaded to YouTube on demand via the YouTube Data API.",
           ],
           tags: [
             "React",
@@ -384,6 +430,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Local Studio",
           links: [
@@ -446,8 +494,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           text: "Go deep into production Next.js fullstack, real-time databases and auth in Firebase, and background jobs with Trigger.dev.",
         },
         {
-          title: "Growing into an AI Product Engineer",
-          text: "Ship features to production for an international audience (20+ languages), work with full Stripe Checkout/webhooks, and learn from a mentor.",
+          title: "Making AI features more reliable",
+          text: "I want to learn how to check model responses, spot errors after launch, and let users keep working even when the AI gets something wrong.",
         },
       ],
     },
@@ -509,9 +557,22 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           desc: "Intensive practice in Frontend development (HTML5, CSS3, JavaScript, Bootstrap), programming fundamentals in Python and Java, and digital media (Blender and screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Practical Course · 2026",
           desc: "Repositories, branching strategies, merges, conflict resolution, and Pull Requests.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Practical Course · 2026",
+          desc: "Relational table design, data relationships, and foundational SQL queries in PostgreSQL.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Practical Course · 2026",
+          desc: "User flows, wireframing, prototyping, and core principles of interface design.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Languages",
@@ -533,12 +594,11 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         "Built with Next.js (App Router + TypeScript) & AI tools, ready for Vercel deployment.",
     },
     footer: {
-      name: "Shaimurat Assanali Yerlanuly · 2026",
-      backToTop: "Back to top ↑",
+      backToTop: "Back to top",
     },
   },
   kk: {
-    ui: { zoom: "Үлкейту", close: "Жабу", language: "Тілді таңдау" },
+    ui: { zoom: "Үлкейту", close: "Жабу", details: "Толығырақ", certificate: "Сертификат", language: "Тілді таңдау", previousPhoto: "Алдыңғы сурет", nextPhoto: "Келесі сурет" },
     nav: {
       about: "Мен туралы",
       projects: "Жобалар",
@@ -547,11 +607,11 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
       contacts: "Байланыс",
     },
     hero: {
-      status: "Тағылымдамаға дайынмын · AI Product Developer",
+      status: "Тағылымдамаға дайынмын",
       firstName: "Асанәлі",
       lastName: "Шаймурат",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "Astana IT University (Media Technologies) 2-курс студентімін. Веб-өнімдер, Telegram-боттар және AI-пайплайндар жасаймын — идеядан Vercel-дегі продакшенге дейін.",
+      bio: "Веб-өнімдер, Telegram-боттар және AI-пайплайндар жасаймын — идеядан Vercel-дегі продакшенге дейін.",
       ctaProjects: "Жобаларды көру",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -560,8 +620,6 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         locationValue: "Астана, Қазақстан",
         universityLabel: "Университет",
         universityValue: "Astana IT University · 2-курс",
-        focusLabel: "Бағыт",
-        focusValue: "AI-әзірлеу · Web · Автоматтандыру",
         stackLabel: "Негізгі стек",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -576,9 +634,15 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Жеке жоба · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "Кеңейтілетін архитектурасы бар, Астанадағы жаңа тұрғын үйлердегі пәтерлердің бағасы мен қолжетімділігін тәулік бойы бақылайтын Telegram-бот",
           description:
             "Астанадағы жаңа құрылыстардағы пәтер бағасы мен қолжетімділігін 24/7 бақылайтын кеңейтілетін архитектуралы Telegram-бот (қазір 4 құрылыс салушының 6 ТК: SVOYDOM, BiGroup, Sat-Ns, Sensata) және чаттағы интерактивті басқару.",
           imageAlt: "kvartiry_bot Telegram-ботының интерфейсі мен статистикасы",
+          galleryAlt: {
+            report: "Telegram-боттағы пәтерлердің қолжетімділігі мен бағасы туралы есеп",
+            menu: "Мониторинг баптаулары бар Telegram-бот мәзірі",
+          },
           highlights: [
             "Тікелей JSON API + Playwright резервтік фолбэгі, тұрғын емес үй-жайларды сүзу, жоғалған/қайта оралған лоттарды есепке алу және ТК бойынша ақауларды оқшаулау.",
             "Көп пайдаланушылы персонализация: әр пайдаланушыға арналған ТК таңдауы, жеке есеп форматтары және күнделікті авто-жинақтарды сүзу.",
@@ -607,6 +671,13 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           description:
             "Себеті, жеке кабинеті және тесттік төлемдерді қабылдайтын Node.js микро-бэкенді бар наубайхана мен кофехананың көпбетті сайты.",
           imageAlt: "Bakery-52 сайтының басты беті",
+          galleryAlt: {
+            bakeryMenu: "Мәзір беті",
+            bakeryAbout: "Наубайхана туралы бет",
+            bakeryContacts: "Байланыс беті",
+            bakeryRegister: "Тіркелу формасы",
+            bakeryDark: "Пікірлер және қараңғы тақырыпты ауыстырғыш",
+          },
           highlights: [
             "Барлық беттердегі визуалды стильге, қараңғы темаға, мәзір мен анимацияларға, басты бетке, жеке кабинетке және тіркелу формаларын тексеруге жауап бердім.",
             "Тестілік төлемдерді қабылдау үшін Stripe PaymentIntents API интеграцияланған Node.js серверлік бөлігін жасадым.",
@@ -637,11 +708,16 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Жеке R&D жоба · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "React + TypeScript + Remotion негізіндегі 2D/SVG вертикалды видео-студиясы (1080×1920, 30 fps) және жеке AI-агенттік пайплайн.",
+            "React + TypeScript + Remotion негізіндегі 2D/SVG вертикалды видео-студиясы және жеке AI-агенттік пайплайн.",
           imageAlt: "React және Remotion арқылы жасалған YouTube Shorts кадры",
+          galleryAlt: {
+            zeroGravity: "Гравитациясыз он секунд туралы YouTube Shorts кадры",
+            commentPlans: "500 миллион доллар бюджеті туралы YouTube Shorts кадры",
+          },
           highlights: [
-            "Модульдік кейіпкер ригі, words.json бойынша синхрондалған кинетикалық субтитрлер және FFmpeg экспорты.",
-            "Визуалды қателердің қайталануын болдырмау үшін AI-агенттік workflow (SKILL.md + bug-log.md) құрдым.",
+            "Ассеттер кітапханасы: поза пресеттері бар кейіпкер, 3D-локациялар, HUD және words.json бойынша кинетикалық субтитрлер. Жаңа эпизод дайын компоненттерден жиналады, экспорт FFmpeg арқылы жүреді.",
+            "Агенттік пайплайн: сценарий, дыбыстау, 100–200 тест кадр, визуалды ревью және рендер. Әр баг bug-log.md файлына жазылады, сондықтан ЖИ оны келесі эпизодтарда қайталамайды.",
+            "Дайын бейне YouTube-қа YouTube Data API арқылы сұраныс бойынша жүктеледі.",
           ],
           tags: [
             "React",
@@ -650,6 +726,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Локалды студия",
           links: [
@@ -712,8 +790,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           text: "Next.js fullstack, Firebase дерекқоры/аутентификациясы және Trigger.dev фондық тапсырмаларын терең меңгеру.",
         },
         {
-          title: "AI Product Engineer деңгейіне өсу",
-          text: "Халықаралық аудиторияға (20+ тіл) фичалар шығарып, тәлімгерден тәжірибе алу.",
+          title: "ЖИ функцияларын сенімді ету",
+          text: "Модельдің жауаптарын тексеруді, өнім іске қосылғаннан кейін қателерді байқауды және ЖИ тапсырманы орындай алмаса да, пайдаланушының жұмысын жалғастыруына жағдай жасауды үйренгім келеді.",
         },
       ],
     },
@@ -775,9 +853,22 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           desc: "Frontend-әзірлеу бойынша қарқынды практика (HTML5, CSS3, JavaScript, Bootstrap), Python және Java бағдарламалау негіздері, цифрлық медиа (Blender және screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Тәжірибелік курс · 2026",
           desc: "Репозиторийлер, тармақтау, біріктіру және Pull Request-термен жұмыс.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Тәжірибелік курс · 2026",
+          desc: "Реляциялық кестелерді жобалау, деректер байланысы және PostgreSQL-дегі негізгі SQL сұраныстары.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Тәжірибелік курс · 2026",
+          desc: "Пайдаланушы сценарийлері, прототиптеу және интерфейстерді жобалаудың негізгі қағидалары.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Тілдер",
@@ -799,12 +890,11 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         "Бет Next.js (App Router + TypeScript) негізінде ЖИ-құралдармен жасалып, Vercel-ге дайындалды.",
     },
     footer: {
-      name: "Шаймурат Асанәлі Ерланұлы · 2026",
-      backToTop: "Жоғары ↑",
+      backToTop: "Жоғары",
     },
   },
   uk: {
-    ui: { zoom: "Збільшити", close: "Закрити", language: "Вибір мови" },
+    ui: { zoom: "Збільшити", close: "Закрити", details: "Детальніше", certificate: "Сертифікат", language: "Вибір мови", previousPhoto: "Попереднє фото", nextPhoto: "Наступне фото" },
     nav: {
       about: "Про мене",
       projects: "Проєкти",
@@ -813,11 +903,11 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
       contacts: "Контакти",
     },
     hero: {
-      status: "Відкритий до стажування · AI Product Developer",
+      status: "Відкритий до стажування",
       firstName: "Асанәлі",
       lastName: "Шаймурат",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "Студент 2 курсу Astana IT University (Media Technologies). Створюю вебпродукти, Telegram-ботів та AI-пайплайни — від ідеї та дизайну інтерфейсу до деплою на Vercel.",
+      bio: "Створюю вебпродукти, Telegram-ботів та AI-пайплайни — від ідеї та дизайну інтерфейсу до деплою на Vercel.",
       ctaProjects: "Дивитися проєкти",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -826,8 +916,6 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         locationValue: "Астана, Казахстан",
         universityLabel: "Університет",
         universityValue: "Astana IT University · 2 курс",
-        focusLabel: "Фокус",
-        focusValue: "AI-розробка · Web · Automation",
         stackLabel: "Базовий стек",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -842,9 +930,15 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Особистий проєкт · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "Telegram-бот із розширюваною архітектурою для цілодобового моніторингу цін і наявності квартир у новобудовах Астани",
           description:
             "24/7 Telegram-бот моніторингу цін і наявності квартир у новобудовах Астани з розширюваною архітектурою (зараз 6 ЖК від 4 забудовників: SVOYDOM, BiGroup, Sat-Ns, Sensata) та інтерактивним керуванням у чаті.",
           imageAlt: "Скриншот Telegram-бота kvartiry_bot зі зведенням і кнопками",
+          galleryAlt: {
+            report: "Звіт про наявність і ціни квартир у Telegram-боті",
+            menu: "Меню Telegram-бота з налаштуваннями моніторингу",
+          },
           highlights: [
             "Прямі JSON API з резервним Playwright-фолбеком, фільтрацією нежитлових приміщень, обліком зниклих/повернутих лотів та ізоляцією збоїв по кожному ЖК.",
             "Багатокористувацька персоналізація: вибір ЖК для кожного користувача, індивідуальні формати звітів та фільтрація авто-зведень.",
@@ -873,6 +967,13 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           description:
             "Багатосторінковий сайт кондитерської та кав'ярні з кошиком, кабінетом і мікро-бекендом на Node.js для тестових платежів.",
           imageAlt: "Скриншот головної сторінки сайту Bakery-52",
+          galleryAlt: {
+            bakeryMenu: "Сторінка меню",
+            bakeryAbout: "Сторінка «Про пекарню»",
+            bakeryContacts: "Сторінка контактів",
+            bakeryRegister: "Форма реєстрації",
+            bakeryDark: "Відгуки й перемикач темної теми",
+          },
           highlights: [
             "Відповідав за візуальний стиль, темну тему, меню та анімації на всіх сторінках, головну сторінку, особистий кабінет і валідацію форм реєстрації.",
             "Реалізував серверну частину на Node.js з інтеграцією Stripe PaymentIntents API для прийому тестових платежів.",
@@ -903,11 +1004,16 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Власний R&D-проєкт · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "Програмна 2D/SVG-відеостудія (1080×1920, 30 fps) на React + TypeScript + Remotion із власним пайплайном AI-розробки.",
+            "Програмна 2D/SVG-відеостудія на React + TypeScript + Remotion із власним пайплайном AI-розробки.",
           imageAlt: "Кадр із вертикального відео YouTube Shorts на React і Remotion",
+          galleryAlt: {
+            zeroGravity: "Кадр YouTube Shorts про десять секунд без гравітації",
+            commentPlans: "Кадр YouTube Shorts про бюджет у 500 мільйонів доларів",
+          },
           highlights: [
-            "Модульний риг персонажа, кінетичні субтитри за words.json і експорт через FFmpeg.",
-            "Створив агентський workflow (SKILL.md + bug-log.md), щоб ШІ не повторював візуальні баги.",
+            "Бібліотека ассетів: персонаж із пресетами поз, 3D-локації, HUD і кінетичні субтитри за words.json. Новий епізод збирається з готових компонентів, експорт іде через FFmpeg.",
+            "Агентний пайплайн: сценарій, озвучення, тест 100–200 кадрів, візуальний ревʼю та рендер. Кожен баг записується в bug-log.md, і ШІ не повторює його в наступних епізодах.",
+            "Готове відео завантажується на YouTube через YouTube Data API за запитом.",
           ],
           tags: [
             "React",
@@ -916,6 +1022,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Локальна студія",
           links: [
@@ -978,8 +1086,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           text: "Поглибити знання fullstack на Next.js, БД/авторизації у Firebase та фонових задач на Trigger.dev.",
         },
         {
-          title: "Шлях до AI Product Engineer",
-          text: "Випускати фічі в продакшен для міжнародної аудиторії (20+ мов) і переймати досвід ментора.",
+          title: "Робити ШІ-функції надійнішими",
+          text: "Хочу розібратися, як перевіряти відповіді моделі, помічати помилки після запуску й давати користувачам змогу продовжити роботу, навіть якщо ШІ не впорався.",
         },
       ],
     },
@@ -1041,9 +1149,22 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           desc: "Інтенсивна практика з Frontend-розробки (HTML5, CSS3, JavaScript, Bootstrap), основи програмування на Python і Java, робота з цифровими медіа (Blender і screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Практичний курс · 2026",
           desc: "Робота з репозиторіями, гілками, злиттями та Pull Request'ами.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Практичний курс · 2026",
+          desc: "Проєктування реляційних таблиць, зв'язки між даними та базові SQL-запити в PostgreSQL.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Практичний курс · 2026",
+          desc: "Користувацькі сценарії, прототипування та базові принципи проєктування інтерфейсів.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Мови",
@@ -1065,12 +1186,11 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         "Сторінку створено на Next.js (App Router + TypeScript) за допомогою AI-інструментів і підготовлено до Vercel.",
     },
     footer: {
-      name: "Шаймурат Асанәлі Ерланұлы · 2026",
-      backToTop: "Догори ↑",
+      backToTop: "Догори",
     },
   },
   pl: {
-    ui: { zoom: "Powiększ", close: "Zamknij", language: "Wybierz język" },
+    ui: { zoom: "Powiększ", close: "Zamknij", details: "Szczegóły", certificate: "Certyfikat", language: "Wybierz język", previousPhoto: "Poprzednie zdjęcie", nextPhoto: "Następne zdjęcie" },
     nav: {
       about: "O mnie",
       projects: "Projekty",
@@ -1079,11 +1199,11 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
       contacts: "Kontakt",
     },
     hero: {
-      status: "Otwarty na staż · AI Product Developer",
+      status: "Otwarty na staż",
       firstName: "Assanali",
       lastName: "Shaimurat",
       role: "AI & Web Developer · Product Prototyping",
-      bio: "Student 2. roku Media Technologies na Astana IT University. Tworzę produkty webowe, boty Telegram oraz workflow AI — od projektu interfejsu po wdrożenie na Vercel.",
+      bio: "Tworzę produkty webowe, boty Telegram oraz workflow AI — od projektu interfejsu po wdrożenie na Vercel.",
       ctaProjects: "Zobacz projekty",
       ctaTelegram: "Telegram",
       ctaGithub: "GitHub",
@@ -1092,8 +1212,6 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         locationValue: "Astana, Kazachstan",
         universityLabel: "Uczelnia",
         universityValue: "Astana IT University · 2. rok",
-        focusLabel: "Fokus",
-        focusValue: "AI Development · Web · Automatyzacja",
         stackLabel: "Główny stack",
         stackValue: "Next.js · Vercel · Stripe · React/TS · Python",
       },
@@ -1108,9 +1226,15 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Projekt osobisty · 2026",
           title: "kvartiry-monitor",
+          shortDescription:
+            "Bot Telegram o rozszerzalnej architekturze, który całą dobę monitoruje ceny i dostępność mieszkań w nowych inwestycjach w Astanie",
           description:
             "Bot Telegram 24/7 monitorujący ceny i dostępność mieszkań w Astanie o rozszerzalnej architekturze (obecnie 6 osiedli od 4 deweloperów: SVOYDOM, BiGroup, Sat-Ns, Sensata) z obsługą z czatu.",
           imageAlt: "Zrzut ekranu bota Telegram kvartiry_bot",
+          galleryAlt: {
+            report: "Raport o dostępności i cenach mieszkań w bocie Telegram",
+            menu: "Menu bota Telegram z ustawieniami monitorowania",
+          },
           highlights: [
             "Bezpośrednie JSON API z fallbackiem Playwright, filtrowaniem lokali niemieszkalnych, śledzeniem znikających/powracających ofert i izolacją błędów per osiedle.",
             "Personalizacja dla wielu użytkowników: wybór obserwowanych osiedli, własne formaty raportów oraz filtrowanie dziennych podsumowań.",
@@ -1139,6 +1263,13 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           description:
             "Wielostronicowa strona piekarni i kawiarni z koszykiem, kontem użytkownika i mikro-backendem Node.js do płatności testowych.",
           imageAlt: "Zrzut ekranu strony głównej Bakery-52",
+          galleryAlt: {
+            bakeryMenu: "Strona menu",
+            bakeryAbout: "Strona o piekarni",
+            bakeryContacts: "Strona kontaktowa",
+            bakeryRegister: "Formularz rejestracji",
+            bakeryDark: "Opinie i przełącznik trybu ciemnego",
+          },
           highlights: [
             "Odpowiadałem za styl wizualny, ciemny motyw, menu i animacje na wszystkich stronach, stronę główną, panel konta oraz walidację formularzy rejestracji.",
             "Zaimplementowałem backend w Node.js z integracją Stripe PaymentIntents API do obsługi płatności testowych.",
@@ -1169,11 +1300,16 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           meta: "Własny R&D · 2026",
           title: "YouTube Shorts Studio",
           description:
-            "Programowalne studio wideo 2D/SVG (1080×1920, 30 fps) w React + TypeScript + Remotion z własnym pipeline’em AI.",
+            "Programowalne studio wideo 2D/SVG w React + TypeScript + Remotion z własnym pipeline’em AI.",
           imageAlt: "Kadr z pionowego wideo YouTube Shorts w React i Remotion",
+          galleryAlt: {
+            zeroGravity: "Kadr YouTube Shorts o dziesięciu sekundach bez grawitacji",
+            commentPlans: "Kadr YouTube Shorts o budżecie 500 milionów dolarów",
+          },
           highlights: [
-            "Modularny rig postaci, napisy kinetyczne zsynchronizowane z words.json i eksport przez FFmpeg.",
-            "Własny workflow agenta AI (SKILL.md + bug-log.md) eliminujący powtarzalne błędy wizualne.",
+            "Biblioteka assetów: postać z presetami póz, lokacje 3D, HUD i dynamiczne napisy zsynchronizowane z words.json. Nowy odcinek powstaje z gotowych komponentów, eksport przez FFmpeg.",
+            "Pipeline agentowy: scenariusz, lektor, test 100–200 klatek, wizualny przegląd i render. Każdy błąd trafia do bug-log.md, więc AI nie powtarza go w kolejnych odcinkach.",
+            "Gotowe wideo trafia na YouTube przez YouTube Data API na żądanie.",
           ],
           tags: [
             "React",
@@ -1182,6 +1318,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
             "SVG",
             "AI Agent Skills",
             "FFmpeg",
+            "YouTube Data API",
+            "Python",
           ],
           badge: "Studio lokalne",
           links: [
@@ -1244,8 +1382,8 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           text: "Zgłębić produkcyjny fullstack w Next.js, bazy i autoryzację w Firebase oraz zadania w tle w Trigger.dev.",
         },
         {
-          title: "Rozwój w kierunku AI Product Engineer",
-          text: "Wdrażać funkcje na produkcję dla międzynarodowych użytkowników (20+ języków) pod okiem mentora.",
+          title: "Zwiększanie niezawodności funkcji AI",
+          text: "Chcę się nauczyć, jak sprawdzać odpowiedzi modelu, wychwytywać błędy po wdrożeniu i umożliwiać użytkownikom dalszą pracę, nawet gdy AI sobie nie poradzi.",
         },
       ],
     },
@@ -1307,9 +1445,22 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           desc: "Intensywna praktyka z Frontendu (HTML5, CSS3, JavaScript, Bootstrap), podstawy programowania w Pythonie i Javie oraz media cyfrowe (Blender i screenwriting).",
         },
         {
-          title: "Introduction to Git and GitHub (IBM)",
+          title: "Getting Started with Git and GitHub (IBM)",
           period: "Kurs praktyczny · 2026",
           desc: "Repozytoria, gałęzie, scalanie zmian i Pull Requesty.",
+          link: "https://coursera.org/share/a5acbdb154a2df09d92738f72b6eb576",
+        },
+        {
+          title: "Database Design and Basic SQL in PostgreSQL (University of Michigan)",
+          period: "Kurs praktyczny · 2026",
+          desc: "Projektowanie tabel relacyjnych, relacje między danymi oraz podstawowe zapytania SQL w PostgreSQL.",
+          link: "https://coursera.org/share/5c5b9252e5f81adcc2ac5733d1acb7eb",
+        },
+        {
+          title: "Designing User Interfaces and Experiences (UI/UX) (IBM)",
+          period: "Kurs praktyczny · 2026",
+          desc: "Scenariusze użytkownika, prototypowanie oraz podstawowe zasady projektowania interfejsów.",
+          link: "https://coursera.org/share/719317d12e72b4f87ec62af885cd87b4",
         },
       ],
       languagesTitle: "Języki",
@@ -1331,8 +1482,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
         "Strona zbudowana w Next.js (App Router + TypeScript) z pomocą narzędzi AI, gotowa na Vercel.",
     },
     footer: {
-      name: "Shaimurat Assanali Yerlanuly · 2026",
-      backToTop: "Do góry ↑",
+      backToTop: "Do góry",
     },
   },
 };
