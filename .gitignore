@@ -19,3 +19,9 @@
 *.pem
 .env*
 !.env.example
+
+# Unused local assets
+/Bayterek Skyline Under Golden Clouds.png
+/Moody Nightfall Skyline with Baiterek Tower.png
+/public/images/astana-sky.webp
+/public/images/jersey-city-skyline.webp
