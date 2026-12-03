@@ -2,8 +2,10 @@ import { ContentDict } from "../types";
 
 export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
   es: {
-    ui: { zoom: "Ampliar", close: "Cerrar", details: "Detalles", certificate: "Certificado", language: "Seleccionar idioma", previousPhoto: "Foto anterior", nextPhoto: "Foto siguiente" },
+    ui: { zoom: "Ampliar", close: "Cerrar", details: "Detalles", certificate: "Certificado", language: "Seleccionar idioma", previousPhoto: "Foto anterior", nextPhoto: "Foto siguiente", darkMode: "Modo oscuro", galleryImageCount: "Imágenes en la galería: {count}" },
     nav: {
+      primaryLabel: "Navegación principal",
+      mobileLabel: "Navegación móvil",
       about: "Sobre mí",
       projects: "Proyectos",
       interests: "Intereses y metas",
@@ -38,6 +40,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Proyecto personal · 2026",
           title: "kvartiry-monitor",
+          contribution: "Automaticé la recopilación de precios y el envío de informes por Telegram.",
           shortDescription:
             "Bot de Telegram 24/7 con arquitectura extensible para monitorear precios y disponibilidad de pisos en obra nueva en Astaná",
           description:
@@ -72,6 +75,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "bakery",
           meta: "Proyecto en equipo · 2026",
           title: "Bakery-52",
+          contribution: "Desarrollé la interfaz e integré los pagos de prueba de Stripe.",
           description:
             "Sitio multipágina de panadería y cafetería con carrito, cuenta de usuario y micro-backend en Node.js para pagos de prueba.",
           imageAlt: "Captura de la página principal de Bakery-52",
@@ -111,6 +115,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "youtube",
           meta: "I+D personal · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Creé un flujo de producción de Shorts con React y Remotion.",
           description:
             "Estudio de vídeo vertical 2D/SVG en React + TypeScript + Remotion con pipeline de agentes IA.",
           imageAlt: "Fotograma de vídeo vertical en React y Remotion",
@@ -146,6 +151,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "computerstore",
           meta: "Proyecto universitario · 2026",
           title: "computerstoreproject",
+          contribution: "Desarrollé la API REST para productos y pedidos.",
           description:
             "Aplicación backend para una tienda de informática en Java y Spring Boot con base de datos PostgreSQL.",
           imageAlt: "Vista previa de Java Spring Boot y PostgreSQL para computerstoreproject",
@@ -298,8 +304,10 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
     },
   },
   fr: {
-    ui: { zoom: "Agrandir", close: "Fermer", details: "Détails", certificate: "Certificat", language: "Choisir la langue", previousPhoto: "Photo précédente", nextPhoto: "Photo suivante" },
+    ui: { zoom: "Agrandir", close: "Fermer", details: "Détails", certificate: "Certificat", language: "Choisir la langue", previousPhoto: "Photo précédente", nextPhoto: "Photo suivante", darkMode: "Mode sombre", galleryImageCount: "Nombre d’images dans la galerie : {count}" },
     nav: {
+      primaryLabel: "Navigation principale",
+      mobileLabel: "Navigation mobile",
       about: "À propos",
       projects: "Projets",
       interests: "Intérêts & buts",
@@ -334,6 +342,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Projet personnel · 2026",
           title: "kvartiry-monitor",
+          contribution: "J’ai automatisé la collecte des prix et l’envoi de rapports via Telegram.",
           shortDescription:
             "Bot Telegram à l’architecture extensible qui suit 24 h/24 les prix et la disponibilité des appartements neufs à Astana",
           description:
@@ -368,6 +377,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "bakery",
           meta: "Projet d'équipe · 2026",
           title: "Bakery-52",
+          contribution: "J’ai développé l’interface et intégré les paiements de test Stripe.",
           description:
             "Site multipage de boulangerie-café avec panier, compte utilisateur et micro-backend Node.js pour les paiements de test.",
           imageAlt: "Capture de la page d'accueil de Bakery-52",
@@ -407,6 +417,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "youtube",
           meta: "R&D personnel · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "J’ai créé un flux de production de Shorts avec React et Remotion.",
           description:
             "Studio vidéo vertical 2D/SVG sous React + TypeScript + Remotion avec pipeline d'agents IA.",
           imageAlt: "Image d'une vidéo verticale YouTube Shorts sous React et Remotion",
@@ -442,6 +453,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "computerstore",
           meta: "Projet universitaire · 2026",
           title: "computerstoreproject",
+          contribution: "J’ai développé l’API REST des produits et des commandes.",
           description:
             "Application backend pour un magasin informatique en Java et Spring Boot avec base de données PostgreSQL.",
           imageAlt: "Aperçu Java Spring Boot et PostgreSQL pour computerstoreproject",
@@ -594,8 +606,10 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
     },
   },
   de: {
-    ui: { zoom: "Vergrößern", close: "Schließen", details: "Details", certificate: "Zertifikat", language: "Sprache wählen", previousPhoto: "Vorheriges Foto", nextPhoto: "Nächstes Foto" },
+    ui: { zoom: "Vergrößern", close: "Schließen", details: "Details", certificate: "Zertifikat", language: "Sprache wählen", previousPhoto: "Vorheriges Foto", nextPhoto: "Nächstes Foto", darkMode: "Dunkelmodus", galleryImageCount: "Bilder in der Galerie: {count}" },
     nav: {
+      primaryLabel: "Hauptnavigation",
+      mobileLabel: "Mobile Navigation",
       about: "Über mich",
       projects: "Projekte",
       interests: "Interessen & Ziele",
@@ -630,6 +644,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Persönliches Projekt · 2026",
           title: "kvartiry-monitor",
+          contribution: "Ich habe die Preiserfassung und den Berichtversand per Telegram automatisiert.",
           shortDescription:
             "24/7-Telegram-Bot mit erweiterbarer Architektur zur Überwachung von Preisen und Verfügbarkeit von Neubauwohnungen in Astana",
           description:
@@ -664,6 +679,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "bakery",
           meta: "Teamprojekt · 2026",
           title: "Bakery-52",
+          contribution: "Ich habe die Oberfläche entwickelt und Stripe-Testzahlungen integriert.",
           description:
             "Mehrseitige Website einer Bäckerei mit Warenkorb, Benutzerkonto und Node.js-Backend für Testzahlungen.",
           imageAlt: "Screenshot der Startseite von Bakery-52",
@@ -703,6 +719,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "youtube",
           meta: "Eigenes R&D · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Ich habe einen Produktionsablauf für Shorts mit React und Remotion aufgebaut.",
           description:
             "Code-basiertes 2D/SVG-Videostudio mit React + TypeScript + Remotion und eigenem AI-Agent-Workflow.",
           imageAlt: "Frame aus einem vertikalen Video mit React und Remotion",
@@ -738,6 +755,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "computerstore",
           meta: "Universitätsprojekt · 2026",
           title: "computerstoreproject",
+          contribution: "Ich habe die REST-API für Produkte und Bestellungen entwickelt.",
           description:
             "Backend-Anwendung für einen Computer-Shop mit Java, Spring Boot und PostgreSQL-Datenbank.",
           imageAlt: "Java Spring Boot und PostgreSQL Vorschau für computerstoreproject",
@@ -890,8 +908,10 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
     },
   },
   pt: {
-    ui: { zoom: "Ampliar", close: "Fechar", details: "Detalhes", certificate: "Certificado", language: "Selecionar idioma", previousPhoto: "Foto anterior", nextPhoto: "Próxima foto" },
+    ui: { zoom: "Ampliar", close: "Fechar", details: "Detalhes", certificate: "Certificado", language: "Selecionar idioma", previousPhoto: "Foto anterior", nextPhoto: "Próxima foto", darkMode: "Modo escuro", galleryImageCount: "Imagens na galeria: {count}" },
     nav: {
+      primaryLabel: "Navegação principal",
+      mobileLabel: "Navegação móvel",
       about: "Sobre mim",
       projects: "Projetos",
       interests: "Interesses e metas",
@@ -926,6 +946,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Projeto pessoal · 2026",
           title: "kvartiry-monitor",
+          contribution: "Automatizei a coleta de preços e o envio de relatórios pelo Telegram.",
           shortDescription:
             "Bot do Telegram com arquitetura extensível que monitora 24 horas por dia os preços e a disponibilidade de apartamentos novos em Astana",
           description:
@@ -960,6 +981,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "bakery",
           meta: "Projeto em equipe · 2026",
           title: "Bakery-52",
+          contribution: "Desenvolvi a interface e integrei os pagamentos de teste do Stripe.",
           description:
             "Site multipágina de padaria e cafeteria com carrinho, conta de usuário e micro-backend Node.js para pagamentos de teste.",
           imageAlt: "Captura da página inicial do Bakery-52",
@@ -999,6 +1021,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "youtube",
           meta: "P&D pessoal · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Criei um fluxo de produção de Shorts com React e Remotion.",
           description:
             "Estúdio de vídeo vertical 2D/SVG em React + TypeScript + Remotion com pipeline de agentes IA.",
           imageAlt: "Quadro de vídeo vertical no React e Remotion",
@@ -1034,6 +1057,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "computerstore",
           meta: "Projeto universitário · 2026",
           title: "computerstoreproject",
+          contribution: "Desenvolvi a API REST de produtos e pedidos.",
           description:
             "Aplicação backend para loja de informática em Java e Spring Boot com banco de dados PostgreSQL.",
           imageAlt: "Prévia de Java Spring Boot e PostgreSQL para computerstoreproject",
@@ -1186,8 +1210,10 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
     },
   },
   it: {
-    ui: { zoom: "Ingrandisci", close: "Chiudi", details: "Dettagli", certificate: "Certificato", language: "Scegli la lingua", previousPhoto: "Foto precedente", nextPhoto: "Foto successiva" },
+    ui: { zoom: "Ingrandisci", close: "Chiudi", details: "Dettagli", certificate: "Certificato", language: "Scegli la lingua", previousPhoto: "Foto precedente", nextPhoto: "Foto successiva", darkMode: "Modalità scura", galleryImageCount: "Immagini nella galleria: {count}" },
     nav: {
+      primaryLabel: "Navigazione principale",
+      mobileLabel: "Navigazione mobile",
       about: "Chi sono",
       projects: "Progetti",
       interests: "Interessi e obiettivi",
@@ -1222,6 +1248,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "kvartiry",
           meta: "Progetto personale · 2026",
           title: "kvartiry-monitor",
+          contribution: "Ho automatizzato la raccolta dei prezzi e l’invio dei report via Telegram.",
           shortDescription:
             "Bot Telegram con architettura estensibile che monitora 24 ore su 24 prezzi e disponibilità degli appartamenti di nuova costruzione ad Astana",
           description:
@@ -1256,6 +1283,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "bakery",
           meta: "Progetto di team · 2026",
           title: "Bakery-52",
+          contribution: "Ho sviluppato l’interfaccia e integrato i pagamenti di prova Stripe.",
           description:
             "Sito multipagina di pasticceria e caffetteria con carrello, area personale e micro-backend Node.js per pagamenti di test.",
           imageAlt: "Screenshot della homepage di Bakery-52",
@@ -1295,6 +1323,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "youtube",
           meta: "R&D personale · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Ho creato un flusso di produzione di Shorts con React e Remotion.",
           description:
             "Studio video verticale 2D/SVG in React + TypeScript + Remotion con pipeline di agenti AI.",
           imageAlt: "Fotogramma di video verticale in React e Remotion",
@@ -1330,6 +1359,7 @@ export const GROUP_2: Record<"es" | "fr" | "de" | "pt" | "it", ContentDict> = {
           id: "computerstore",
           meta: "Progetto universitario · 2026",
           title: "computerstoreproject",
+          contribution: "Ho sviluppato l’API REST per prodotti e ordini.",
           description:
             "Applicazione backend per negozio di informatica in Java e Spring Boot con database PostgreSQL.",
           imageAlt: "Anteprima Java Spring Boot e PostgreSQL per computerstoreproject",

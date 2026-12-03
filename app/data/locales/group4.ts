@@ -2,8 +2,10 @@ import { ContentDict } from "../types";
 
 export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
   tr: {
-    ui: { zoom: "Büyüt", close: "Kapat", details: "Detaylar", certificate: "Sertifika", language: "Dil seçin", previousPhoto: "Önceki fotoğraf", nextPhoto: "Sonraki fotoğraf" },
+    ui: { zoom: "Büyüt", close: "Kapat", details: "Detaylar", certificate: "Sertifika", language: "Dil seçin", previousPhoto: "Önceki fotoğraf", nextPhoto: "Sonraki fotoğraf", darkMode: "Koyu mod", galleryImageCount: "Galerideki görsel sayısı: {count}" },
     nav: {
+      primaryLabel: "Ana gezinme",
+      mobileLabel: "Mobil gezinme",
       about: "Hakkımda",
       projects: "Projeler",
       interests: "İlgi & Hedefler",
@@ -38,6 +40,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "kvartiry",
           meta: "Kişisel proje · 2026",
           title: "kvartiry-monitor",
+          contribution: "Fiyat toplamayı ve Telegram üzerinden rapor göndermeyi otomatikleştirdim.",
           shortDescription:
             "Astana’daki yeni konut projelerinde daire fiyatlarını ve müsaitlik durumunu 7/24 izleyen, genişletilebilir mimariye sahip Telegram botu",
           description:
@@ -72,6 +75,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "bakery",
           meta: "Ekip Projesi · 2026",
           title: "Bakery-52",
+          contribution: "Arayüzü geliştirdim ve Stripe test ödemelerini entegre ettim.",
           description:
             "Sepet, kullanıcı hesabı ve test ödemeleri için Node.js mikro-backend içeren çok sayfalı pastane web sitesi.",
           imageAlt: "Bakery-52 ana sayfa ekran görüntüsü",
@@ -111,6 +115,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "youtube",
           meta: "Kişisel Ar-Ge · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "React ve Remotion ile bir Shorts üretim süreci kurdum.",
           description:
             "React + TypeScript + Remotion ve özel AI ajan iş akışı ile geliştirilmiş dikey 2D/SVG video stüdyosu.",
           imageAlt: "React ve Remotion dikey video karesi",
@@ -146,6 +151,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "computerstore",
           meta: "Üniversite projesi · 2026",
           title: "computerstoreproject",
+          contribution: "Ürünler ve siparişler için REST API geliştirdim.",
           description:
             "Java ve Spring Boot ile geliştirilmiş, PostgreSQL veritabanına bağlı bilgisayar mağazası backend uygulaması.",
           imageAlt: "computerstoreproject için Java Spring Boot ve PostgreSQL önizlemesi",
@@ -298,8 +304,10 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
     },
   },
   nl: {
-    ui: { zoom: "Vergroten", close: "Sluiten", details: "Details", certificate: "Certificaat", language: "Kies taal", previousPhoto: "Vorige foto", nextPhoto: "Volgende foto" },
+    ui: { zoom: "Vergroten", close: "Sluiten", details: "Details", certificate: "Certificaat", language: "Kies taal", previousPhoto: "Vorige foto", nextPhoto: "Volgende foto", darkMode: "Donkere modus", galleryImageCount: "Afbeeldingen in de galerij: {count}" },
     nav: {
+      primaryLabel: "Hoofdnavigatie",
+      mobileLabel: "Mobiele navigatie",
       about: "Over mij",
       projects: "Projecten",
       interests: "Interesses & doelen",
@@ -334,6 +342,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "kvartiry",
           meta: "Persoonlijk project · 2026",
           title: "kvartiry-monitor",
+          contribution: "Ik automatiseerde het verzamelen van prijzen en het versturen van rapporten via Telegram.",
           shortDescription:
             "Telegram-bot met uitbreidbare architectuur die 24/7 de prijzen en beschikbaarheid van nieuwbouwappartementen in Astana volgt",
           description:
@@ -368,6 +377,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "bakery",
           meta: "Teamproject · 2026",
           title: "Bakery-52",
+          contribution: "Ik bouwde de interface en integreerde testbetalingen via Stripe.",
           description:
             "Meerpagina-website voor een bakkerij met winkelwagen, gebruikersaccount en Node.js micro-backend voor testbetalingen.",
           imageAlt: "Screenshot van de Bakery-52 startpagina",
@@ -407,6 +417,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "youtube",
           meta: "Eigen R&D · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Ik bouwde een productieproces voor Shorts met React en Remotion.",
           description:
             "Codegedreven 2D/SVG-videostudio in React + TypeScript + Remotion met eigen AI-agentworkflow.",
           imageAlt: "Frame van verticale video in React en Remotion",
@@ -442,6 +453,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "computerstore",
           meta: "Universiteitsproject · 2026",
           title: "computerstoreproject",
+          contribution: "Ik bouwde de REST API voor producten en bestellingen.",
           description:
             "Backend-applicatie voor een computerwinkel gebouwd met Java en Spring Boot, gekoppeld aan PostgreSQL.",
           imageAlt: "Java Spring Boot en PostgreSQL voorbeeld voor computerstoreproject",
@@ -594,8 +606,10 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
     },
   },
   id: {
-    ui: { zoom: "Perbesar", close: "Tutup", details: "Detail", certificate: "Sertifikat", language: "Pilih bahasa", previousPhoto: "Foto sebelumnya", nextPhoto: "Foto berikutnya" },
+    ui: { zoom: "Perbesar", close: "Tutup", details: "Detail", certificate: "Sertifikat", language: "Pilih bahasa", previousPhoto: "Foto sebelumnya", nextPhoto: "Foto berikutnya", darkMode: "Mode gelap", galleryImageCount: "Jumlah gambar di galeri: {count}" },
     nav: {
+      primaryLabel: "Navigasi utama",
+      mobileLabel: "Navigasi seluler",
       about: "Tentang",
       projects: "Proyek",
       interests: "Minat & Tujuan",
@@ -630,6 +644,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "kvartiry",
           meta: "Proyek pribadi · 2026",
           title: "kvartiry-monitor",
+          contribution: "Saya mengotomatiskan pengumpulan harga dan pengiriman laporan lewat Telegram.",
           shortDescription:
             "Bot Telegram dengan arsitektur yang dapat diperluas untuk memantau harga dan ketersediaan apartemen baru di Astana selama 24 jam setiap hari",
           description:
@@ -664,6 +679,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "bakery",
           meta: "Proyek Tim · 2026",
           title: "Bakery-52",
+          contribution: "Saya membuat antarmuka dan mengintegrasikan pembayaran uji Stripe.",
           description:
             "Situs multi-halaman toko roti dan kopi dengan keranjang belanja, akun pengguna, dan micro-backend Node.js untuk pembayaran uji coba.",
           imageAlt: "Tangkapan layar halaman utama Bakery-52",
@@ -703,6 +719,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "youtube",
           meta: "R&D Pribadi · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Saya membuat alur produksi Shorts dengan React dan Remotion.",
           description:
             "Studio video vertikal 2D/SVG dengan React + TypeScript + Remotion dan alur agen AI.",
           imageAlt: "Frame video vertikal React dan Remotion",
@@ -738,6 +755,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "computerstore",
           meta: "Proyek kuliah · 2026",
           title: "computerstoreproject",
+          contribution: "Saya membuat REST API untuk produk dan pesanan.",
           description:
             "Aplikasi backend toko komputer yang dibangun dengan Java dan Spring Boot serta database PostgreSQL.",
           imageAlt: "Pratinjau Java Spring Boot dan PostgreSQL untuk computerstoreproject",
@@ -890,8 +908,10 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
     },
   },
   vi: {
-    ui: { zoom: "Phóng to", close: "Đóng", details: "Chi tiết", certificate: "Chứng chỉ", language: "Chọn ngôn ngữ", previousPhoto: "Ảnh trước", nextPhoto: "Ảnh tiếp theo" },
+    ui: { zoom: "Phóng to", close: "Đóng", details: "Chi tiết", certificate: "Chứng chỉ", language: "Chọn ngôn ngữ", previousPhoto: "Ảnh trước", nextPhoto: "Ảnh tiếp theo", darkMode: "Chế độ tối", galleryImageCount: "Số ảnh trong thư viện: {count}" },
     nav: {
+      primaryLabel: "Điều hướng chính",
+      mobileLabel: "Điều hướng trên thiết bị di động",
       about: "Giới thiệu",
       projects: "Dự án",
       interests: "Sở thích & Mục tiêu",
@@ -926,6 +946,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "kvartiry",
           meta: "Dự án cá nhân · 2026",
           title: "kvartiry-monitor",
+          contribution: "Tôi tự động hóa việc thu thập giá và gửi báo cáo qua Telegram.",
           shortDescription:
             "Bot Telegram có kiến trúc mở rộng được, theo dõi 24/7 giá và tình trạng còn căn tại các dự án căn hộ mới ở Astana",
           description:
@@ -960,6 +981,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "bakery",
           meta: "Dự án nhóm · 2026",
           title: "Bakery-52",
+          contribution: "Tôi xây dựng giao diện và tích hợp thanh toán thử nghiệm qua Stripe.",
           description:
             "Website tiệm bánh đa trang có giỏ hàng, tài khoản người dùng và micro-backend Node.js cho thanh toán thử nghiệm.",
           imageAlt: "Ảnh chụp trang chủ Bakery-52",
@@ -999,6 +1021,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "youtube",
           meta: "R&D cá nhân · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Tôi xây dựng quy trình sản xuất Shorts bằng React và Remotion.",
           description:
             "Studio video dọc 2D/SVG bằng React + TypeScript + Remotion với quy trình AI agent.",
           imageAlt: "Khung hình video dọc từ React và Remotion",
@@ -1034,6 +1057,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "computerstore",
           meta: "Dự án đại học · 2026",
           title: "computerstoreproject",
+          contribution: "Tôi xây dựng REST API cho sản phẩm và đơn hàng.",
           description:
             "Ứng dụng backend cho cửa hàng máy tính xây dựng bằng Java và Spring Boot, kết nối cơ sở dữ liệu PostgreSQL.",
           imageAlt: "Xem trước Java Spring Boot và PostgreSQL cho computerstoreproject",
@@ -1186,8 +1210,10 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
     },
   },
   th: {
-    ui: { zoom: "ขยาย", close: "ปิด", details: "รายละเอียด", certificate: "ใบรับรอง", language: "เลือกภาษา", previousPhoto: "รูปก่อนหน้า", nextPhoto: "รูปถัดไป" },
+    ui: { zoom: "ขยาย", close: "ปิด", details: "รายละเอียด", certificate: "ใบรับรอง", language: "เลือกภาษา", previousPhoto: "รูปก่อนหน้า", nextPhoto: "รูปถัดไป", darkMode: "โหมดมืด", galleryImageCount: "จำนวนภาพในแกลเลอรี: {count}" },
     nav: {
+      primaryLabel: "เมนูนำทางหลัก",
+      mobileLabel: "เมนูนำทางบนมือถือ",
       about: "เกี่ยวกับฉัน",
       projects: "โปรเจกต์",
       interests: "ความสนใจและเป้าหมาย",
@@ -1222,6 +1248,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "kvartiry",
           meta: "โปรเจกต์ส่วนตัว · 2026",
           title: "kvartiry-monitor",
+          contribution: "ทำให้การรวบรวมราคาและส่งรายงานผ่าน Telegram เป็นอัตโนมัติ",
           shortDescription:
             "บอท Telegram ที่มีสถาปัตยกรรมรองรับการขยาย ใช้ติดตามราคาและห้องชุดว่างในโครงการใหม่ที่อัสตานาตลอด 24 ชั่วโมง",
           description:
@@ -1256,6 +1283,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "bakery",
           meta: "โปรเจกต์ทีม · 2026",
           title: "Bakery-52",
+          contribution: "พัฒนาหน้าตาเว็บไซต์และเชื่อมระบบชำระเงินทดสอบของ Stripe",
           description:
             "เว็บไซต์ร้านเบเกอรี่และกาแฟหลายหน้า พร้อมตะกร้าสินค้า บัญชีผู้ใช้ และไมโครแบ็กเอนด์ Node.js สำหรับทดสอบการชำระเงิน",
           imageAlt: "ภาพหน้าจอหน้าแรกของ Bakery-52",
@@ -1295,6 +1323,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "youtube",
           meta: "R&D ส่วนตัว · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "สร้างขั้นตอนการผลิต Shorts ด้วย React และ Remotion",
           description:
             "สตูดิโอวิดีโอแนวตั้ง 2D/SVG ด้วย React + TypeScript + Remotion พร้อมเวิร์กโฟลว์ AI Agent",
           imageAlt: "เฟรมวิดีโอแนวตั้งจาก React และ Remotion",
@@ -1330,6 +1359,7 @@ export const GROUP_4: Record<"tr" | "nl" | "id" | "vi" | "th", ContentDict> = {
           id: "computerstore",
           meta: "โปรเจกต์มหาวิทยาลัย · 2026",
           title: "computerstoreproject",
+          contribution: "พัฒนา REST API สำหรับสินค้าและคำสั่งซื้อ",
           description:
             "แอปพลิเคชันแบ็กเอนด์ร้านคอมพิวเตอร์พัฒนาด้วย Java และ Spring Boot เชื่อมต่อฐานข้อมูล PostgreSQL",
           imageAlt: "ตัวอย่างสถาปัตยกรรม Java Spring Boot และ PostgreSQL สำหรับ computerstoreproject",

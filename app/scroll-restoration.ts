@@ -36,42 +36,15 @@ export const scrollRestorationScript = `
       document.getElementById(anchor)?.scrollIntoView({ behavior: "instant" });
     }
 
-    const mobileLinks = [...document.querySelectorAll(".mobile-nav-link")];
-    let mobileActive;
-    let frame = 0;
-    const syncMobileNav = () => {
-      frame = 0;
-      const probe = window.innerHeight * 0.4;
-      let current = "about";
-      for (const id of sections) {
-        const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= probe) current = id;
-      }
-      if (window.innerHeight + window.scrollY >= root.scrollHeight - 4) current = "contacts";
-      if (current === "skills") current = "interests";
-      if (current === mobileActive) return;
-      mobileActive = current;
-      for (const link of mobileLinks) {
-        if (link.hash === "#" + current) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      }
-    };
-    const scheduleMobileNav = () => {
-      if (!frame) frame = requestAnimationFrame(syncMobileNav);
-    };
-
     syncChrome();
-    syncMobileNav();
     root.removeAttribute("data-scroll-restoring");
 
     window.addEventListener("scroll", () => {
-      scheduleMobileNav();
       const scrolled = window.scrollY > 24;
       if (scrolled === root.hasAttribute("data-page-scrolled")) return;
       root.toggleAttribute("data-scroll-animate", scrolled && root.hasAttribute("data-scroll-ready"));
       updateChrome(scrolled);
     }, { passive: true });
-    window.addEventListener("resize", scheduleMobileNav);
 
     // Keep interrupted reloads from replacing the original position with a partially laid-out one.
     let keepRestoredPosition = restoreOnReload;
@@ -99,7 +72,6 @@ export const scrollRestorationScript = `
     window.addEventListener("pageshow", () => {
       if (restoreOnReload) history.scrollRestoration = "auto";
       syncChrome();
-      scheduleMobileNav();
     });
 
     const restoredY = window.scrollY;

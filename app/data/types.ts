@@ -56,6 +56,7 @@ export interface ProjectItem {
   title: string;
   description: string;
   shortDescription?: string;
+  contribution: string;
   imageAlt: string;
   galleryAlt?: Partial<Record<
     | "report"
@@ -88,8 +89,12 @@ export interface ContentDict {
     details: string;
     certificate: string;
     language: string;
+    darkMode: string;
+    galleryImageCount: string;
   };
   nav: {
+    primaryLabel: string;
+    mobileLabel: string;
     about: string;
     projects: string;
     interests: string;

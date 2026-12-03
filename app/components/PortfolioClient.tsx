@@ -7,6 +7,7 @@ import { CONTENT, LANGUAGES, Lang, ProjectItem, ContentDict } from "../data/cont
 import { LANGUAGE_KEY, SYSTEM_DARK_QUERY, THEME_KEY, readLanguage, readTheme, savePreference } from "../preferences";
 
 const SECTION_IDS = ["about", "projects", "interests", "education", "contacts"];
+const PROJECT_TABS = ["personal", "university"] as const;
 const HERO_THEME_PHOTOS = {
   dark: "/images/astana-baiterek-dark.webp",
   light: "/images/astana-baiterek-light.webp",
@@ -95,6 +96,10 @@ const PROJECT_GALLERIES: Partial<Record<ProjectItem["id"], ProjectImage[]>> = {
   ],
 };
 
+function projectGallery(id: ProjectItem["id"]) {
+  return PROJECT_GALLERIES[id] ?? [PROJECT_IMAGES[id]];
+}
+
 function projectImageAlt(project: ProjectItem, image: ProjectImage) {
   return (image.altKey && project.galleryAlt?.[image.altKey]) || project.imageAlt;
 }
@@ -131,26 +136,49 @@ const MOBILE_NAV_ICONS: Record<string, React.ReactNode> = {
 
 function ProjectPreview({
   project,
-  detailsLabel,
+  lang,
+  ui,
   onOpen,
 }: {
   project: ProjectItem;
-  detailsLabel: string;
+  lang: Lang;
+  ui: ContentDict["ui"];
   onOpen: (opener: HTMLButtonElement) => void;
 }) {
   const meta = PROJECT_IMAGES[project.id];
+  const count = new Intl.NumberFormat(lang).format(projectGallery(project.id).length);
+  const countDescription = ui.galleryImageCount.replace("{count}", count);
 
   return (
     <div className={`preview-box preview-box--${project.id}`}>
       <div className="preview-top">
         <span className={`preview-dot preview-dot--${project.id}`} />
         <span className="preview-label">{meta.label}</span>
+        <span className="preview-image-count" aria-hidden="true">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            focusable="false"
+          >
+            <rect x="7" y="3" width="14" height="14" rx="2" />
+            <path d="M17 21H5a2 2 0 0 1-2-2V7m4 7 4-4 3 3 2-2 5 5" />
+            <circle cx="16" cy="7" r=".75" fill="currentColor" stroke="none" />
+          </svg>
+          {count}
+        </span>
       </div>
 
       <button
         type="button"
         className="preview-frame"
-        aria-label={`${detailsLabel}: ${project.title}`}
+        aria-label={`${ui.details}: ${project.title}`}
+        aria-description={countDescription}
         onClick={(e) => onOpen(e.currentTarget)}
       >
         <Image
@@ -311,15 +339,18 @@ export default function PortfolioClient({
   );
   const detailsCloseRef = useRef<HTMLButtonElement | null>(null);
   const detailsOpenerRef = useRef<HTMLButtonElement | null>(null);
-  const [projectTab, setProjectTab] = useState<"personal" | "university">(
+  const [projectTab, setProjectTab] = useState<(typeof PROJECT_TABS)[number]>(
     "personal"
   );
   const [lightbox, setLightbox] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState(0);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const langTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
-  const navLinkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
+  const mobileNavRef = useRef<HTMLElement | null>(null);
+  const mobileIndicatorRef = useRef<HTMLSpanElement | null>(null);
   const contactHeadRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const zoomButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -393,84 +424,38 @@ export default function PortfolioClient({
   );
 
   const updateNavIndicator = useCallback(() => {
-    const nav = navRef.current;
-    const indicator = indicatorRef.current;
-    if (!nav || !indicator) return;
+    const viewportHeight = window.innerHeight;
+    const sectionLine = Math.min(viewportHeight, Math.max(96, viewportHeight * 0.35));
+    const maxScroll = document.documentElement.scrollHeight - viewportHeight;
+    let current = SECTION_IDS[0];
 
-    const navRect = nav.getBoundingClientRect();
-    if (navRect.width === 0) return;
-
-    const linkMetrics = SECTION_IDS.map((id) => {
-      const link = navLinkRefs.current[id];
+    for (const id of SECTION_IDS) {
       const section = document.getElementById(id);
-      if (!link || !section) return null;
-      const linkRect = link.getBoundingClientRect();
-      if (linkRect.width === 0) return null;
-      return {
-        id,
-        left: linkRect.left - navRect.left,
-        width: linkRect.width,
-        sectionTop: section.getBoundingClientRect().top + window.scrollY,
-      };
-    }).filter((item): item is NonNullable<typeof item> => item !== null);
-
-    if (linkMetrics.length === 0) return;
-
-    const maxScroll = Math.max(
-      0,
-      document.documentElement.scrollHeight - window.innerHeight
-    );
-    const headerOffset = 96;
-
-    const anchors = linkMetrics.map((item, index) => {
-      if (index === 0) return 0;
-      if (index === linkMetrics.length - 1) return maxScroll;
-      return Math.min(maxScroll, Math.max(0, item.sectionTop - headerOffset));
-    });
-
-    for (let i = 1; i < anchors.length; i++) {
-      if (anchors[i] < anchors[i - 1]) {
-        anchors[i] = anchors[i - 1];
-      }
+      if (!section) continue;
+      if (section.getBoundingClientRect().top > sectionLine) break;
+      current = id;
     }
 
-    const scrollY = Math.min(maxScroll, Math.max(0, window.scrollY));
-
-    let targetLeft = linkMetrics[0].left;
-    let targetWidth = linkMetrics[0].width;
-    let nextActiveId = linkMetrics[0].id;
-
-    if (maxScroll <= 0 || scrollY <= anchors[0]) {
-      targetLeft = linkMetrics[0].left;
-      targetWidth = linkMetrics[0].width;
-      nextActiveId = linkMetrics[0].id;
-    } else if (scrollY >= anchors[anchors.length - 1]) {
-      const last = linkMetrics[linkMetrics.length - 1];
-      targetLeft = last.left;
-      targetWidth = last.width;
-      nextActiveId = last.id;
-    } else {
-      for (let i = 0; i < anchors.length - 1; i++) {
-        const start = anchors[i];
-        const end = anchors[i + 1];
-        if (scrollY >= start && scrollY <= end) {
-          const span = end - start;
-          const progress = span > 0 ? (scrollY - start) / span : 0;
-          const from = linkMetrics[i];
-          const to = linkMetrics[i + 1];
-          targetLeft = from.left + (to.left - from.left) * progress;
-          targetWidth = from.width + (to.width - from.width) * progress;
-          nextActiveId = progress >= 0.5 ? to.id : from.id;
-          break;
-        }
-      }
+    // The last section may be too short to reach the line before scrolling ends.
+    if (maxScroll > 0 && window.scrollY >= maxScroll - 1) {
+      current = SECTION_IDS[SECTION_IDS.length - 1];
     }
 
-    indicator.style.transform = `translateX(${targetLeft}px)`;
-    indicator.style.width = `${targetWidth}px`;
+    setActiveSection(current);
+
+    const desktop = Boolean(navRef.current?.offsetWidth);
+    const nav = desktop ? navRef.current : mobileNavRef.current;
+    const indicator = desktop ? indicatorRef.current : mobileIndicatorRef.current;
+    if (!nav?.offsetWidth || !indicator) return;
+
+    const link = nav.querySelector<HTMLAnchorElement>(`a[href="#${current}"]`);
+    if (!link) return;
+    const linkRect = link.getBoundingClientRect();
+    const left = linkRect.left - nav.getBoundingClientRect().left - nav.clientLeft;
+
+    indicator.style.transform = `translateX(${left}px)`;
+    indicator.style.width = `${linkRect.width}px`;
     indicator.style.opacity = "1";
-
-    setActiveSection((prev) => (prev === nextActiveId ? prev : nextActiveId));
   }, []);
 
   useEffect(() => {
@@ -548,6 +533,11 @@ export default function PortfolioClient({
     }
   }, [lang]);
 
+  useLayoutEffect(() => {
+    if (!langOpen) return;
+    langMenuRef.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
+  }, [langOpen]);
+
   useEffect(() => {
     if (!langOpen) return;
     const onMouseDown = (e: MouseEvent) => {
@@ -558,16 +548,46 @@ export default function PortfolioClient({
         setLangOpen(false);
       }
     };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLangOpen(false);
-    };
     document.addEventListener("mousedown", onMouseDown);
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onMouseDown);
-      window.removeEventListener("keydown", onKeyDown);
-    };
+    return () => document.removeEventListener("mousedown", onMouseDown);
   }, [langOpen]);
+
+  const closeLanguageMenu = () => {
+    setLangOpen(false);
+    langTriggerRef.current?.focus({ preventScroll: true });
+  };
+
+  const handleLanguageOptionKey = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    const last = LANGUAGES.length - 1;
+    let nextIndex: number;
+    switch (e.key) {
+      case "ArrowDown":
+        nextIndex = Math.min(index + 1, last);
+        break;
+      case "ArrowUp":
+        nextIndex = Math.max(index - 1, 0);
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = last;
+        break;
+      case "Tab":
+        if (e.shiftKey) {
+          e.preventDefault();
+          closeLanguageMenu();
+        }
+        return;
+      default:
+        return;
+    }
+    e.preventDefault();
+    langMenuRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]')[nextIndex]?.focus();
+  };
 
   useEffect(() => {
     if (!lightbox) return;
@@ -626,7 +646,7 @@ export default function PortfolioClient({
   const detailsImage = detailsProject && PROJECT_IMAGES[detailsProject.id];
   const currentLang = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
   const photos: GalleryPhoto[] = detailsProject && detailsImage
-    ? (PROJECT_GALLERIES[detailsProject.id] ?? [detailsImage])
+    ? projectGallery(detailsProject.id)
         .map((image) => ({
           ...image,
           alt: projectImageAlt(detailsProject, image),
@@ -637,9 +657,9 @@ export default function PortfolioClient({
   const openProjectDetails = (project: ProjectItem, opener: HTMLButtonElement) => {
     detailsOpenerRef.current = opener;
     const cover = PROJECT_IMAGES[project.id];
-    const coverIndex = PROJECT_GALLERIES[project.id]?.findIndex(
+    const coverIndex = projectGallery(project.id).findIndex(
       (image) => image.src === cover.src
-    ) ?? 0;
+    );
     setSelectedPhoto(Math.max(0, coverIndex));
     setDetailsProject(project);
   };
@@ -674,6 +694,35 @@ export default function PortfolioClient({
     { id: "contacts", label: t.nav.contacts },
   ];
 
+  const handleProjectTabKey = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex: number;
+    switch (e.key) {
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = PROJECT_TABS.length - 1;
+        break;
+      case "ArrowLeft":
+      case "ArrowRight": {
+        const direction = currentLang.dir === "rtl" ? -1 : 1;
+        const step = e.key === "ArrowRight" ? direction : -direction;
+        nextIndex = (index + step + PROJECT_TABS.length) % PROJECT_TABS.length;
+        break;
+      }
+      default:
+        return;
+    }
+
+    e.preventDefault();
+    const nextTab = PROJECT_TABS[nextIndex];
+    setProjectTab(nextTab);
+    document.getElementById(`projects-tab-${nextTab}`)?.focus();
+  };
+
   return (
     <>
       <div className="header-wrap">
@@ -694,14 +743,11 @@ export default function PortfolioClient({
             <nav
               ref={navRef}
               className="site-nav"
-              aria-label="Primary navigation"
+              aria-label={t.nav.primaryLabel}
             >
               {navLinks.map((item) => (
                 <a
                   key={item.id}
-                  ref={(el) => {
-                    navLinkRefs.current[item.id] = el;
-                  }}
                   href={`#${item.id}`}
                   className={
                     activeSection === item.id ? "nav-link active" : "nav-link"
@@ -724,9 +770,9 @@ export default function PortfolioClient({
               type="button"
               className="theme-toggle"
               onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Light theme" : "Dark theme"}
+              aria-label={t.ui.darkMode}
               aria-pressed={theme === "dark"}
-              title={theme === "dark" ? "Light" : "Dark"}
+              title={t.ui.darkMode}
             >
               {theme === "dark" ? (
                 <svg
@@ -760,14 +806,34 @@ export default function PortfolioClient({
               )}
             </button>
 
-            <div className="lang-dropdown" ref={dropdownRef}>
+            <div
+              className="lang-dropdown"
+              ref={dropdownRef}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) setLangOpen(false);
+              }}
+              onKeyDown={(e) => {
+                if (langOpen && e.key === "Escape") {
+                  e.preventDefault();
+                  closeLanguageMenu();
+                }
+              }}
+            >
               <button
+                ref={langTriggerRef}
                 type="button"
                 className="lang-trigger"
                 aria-haspopup="listbox"
                 aria-expanded={langOpen}
+                aria-controls={langOpen ? "language-options" : undefined}
                 aria-label={t.ui.language}
                 onClick={() => setLangOpen((prev) => !prev)}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    setLangOpen(true);
+                  }
+                }}
               >
                 <span className="lang-flag" aria-hidden="true">
                   {currentLang.flag}
@@ -782,11 +848,13 @@ export default function PortfolioClient({
 
               {langOpen && (
                 <div
+                  ref={langMenuRef}
+                  id="language-options"
                   className="lang-menu"
                   role="listbox"
                   aria-label={t.ui.language}
                 >
-                  {LANGUAGES.map((item) => {
+                  {LANGUAGES.map((item, index) => {
                     const isSelected = item.code === lang;
                     return (
                       <button
@@ -794,14 +862,16 @@ export default function PortfolioClient({
                         type="button"
                         role="option"
                         aria-selected={isSelected}
+                        tabIndex={-1}
                         className={
                           isSelected ? "lang-option active" : "lang-option"
                         }
                         onClick={() => {
                           savePreference(LANGUAGE_KEY, item.code);
                           setLang(item.code);
-                          setLangOpen(false);
+                          closeLanguageMenu();
                         }}
+                        onKeyDown={(e) => handleLanguageOptionKey(e, index)}
                       >
                         <span className="lang-flag" aria-hidden="true">
                           {item.flag}
@@ -937,35 +1007,31 @@ export default function PortfolioClient({
                 role="tablist"
                 aria-label={t.projectsSection.heading}
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={projectTab === "personal"}
-                  className={
-                    projectTab === "personal"
-                      ? "projects-tab active"
-                      : "projects-tab"
-                  }
-                  onClick={() => setProjectTab("personal")}
-                >
-                  {PROJECT_GROUP_LABELS[lang].personal}
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={projectTab === "university"}
-                  className={
-                    projectTab === "university"
-                      ? "projects-tab active"
-                      : "projects-tab"
-                  }
-                  onClick={() => setProjectTab("university")}
-                >
-                  {PROJECT_GROUP_LABELS[lang].university}
-                </button>
+                {PROJECT_TABS.map((tab, index) => (
+                  <button
+                    key={tab}
+                    id={`projects-tab-${tab}`}
+                    type="button"
+                    role="tab"
+                    aria-controls="projects-panel"
+                    aria-selected={projectTab === tab}
+                    tabIndex={projectTab === tab ? 0 : -1}
+                    className={projectTab === tab ? "projects-tab active" : "projects-tab"}
+                    onClick={() => setProjectTab(tab)}
+                    onKeyDown={(e) => handleProjectTabKey(e, index)}
+                  >
+                    {PROJECT_GROUP_LABELS[lang][tab]}
+                  </button>
+                ))}
               </div>
 
-              <div className="projects-folder" role="tabpanel">
+              <div
+                id="projects-panel"
+                className="projects-folder"
+                role="tabpanel"
+                aria-labelledby={`projects-tab-${projectTab}`}
+                tabIndex={0}
+              >
                 <div className="projects-list">
                   {t.projectsSection.items
                     .filter((project) =>
@@ -977,7 +1043,8 @@ export default function PortfolioClient({
                       <article key={project.id} className="project-card">
                         <ProjectPreview
                           project={project}
-                          detailsLabel={t.ui.details}
+                          lang={lang}
+                          ui={t.ui}
                           onOpen={(opener) => openProjectDetails(project, opener)}
                         />
 
@@ -1002,6 +1069,8 @@ export default function PortfolioClient({
                           {project.shortDescription && (
                             <p className="project-desc project-desc--short">{project.shortDescription}</p>
                           )}
+
+                          <p className="project-contribution">{project.contribution}</p>
 
                           <ul className="project-highlights">
                             {project.highlights.map((point, idx) => (
@@ -1278,13 +1347,15 @@ export default function PortfolioClient({
         </div>
       </footer>
 
-      <nav className="mobile-nav" aria-label="Mobile navigation">
+      <nav ref={mobileNavRef} className="mobile-nav" aria-label={t.nav.mobileLabel}>
+        <span ref={mobileIndicatorRef} className="mobile-nav-indicator" aria-hidden="true" />
         {navLinks.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
             className="mobile-nav-link"
-            suppressHydrationWarning
+            aria-label={item.label}
+            aria-current={activeSection === item.id ? "location" : undefined}
           >
             <svg
               width="20"
@@ -1299,7 +1370,7 @@ export default function PortfolioClient({
             >
               {MOBILE_NAV_ICONS[item.id]}
             </svg>
-            <span>{item.label}</span>
+            <span className="mobile-nav-label" aria-hidden="true">{item.label}</span>
           </a>
         ))}
       </nav>

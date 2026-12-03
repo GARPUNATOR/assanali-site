@@ -2,11 +2,13 @@ import { ContentDict } from "../types";
 
 export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
   ru: {
-    ui: { zoom: "Увеличить", close: "Закрыть", details: "Подробнее", certificate: "Сертификат", language: "Выбор языка", previousPhoto: "Предыдущее фото", nextPhoto: "Следующее фото" },
+    ui: { zoom: "Увеличить", close: "Закрыть", details: "Подробнее", certificate: "Сертификат", language: "Выбор языка", previousPhoto: "Предыдущее фото", nextPhoto: "Следующее фото", darkMode: "Тёмная тема", galleryImageCount: "Изображений в галерее: {count}" },
     nav: {
+      primaryLabel: "Основная навигация",
+      mobileLabel: "Мобильная навигация",
       about: "Обо мне",
       projects: "Проекты",
-      interests: "Интересы и цели",
+      interests: "Интересы и\u00A0цели",
       education: "Обучение",
       contacts: "Контакты",
     },
@@ -38,6 +40,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Личный проект · 2026",
           title: "kvartiry-monitor",
+          contribution: "Автоматизировал сбор цен и рассылку отчётов в Telegram.",
           shortDescription:
             "24/7 Telegram-бот мониторинга цен и наличия квартир в новостройках Астаны с расширяемой архитектурой",
           description:
@@ -73,6 +76,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "bakery",
           meta: "Командный проект · 2026",
           title: "Bakery-52",
+          contribution: "Разработал интерфейс и подключил тестовые платежи Stripe.",
           description:
             "Многостраничный сайт кондитерской и кофейни с корзиной, личным кабинетом и микро-бэкендом на Node.js для приёма тестовых платежей.",
           imageAlt: "Скриншот главной страницы многостраничного сайта Bakery-52",
@@ -112,6 +116,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "youtube",
           meta: "Личный R&D-проект · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Собрал пайплайн производства Shorts на React и Remotion.",
           description:
             "Программная 2D/SVG-видеостудия на React + TypeScript + Remotion с собственным пайплайном AI-разработки.",
           imageAlt:
@@ -148,6 +153,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "computerstore",
           meta: "Учебный проект · 2026",
           title: "computerstoreproject",
+          contribution: "Разработал REST API для товаров и заказов.",
           description:
             "Бэкенд-приложение компьютерного магазина на Java и Spring Boot с подключением к базе данных PostgreSQL.",
           imageAlt: "Превью архитектуры Java Spring Boot и PostgreSQL для computerstoreproject",
@@ -300,8 +306,10 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
     },
   },
   en: {
-    ui: { zoom: "Zoom", close: "Close", details: "Details", certificate: "Certificate", language: "Select language", previousPhoto: "Previous photo", nextPhoto: "Next photo" },
+    ui: { zoom: "Zoom", close: "Close", details: "Details", certificate: "Certificate", language: "Select language", previousPhoto: "Previous photo", nextPhoto: "Next photo", darkMode: "Dark mode", galleryImageCount: "Images in gallery: {count}" },
     nav: {
+      primaryLabel: "Primary navigation",
+      mobileLabel: "Mobile navigation",
       about: "About",
       projects: "Projects",
       interests: "Interests & Goals",
@@ -336,6 +344,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Personal project · 2026",
           title: "kvartiry-monitor",
+          contribution: "Automated price collection and report delivery in Telegram.",
           shortDescription:
             "24/7 Telegram bot with an extensible architecture for monitoring apartment prices and availability in new developments in Astana",
           description:
@@ -371,6 +380,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "bakery",
           meta: "Team Project · 2026",
           title: "Bakery-52",
+          contribution: "Built the interface and integrated Stripe test payments.",
           description:
             "Multi-page artisanal bakery & coffee shop website with a shopping cart, user account page, and a Node.js checkout micro-backend.",
           imageAlt: "Screenshot of the Bakery-52 multi-page website homepage",
@@ -410,6 +420,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "youtube",
           meta: "Personal R&D · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Built a Shorts production pipeline with React and Remotion.",
           description:
             "Code-driven vertical 2D/SVG video studio built with React + TypeScript + Remotion and a custom AI agent pipeline.",
           imageAlt:
@@ -446,6 +457,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "computerstore",
           meta: "University project · 2026",
           title: "computerstoreproject",
+          contribution: "Built the REST API for products and orders.",
           description:
             "Backend application for a computer store built with Java and Spring Boot, connected to a PostgreSQL database.",
           imageAlt: "Java Spring Boot and PostgreSQL architecture preview for computerstoreproject",
@@ -598,8 +610,10 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
     },
   },
   kk: {
-    ui: { zoom: "Үлкейту", close: "Жабу", details: "Толығырақ", certificate: "Сертификат", language: "Тілді таңдау", previousPhoto: "Алдыңғы сурет", nextPhoto: "Келесі сурет" },
+    ui: { zoom: "Үлкейту", close: "Жабу", details: "Толығырақ", certificate: "Сертификат", language: "Тілді таңдау", previousPhoto: "Алдыңғы сурет", nextPhoto: "Келесі сурет", darkMode: "Қараңғы тақырып", galleryImageCount: "Галереядағы суреттер саны: {count}" },
     nav: {
+      primaryLabel: "Негізгі навигация",
+      mobileLabel: "Мобильді навигация",
       about: "Мен туралы",
       projects: "Жобалар",
       interests: "Қызығушылықтар",
@@ -634,6 +648,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Жеке жоба · 2026",
           title: "kvartiry-monitor",
+          contribution: "Баға жинауды және Telegram арқылы есеп жіберуді автоматтандырдым.",
           shortDescription:
             "Кеңейтілетін архитектурасы бар, Астанадағы жаңа тұрғын үйлердегі пәтерлердің бағасы мен қолжетімділігін тәулік бойы бақылайтын Telegram-бот",
           description:
@@ -668,6 +683,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "bakery",
           meta: "Командалық жоба · 2026",
           title: "Bakery-52",
+          contribution: "Интерфейсті әзірлеп, Stripe арқылы сынақ төлемдерін қостым.",
           description:
             "Себеті, жеке кабинеті және тесттік төлемдерді қабылдайтын Node.js микро-бэкенді бар наубайхана мен кофехананың көпбетті сайты.",
           imageAlt: "Bakery-52 сайтының басты беті",
@@ -707,6 +723,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "youtube",
           meta: "Жеке R&D жоба · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "React пен Remotion негізінде Shorts өндіру процесін құрдым.",
           description:
             "React + TypeScript + Remotion негізіндегі 2D/SVG вертикалды видео-студиясы және жеке AI-агенттік пайплайн.",
           imageAlt: "React және Remotion арқылы жасалған YouTube Shorts кадры",
@@ -742,6 +759,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "computerstore",
           meta: "Оқу жобасы · 2026",
           title: "computerstoreproject",
+          contribution: "Тауарлар мен тапсырыстарға арналған REST API әзірледім.",
           description:
             "PostgreSQL дерекқорына қосылған Java және Spring Boot негізіндегі компьютер дүкенінің бэкенд-қосымшасы.",
           imageAlt: "computerstoreproject үшін Java Spring Boot және PostgreSQL превьюі",
@@ -894,8 +912,10 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
     },
   },
   uk: {
-    ui: { zoom: "Збільшити", close: "Закрити", details: "Детальніше", certificate: "Сертифікат", language: "Вибір мови", previousPhoto: "Попереднє фото", nextPhoto: "Наступне фото" },
+    ui: { zoom: "Збільшити", close: "Закрити", details: "Детальніше", certificate: "Сертифікат", language: "Вибір мови", previousPhoto: "Попереднє фото", nextPhoto: "Наступне фото", darkMode: "Темна тема", galleryImageCount: "Зображень у галереї: {count}" },
     nav: {
+      primaryLabel: "Основна навігація",
+      mobileLabel: "Мобільна навігація",
       about: "Про мене",
       projects: "Проєкти",
       interests: "Інтереси та цілі",
@@ -930,6 +950,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Особистий проєкт · 2026",
           title: "kvartiry-monitor",
+          contribution: "Автоматизував збір цін і розсилку звітів у Telegram.",
           shortDescription:
             "Telegram-бот із розширюваною архітектурою для цілодобового моніторингу цін і наявності квартир у новобудовах Астани",
           description:
@@ -964,6 +985,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "bakery",
           meta: "Командний проєкт · 2026",
           title: "Bakery-52",
+          contribution: "Розробив інтерфейс і підключив тестові платежі Stripe.",
           description:
             "Багатосторінковий сайт кондитерської та кав'ярні з кошиком, кабінетом і мікро-бекендом на Node.js для тестових платежів.",
           imageAlt: "Скриншот головної сторінки сайту Bakery-52",
@@ -1003,6 +1025,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "youtube",
           meta: "Власний R&D-проєкт · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Створив процес виробництва Shorts на React і Remotion.",
           description:
             "Програмна 2D/SVG-відеостудія на React + TypeScript + Remotion із власним пайплайном AI-розробки.",
           imageAlt: "Кадр із вертикального відео YouTube Shorts на React і Remotion",
@@ -1038,6 +1061,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "computerstore",
           meta: "Навчальний проєкт · 2026",
           title: "computerstoreproject",
+          contribution: "Розробив REST API для товарів і замовлень.",
           description:
             "Бекенд-додаток комп’ютерного магазину на Java та Spring Boot з підключенням до бази даних PostgreSQL.",
           imageAlt: "Прев’ю архітектури Java Spring Boot і PostgreSQL для computerstoreproject",
@@ -1190,8 +1214,10 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
     },
   },
   pl: {
-    ui: { zoom: "Powiększ", close: "Zamknij", details: "Szczegóły", certificate: "Certyfikat", language: "Wybierz język", previousPhoto: "Poprzednie zdjęcie", nextPhoto: "Następne zdjęcie" },
+    ui: { zoom: "Powiększ", close: "Zamknij", details: "Szczegóły", certificate: "Certyfikat", language: "Wybierz język", previousPhoto: "Poprzednie zdjęcie", nextPhoto: "Następne zdjęcie", darkMode: "Tryb ciemny", galleryImageCount: "Liczba zdjęć w galerii: {count}" },
     nav: {
+      primaryLabel: "Nawigacja główna",
+      mobileLabel: "Nawigacja mobilna",
       about: "O mnie",
       projects: "Projekty",
       interests: "Zainteresowania",
@@ -1226,6 +1252,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "kvartiry",
           meta: "Projekt osobisty · 2026",
           title: "kvartiry-monitor",
+          contribution: "Zautomatyzowałem zbieranie cen i wysyłkę raportów przez Telegram.",
           shortDescription:
             "Bot Telegram o rozszerzalnej architekturze, który całą dobę monitoruje ceny i dostępność mieszkań w nowych inwestycjach w Astanie",
           description:
@@ -1260,6 +1287,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "bakery",
           meta: "Projekt zespołowy · 2026",
           title: "Bakery-52",
+          contribution: "Stworzyłem interfejs i zintegrowałem testowe płatności Stripe.",
           description:
             "Wielostronicowa strona piekarni i kawiarni z koszykiem, kontem użytkownika i mikro-backendem Node.js do płatności testowych.",
           imageAlt: "Zrzut ekranu strony głównej Bakery-52",
@@ -1299,6 +1327,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "youtube",
           meta: "Własny R&D · 2026",
           title: "YouTube Shorts Studio",
+          contribution: "Zbudowałem proces produkcji Shorts w React i Remotion.",
           description:
             "Programowalne studio wideo 2D/SVG w React + TypeScript + Remotion z własnym pipeline’em AI.",
           imageAlt: "Kadr z pionowego wideo YouTube Shorts w React i Remotion",
@@ -1334,6 +1363,7 @@ export const GROUP_1: Record<"ru" | "en" | "kk" | "uk" | "pl", ContentDict> = {
           id: "computerstore",
           meta: "Projekt uczelniany · 2026",
           title: "computerstoreproject",
+          contribution: "Zbudowałem REST API produktów i zamówień.",
           description:
             "Aplikacja backendowa sklepu komputerowego w Java i Spring Boot z bazą danych PostgreSQL.",
           imageAlt: "Podgląd architektury Java Spring Boot i PostgreSQL dla computerstoreproject",
