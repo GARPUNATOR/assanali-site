@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-preview.png",
+        url: "/images/og-preview.jpg",
         width: 1200,
         height: 675,
         alt: "Асанәлі Шаймурат — Сайт-портфолио",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Асанәлі Шаймурат — AI & Web Developer",
     description:
       "Сайт-портфолио AI & Web разработчика: проекты, стек и контакты.",
-    images: ["/images/og-preview.png"],
+    images: ["/images/og-preview.jpg"],
   },
 };
 
